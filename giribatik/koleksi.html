@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Katalog lengkap Giri Batik: Kemeja Batik Pria, Busana Wanita, Sarimbit Couple, Kain Batik Tulis Sutra, dan Hampers Eksklusif.">
+  <title>Koleksi Wastra — Giri Batik</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+  <div class="announcement-bar">
+    Gratis Pengiriman Pulau Jawa min. Rp 1.000.000 &nbsp;•&nbsp; <span>Setiap Motif Menyimpan Cerita</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Beranda Giri Batik">
+        <div class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6">
+            <polygon points="50,10 90,50 50,90 10,50"/>
+            <circle cx="50" cy="50" r="16" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Giri Batik</span>
+          <span class="brand-tagline">Yogyakarta • Est. 1998</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="koleksi.html" class="nav-link active">Koleksi</a>
+        <a href="tentang.html" class="nav-link">Tentang Kami</a>
+        <a href="layanan.html" class="nav-link">Layanan &amp; Korporat</a>
+        <a href="kontak.html" class="nav-link">Kontak &amp; Galeri</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-open-search" title="Cari Koleksi" aria-label="Cari Koleksi">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="btn-open-wish" title="Koleksi Favorit" aria-label="Koleksi Favorit">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count" id="wish-badge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="btn-open-cart" title="Tas Belanja" aria-label="Tas Belanja">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="badge-count" id="cart-badge">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="btn-open-menu" aria-label="Buka Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Header Halaman -->
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Beranda</a>
+          <span>/</span>
+          <span>Koleksi</span>
+        </div>
+        <h1 class="section-heading" id="catalog-page-title">Semua Koleksi Giri Batik</h1>
+        <p class="section-subtitle" style="margin-inline:auto; margin-top:0.55rem;">
+          Pilihan busana siap pakai berpotongan modern hingga lembaran kain batik tulis pewarna alam karya pengrajin Yogyakarta &amp; Surakarta.
+        </p>
+      </div>
+    </section>
+
+    <!-- Katalog Produk & Kontrol Filter -->
+    <section class="section">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="filter-tabs" id="category-tabs">
+            <button type="button" class="filter-tab active" data-cat="all">Semua</button>
+            <button type="button" class="filter-tab" data-cat="pria">Busana Pria</button>
+            <button type="button" class="filter-tab" data-cat="wanita">Busana Wanita</button>
+            <button type="button" class="filter-tab" data-cat="sarimbit">Sarimbit &amp; Couple</button>
+            <button type="button" class="filter-tab" data-cat="kain">Kain &amp; Sutra</button>
+            <button type="button" class="filter-tab" data-cat="hampers">Hampers &amp; Gift</button>
+          </div>
+
+          <div class="catalog-controls-row">
+            <div class="catalog-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="catalog-search-input" placeholder="Cari motif, bahan dobby, sutra, atau acara...">
+            </div>
+
+            <div class="catalog-right-controls">
+              <span class="catalog-count" id="catalog-count">Menampilkan 0 karya</span>
+              <select id="catalog-sort" class="catalog-sort" aria-label="Urutkan produk">
+                <option value="featured">Urutan: Unggulan</option>
+                <option value="newest">Koleksi Terbaru</option>
+                <option value="price-asc">Harga: Terendah ke Tertinggi</option>
+                <option value="price-desc">Harga: Tertinggi ke Terendah</option>
+                <option value="name-asc">Nama (A - Z)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-grid product-grid-4" id="catalog-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 style="font-family: var(--font-serif); font-size: 1.65rem; color: #FFFFFF; margin-bottom: 0.65rem;">Giri Batik</h3>
+          <p style="font-size: 0.88rem; color: rgba(250,248,244,0.75); margin-bottom: 1rem;">
+            Rumah batik modern berakar tradisi keraton Yogyakarta &amp; Solo. Menghadirkan busana batik, sarimbit, dan kain tulis berkualitas tinggi sejak 1998.
+          </p>
+          <p style="font-size: 0.84rem; color: rgba(250,248,244,0.85);">
+            <strong>Sanggar &amp; Butik Utama:</strong><br>
+            Jl. Giri Indah No. 45, Dlingo, Bantul, D.I. Yogyakarta 55783<br>
+            WhatsApp: +62 812-3456-7890 &bull; Email: info@giribatik.co.id
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Koleksi</h4>
+          <ul class="footer-links">
+            <li><a href="koleksi.html?kategori=pria">Busana Pria</a></li>
+            <li><a href="koleksi.html?kategori=wanita">Busana Wanita</a></li>
+            <li><a href="koleksi.html?kategori=sarimbit">Sarimbit &amp; Keluarga</a></li>
+            <li><a href="koleksi.html?kategori=kain">Kain Tulis &amp; Sutra</a></li>
+            <li><a href="koleksi.html?kategori=hampers">Hampers &amp; Gift</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Perusahaan &amp; Layanan</h4>
+          <ul class="footer-links">
+            <li><a href="tentang.html">Tentang Giri Batik</a></li>
+            <li><a href="tentang.html#proses">Proses Membatik</a></li>
+            <li><a href="layanan.html">Seragam &amp; Korporat</a></li>
+            <li><a href="layanan.html#perawatan">Panduan Perawatan Kain</a></li>
+            <li><a href="kontak.html">Lokasi Butik &amp; FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Jurnal Wastra</h4>
+          <p style="font-size: 0.85rem; color: rgba(250,248,244,0.75);">
+            Daftarkan email untuk kabar peluncuran seri terbatas, promo eksklusif, dan undangan pameran sanggar.
+          </p>
+          <form class="footer-newsletter-form" id="footer-newsletter-form">
+            <input type="email" placeholder="Email Anda..." required aria-label="Alamat email">
+            <button type="submit">Daftar</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Giri Batik Nusantara. Seluruh Hak Cipta Dilindungi.</span>
+        <div class="footer-social">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop & Global Drawers -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <div class="search-overlay" id="search-overlay" aria-label="Pencarian Koleksi">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+        <span class="eyebrow" style="margin:0;">Cari Koleksi Giri Batik</span>
+        <button type="button" class="close-btn" data-close-overlay aria-label="Tutup Pencarian">&times;</button>
+      </div>
+      <form class="search-bar-box" id="global-search-form">
+        <input type="search" id="global-search-input" placeholder="Ketik motif, kategori, bahan...">
+        <button type="submit" class="btn btn-primary btn-sm">Cari</button>
+      </form>
+      <div class="search-results-preview" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <aside class="side-drawer right" id="cart-drawer" aria-label="Tas Belanja">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Tas Belanja</h2>
+      <button type="button" class="close-btn" data-close-overlay aria-label="Tutup Tas Belanja">&times;</button>
+    </div>
+    <div class="drawer-body" id="cart-drawer-body"></div>
+    <div class="drawer-footer">
+      <div style="display:flex; justify-content:space-between; margin-bottom:1rem; font-weight:600;">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">Rp 0</span>
+      </div>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="cart-wa-checkout" style="width:100%;">
+        Pesan via WhatsApp
+      </a>
+    </div>
+  </aside>
+
+  <aside class="side-drawer right" id="wish-drawer" aria-label="Koleksi Favorit">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Koleksi Favorit</h2>
+      <button type="button" class="close-btn" data-close-overlay aria-label="Tutup Favorit">&times;</button>
+    </div>
+    <div class="drawer-body" id="wish-drawer-body"></div>
+  </aside>
+
+  <aside class="side-drawer left" id="mobile-nav-drawer" aria-label="Menu Mobile">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Menu</h2>
+      <button type="button" class="close-btn" data-close-overlay aria-label="Tutup Menu">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <nav class="mobile-nav-list">
+        <a href="index.html" class="mobile-nav-item">Beranda</a>
+        <a href="koleksi.html" class="mobile-nav-item active">Koleksi</a>
+        <a href="tentang.html" class="mobile-nav-item">Tentang Kami</a>
+        <a href="layanan.html" class="mobile-nav-item">Layanan &amp; Korporat</a>
+        <a href="kontak.html" class="mobile-nav-item">Kontak &amp; Galeri</a>
+      </nav>
+    </div>
+  </aside>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Kembali ke atas">&uarr;</button>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const products = window.GIRIBATIK_PRODUCTS || [];
+      const params = new URLSearchParams(window.location.search);
+
+      const categoryTitles = {
+        all: "Semua Koleksi Giri Batik",
+        pria: "Koleksi Busana Pria",
+        wanita: "Koleksi Busana Wanita",
+        sarimbit: "Koleksi Sarimbit & Keluarga",
+        kain: "Kain Batik Tulis & Sutra",
+        hampers: "Hampers & Gift Eksklusif"
+      };
+
+      let activeCategory = params.get("kategori") || "all";
+      if (!categoryTitles[activeCategory]) activeCategory = "all";
+
+      let searchQuery = params.get("q") || "";
+      let activeSort = params.get("sort") || "featured";
+
+      const gridEl = document.getElementById("catalog-grid");
+      const countEl = document.getElementById("catalog-count");
+      const titleEl = document.getElementById("catalog-page-title");
+      const searchInput = document.getElementById("catalog-search-input");
+      const sortSelect = document.getElementById("catalog-sort");
+      const tabButtons = document.querySelectorAll("#category-tabs .filter-tab");
+
+      if (searchInput) searchInput.value = searchQuery;
+      if (sortSelect) sortSelect.value = activeSort;
+
+      function syncTabs() {
+        tabButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.cat === activeCategory);
+        });
+        if (titleEl) titleEl.textContent = categoryTitles[activeCategory];
+      }
+
+      function renderCatalog() {
+        const term = searchQuery.trim().toLowerCase();
+        let list = products.filter((p) => {
+          const matchCat = activeCategory === "all" || p.category === activeCategory;
+          const matchSearch =
+            !term ||
+            p.name.toLowerCase().includes(term) ||
+            p.categoryLabel.toLowerCase().includes(term) ||
+            p.fabric.toLowerCase().includes(term) ||
+            p.occasion.toLowerCase().includes(term) ||
+            p.description.toLowerCase().includes(term);
+          return matchCat && matchSearch;
+        });
+
+        if (activeSort === "newest") {
+          list.sort((a, b) => Number(b.newArrival) - Number(a.newArrival));
+        } else if (activeSort === "price-asc") {
+          list.sort((a, b) => a.price - b.price);
+        } else if (activeSort === "price-desc") {
+          list.sort((a, b) => b.price - a.price);
+        } else if (activeSort === "name-asc") {
+          list.sort((a, b) => a.name.localeCompare(b.name));
+        } else {
+          list.sort((a, b) => Number(b.featured) - Number(a.featured));
+        }
+
+        if (countEl) countEl.textContent = `Menampilkan ${list.length} karya`;
+
+        if (list.length === 0) {
+          gridEl.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align:center; padding: 3.5rem 1rem; background: var(--bg-surface); border: 1px solid var(--border-light);">
+              <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.45rem;">Karya Tidak Ditemukan</h3>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">Coba ubah kata kunci pencarian atau pilih kategori lainnya.</p>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-reset-filter">Tampilkan Semua Koleksi</button>
+            </div>
+          `;
+          document.getElementById("btn-reset-filter")?.addEventListener("click", () => {
+            activeCategory = "all";
+            searchQuery = "";
+            if (searchInput) searchInput.value = "";
+            syncTabs();
+            renderCatalog();
+          });
+          return;
+        }
+
+        gridEl.innerHTML = list.map((p) => window.GiriApp.buildProductCard(p)).join("");
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          syncTabs();
+          renderCatalog();
+        });
+      });
+
+      searchInput?.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderCatalog();
+      });
+
+      sortSelect?.addEventListener("change", (e) => {
+        activeSort = e.target.value;
+        renderCatalog();
+      });
+
+      syncTabs();
+      renderCatalog();
+    });
+  </script>
+</body>
+</html>
