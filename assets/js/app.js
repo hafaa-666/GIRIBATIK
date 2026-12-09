@@ -61,7 +61,7 @@
   }
 
   // --- Cart Operations ---
-  function addToCart(productId, size = null, qty = 1) {
+  function addToCart(productId, size = null, qty = 1, triggerBtn = null) {
     const products = window.GIRIBATIK_PRODUCTS || [];
     const product = products.find((p) => p.id === productId);
     if (!product) return;
@@ -84,8 +84,23 @@
     }
 
     saveCart(cart);
-    showToast(`"${product.name}" ditambahkan ke tas belanja.`);
-    openDrawer("cart-drawer");
+
+    const cartBadge = document.getElementById("cart-badge");
+    if (cartBadge) {
+      cartBadge.classList.remove("badge-pulse");
+      void cartBadge.offsetWidth;
+      cartBadge.classList.add("badge-pulse");
+    }
+
+    if (triggerBtn) {
+      const originalText = triggerBtn.dataset.originalText || triggerBtn.textContent;
+      triggerBtn.dataset.originalText = originalText;
+      triggerBtn.textContent = "✓ Ditambahkan";
+      clearTimeout(triggerBtn._resetTimer);
+      triggerBtn._resetTimer = setTimeout(() => {
+        triggerBtn.textContent = triggerBtn.dataset.originalText;
+      }, 1300);
+    }
   }
 
   function updateCartQty(index, delta) {
@@ -236,7 +251,7 @@
             <span style="font-size: 0.78rem; color: var(--text-muted);">${p.fabric}</span>
             <span style="font-size: 0.88rem; font-weight: 600; color: var(--primary);">${window.formatRupiah(p.price)}</span>
             <div style="display:flex; gap: 0.6rem; margin-top: 0.4rem;">
-              <button type="button" class="btn btn-primary btn-sm" style="padding: 0.38rem 0.75rem; font-size: 0.7rem;" onclick="GiriApp.addToCart('${p.id}')">+ Tas Belanja</button>
+              <button type="button" class="btn btn-primary btn-sm" style="padding: 0.38rem 0.75rem; font-size: 0.7rem;" onclick="GiriApp.addToCart('${p.id}', null, 1, this)">+ Tas Belanja</button>
               <button type="button" style="font-size: 0.75rem; color: var(--text-muted); text-decoration: underline;" onclick="GiriApp.toggleWishlist('${p.id}')">Hapus</button>
             </div>
           </div>
@@ -283,7 +298,7 @@
             </svg>
           </button>
           <div class="product-quick-actions">
-            <button type="button" class="quick-add-btn" onclick="GiriApp.addToCart('${product.id}')">+ Tambah ke Tas</button>
+            <button type="button" class="quick-add-btn" onclick="GiriApp.addToCart('${product.id}', null, 1, this)">+ Tambah ke Tas</button>
           </div>
         </div>
         <div class="product-info">

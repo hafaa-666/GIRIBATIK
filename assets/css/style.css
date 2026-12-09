@@ -409,6 +409,16 @@ ul, ol {
   display: inline-flex;
 }
 
+.badge-count.badge-pulse {
+  animation: badgePop 0.38s ease;
+}
+
+@keyframes badgePop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.38); background-color: var(--accent); }
+  100% { transform: scale(1); }
+}
+
 .mobile-menu-btn {
   display: inline-flex;
   flex-direction: column;

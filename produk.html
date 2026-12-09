@@ -352,8 +352,8 @@
         updateWA();
       });
 
-      document.getElementById("detail-add-cart")?.addEventListener("click", () => {
-        window.GiriApp.addToCart(product.id, selectedSize, qty);
+      document.getElementById("detail-add-cart")?.addEventListener("click", (e) => {
+        window.GiriApp.addToCart(product.id, selectedSize, qty, e.currentTarget);
       });
 
       // Related products

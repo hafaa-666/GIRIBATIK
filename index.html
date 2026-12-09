@@ -454,16 +454,17 @@
     document.addEventListener("DOMContentLoaded", () => {
       const products = window.GIRIBATIK_PRODUCTS || [];
 
-      // Render New Arrivals & Best Sellers
+      // Render New Arrivals & Best Sellers (tanpa duplikasi produk)
       const newWrap = document.getElementById("home-new-arrivals");
+      const newest = products.filter((p) => p.newArrival).slice(0, 4);
       if (newWrap) {
-        const newest = products.filter((p) => p.newArrival).slice(0, 4);
         newWrap.innerHTML = newest.map((p) => window.GiriApp.buildProductCard(p)).join("");
       }
 
+      const newestIds = new Set(newest.map((p) => p.id));
       const bestWrap = document.getElementById("home-best-sellers");
       if (bestWrap) {
-        const best = products.filter((p) => p.bestSeller).slice(0, 4);
+        const best = products.filter((p) => p.bestSeller && !newestIds.has(p.id)).slice(0, 4);
         bestWrap.innerHTML = best.map((p) => window.GiriApp.buildProductCard(p)).join("");
       }
 
