@@ -1,0 +1,12 @@
+# Lingkungan & rahasia
+.env
+.env.*
+
+# Dependensi & build
+node_modules/
+
+# Sistem operasi & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

@@ -32,9 +32,11 @@
   transition: all var(--transition);
 }
 
-.filter-tab:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+@media (hover: hover) and (pointer: fine) {
+  .filter-tab:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
 }
 
 .filter-tab.active {
@@ -177,8 +179,10 @@
   transition: all var(--transition);
 }
 
-.size-btn:hover {
-  border-color: var(--primary);
+@media (hover: hover) and (pointer: fine) {
+  .size-btn:hover {
+    border-color: var(--primary);
+  }
 }
 
 .size-btn.active {

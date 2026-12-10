@@ -1,0 +1,229 @@
+/* ==========================================================================
+   GIRI BATIK — FROSTED / LIQUID GLASS LAYER (assets/css/glass.css)
+   Dimuat paling akhir sehingga dapat dinonaktifkan dengan menghapus satu <link>.
+   Tint hangat (ivory/espresso), tanpa SVG displacement filter.
+   Header dan hero halaman Home (body[data-page="home"]) dikecualikan agar
+   mempertahankan tampilan editorial pra-glass dari style.css & home.css.
+   ========================================================================== */
+
+:root {
+  --glass-bg: rgba(250, 248, 244, 0.78);
+  --glass-bg-strong: rgba(247, 242, 233, 0.9);
+  --glass-bg-dark: rgba(35, 24, 18, 0.72);
+  --glass-bg-dark-strong: rgba(35, 24, 18, 0.86);
+  --glass-border: rgba(250, 248, 244, 0.56);
+  --glass-border-warm: rgba(184, 142, 56, 0.34);
+  --glass-blur: 20px;
+  --glass-saturate: 155%;
+  --glass-shadow: 0 14px 36px rgba(31, 25, 22, 0.14);
+  --glass-highlight: inset 0 1px 0 rgba(255, 252, 246, 0.62);
+  --glass-highlight-dark: inset 0 1px 0 rgba(231, 201, 131, 0.3);
+}
+
+/* --- Latar Ambient Hangat agar Efek Kaca Terlihat Halus --- */
+.page-banner {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-soft);
+  background-image:
+    radial-gradient(circle at 14% 24%, rgba(184, 142, 56, 0.18), transparent 46%),
+    radial-gradient(circle at 86% 78%, rgba(50, 27, 15, 0.12), transparent 50%);
+}
+
+.bg-soft {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(184, 142, 56, 0.14), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(74, 43, 27, 0.08), transparent 46%);
+}
+
+.bg-surface {
+  background-image:
+    radial-gradient(circle at 90% 14%, rgba(184, 142, 56, 0.1), transparent 42%),
+    radial-gradient(circle at 8% 88%, rgba(243, 238, 230, 0.85), transparent 50%);
+}
+
+/* --- 1. Header Sticky (Halaman Selain Home) --- */
+body:not([data-page="home"]) .site-header {
+  background: linear-gradient(180deg, rgba(250, 248, 244, 0.86) 0%, var(--glass-bg) 100%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border-bottom: 1px solid var(--glass-border-warm);
+  box-shadow: 0 6px 24px rgba(31, 25, 22, 0.06), var(--glass-highlight);
+}
+
+/* --- 2. Drawer (Keranjang, Favorit, Menu Mobile) & Overlay Pencarian --- */
+.drawer-backdrop {
+  background-color: rgba(25, 16, 11, 0.42);
+}
+
+.side-drawer {
+  background: linear-gradient(165deg, rgba(255, 253, 249, 0.94) 0%, var(--glass-bg-strong) 100%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+}
+
+.side-drawer.right {
+  border-radius: 16px 0 0 16px;
+}
+
+.side-drawer.left {
+  border-radius: 0 16px 16px 0;
+}
+
+.drawer-footer {
+  background-color: rgba(243, 238, 230, 0.72);
+  border-top: 1px solid var(--glass-border-warm);
+}
+
+.search-overlay {
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.95) 0%, var(--glass-bg-strong) 100%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border-bottom: 1px solid var(--glass-border-warm);
+  border-radius: 0 0 18px 18px;
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+}
+
+/* --- 3. Kartu Teks Hero (Dikecualikan pada Home agar tetap gaya pra-glass) --- */
+body:not([data-page="home"]) .hero-content {
+  max-width: 620px;
+  padding: clamp(1.5rem, 3.5vw, 2.35rem);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(140deg, rgba(35, 24, 18, 0.78) 0%, var(--glass-bg-dark) 100%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid rgba(231, 201, 131, 0.36);
+  box-shadow: var(--glass-shadow), var(--glass-highlight-dark);
+}
+
+body:not([data-page="home"]) .hero-kicker {
+  color: #F2D68F;
+}
+
+body:not([data-page="home"]) .hero-desc {
+  color: rgba(255, 253, 248, 0.95);
+}
+
+body:not([data-page="home"]) .hero-nav-btn {
+  background-color: var(--glass-bg-dark);
+  -webkit-backdrop-filter: blur(16px) saturate(var(--glass-saturate));
+  backdrop-filter: blur(16px) saturate(var(--glass-saturate));
+  border: 1px solid rgba(250, 248, 244, 0.32);
+  box-shadow: var(--glass-highlight-dark);
+}
+
+/* --- 4. Badge & Tombol Cepat pada Foto Produk --- */
+.product-badge {
+  background: linear-gradient(135deg, rgba(255, 253, 249, 0.9) 0%, rgba(247, 240, 223, 0.82) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(var(--glass-saturate));
+  backdrop-filter: blur(16px) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 12px rgba(31, 25, 22, 0.1), var(--glass-highlight);
+  border-radius: 6px;
+  color: #2A160C;
+}
+
+.product-badge.badge-promo {
+  background: linear-gradient(135deg, rgba(50, 27, 15, 0.88) 0%, var(--glass-bg-dark-strong) 100%);
+  border: 1px solid rgba(231, 201, 131, 0.38);
+  box-shadow: 0 4px 14px rgba(31, 25, 22, 0.2), var(--glass-highlight-dark);
+  color: #FAF8F4;
+}
+
+.product-wish-btn {
+  background: rgba(250, 248, 244, 0.86);
+  -webkit-backdrop-filter: blur(16px) saturate(var(--glass-saturate));
+  backdrop-filter: blur(16px) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 12px rgba(31, 25, 22, 0.12), var(--glass-highlight);
+  color: #1F1916;
+}
+
+.product-wish-btn.active {
+  background-color: var(--glass-bg-dark-strong);
+  border-color: rgba(231, 201, 131, 0.45);
+  color: #FAF8F4;
+}
+
+.quick-add-btn {
+  background: linear-gradient(135deg, rgba(35, 24, 18, 0.84) 0%, rgba(50, 27, 15, 0.78) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(var(--glass-saturate));
+  backdrop-filter: blur(16px) saturate(var(--glass-saturate));
+  border: 1px solid rgba(250, 248, 244, 0.3);
+  box-shadow: 0 6px 18px rgba(20, 14, 10, 0.22), var(--glass-highlight-dark);
+  border-radius: 8px;
+  color: #FFFFFF;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body:not([data-page="home"]) .hero-nav-btn:hover {
+    background-color: var(--glass-bg-dark-strong);
+  }
+
+  .product-wish-btn:hover {
+    background-color: var(--glass-bg-dark-strong);
+    border-color: rgba(231, 201, 131, 0.45);
+    color: #FAF8F4;
+  }
+
+  .quick-add-btn:hover {
+    background: rgba(112, 81, 22, 0.94);
+    border-color: rgba(255, 252, 246, 0.55);
+  }
+}
+
+/* --- Fallback: Browser Tanpa Dukungan backdrop-filter --- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body:not([data-page="home"]) .site-header,
+  .side-drawer,
+  .search-overlay {
+    background: #FAF8F4;
+  }
+
+  body:not([data-page="home"]) .hero-content,
+  body:not([data-page="home"]) .hero-nav-btn,
+  .quick-add-btn,
+  .product-badge.badge-promo {
+    background: #231812;
+  }
+
+  .product-badge,
+  .product-wish-btn {
+    background: #FAF8F4;
+  }
+}
+
+/* --- Aksesibilitas: Nonaktifkan Transparansi Bila Diminta Sistem --- */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body:not([data-page="home"]) .site-header,
+  .side-drawer,
+  .search-overlay,
+  body:not([data-page="home"]) .hero-content,
+  body:not([data-page="home"]) .hero-nav-btn,
+  .product-badge,
+  .product-badge.badge-promo,
+  .product-wish-btn,
+  .quick-add-btn {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  body:not([data-page="home"]) .site-header,
+  .side-drawer,
+  .search-overlay,
+  .product-badge,
+  .product-wish-btn {
+    background: #FAF8F4;
+    border-color: #321B0F;
+  }
+
+  body:not([data-page="home"]) .hero-content,
+  body:not([data-page="home"]) .hero-nav-btn,
+  .quick-add-btn,
+  .product-badge.badge-promo {
+    background: #1F140E;
+    border-color: #E7C983;
+  }
+}

@@ -3,72 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Hubungi Giri Batik, lokasi sanggar dan butik di Yogyakarta, Solo, dan Jakarta, formulir konsultasi pesanan, serta pertanyaan umum.">
+  <meta name="description" content="Hubungi Giri Batik di Area Tugu Yogyakarta, jam buka, peta lokasi, formulir konsultasi pesanan, dan pertanyaan umum.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Giri Batik">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Kontak &amp; Galeri Butik — Giri Batik">
+  <meta property="og:description" content="Informasi lokasi butik Giri Batik di Area Tugu Yogyakarta, WhatsApp, email, Instagram, dan formulir konsultasi.">
+  <meta property="og:image" content="assets/images/hero-banner-1.jpg">
   <title>Kontak &amp; Galeri Butik — Giri Batik</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/glass.css">
 </head>
-<body>
+<body data-page="kontak">
 
-  <div class="announcement-bar">
-    Gratis Pengiriman Pulau Jawa min. Rp 1.000.000 &nbsp;•&nbsp; <span>Setiap Motif Menyimpan Cerita</span>
-  </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand-logo" aria-label="Beranda Giri Batik">
-        <div class="brand-mark">
-          <svg width="22" height="22" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6">
-            <polygon points="50,10 90,50 50,90 10,50"/>
-            <circle cx="50" cy="50" r="16" fill="currentColor"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">Giri Batik</span>
-          <span class="brand-tagline">Yogyakarta • Est. 1998</span>
-        </div>
-      </a>
-
-      <nav class="main-nav" aria-label="Navigasi Utama">
-        <a href="index.html" class="nav-link">Beranda</a>
-        <a href="koleksi.html" class="nav-link">Koleksi</a>
-        <a href="tentang.html" class="nav-link">Tentang Kami</a>
-        <a href="layanan.html" class="nav-link">Layanan &amp; Korporat</a>
-        <a href="kontak.html" class="nav-link active">Kontak &amp; Galeri</a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" class="icon-btn" id="btn-open-search" title="Cari Koleksi" aria-label="Cari Koleksi">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </button>
-
-        <button type="button" class="icon-btn" id="btn-open-wish" title="Koleksi Favorit" aria-label="Koleksi Favorit">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-          <span class="badge-count" id="wish-badge">0</span>
-        </button>
-
-        <button type="button" class="icon-btn" id="btn-open-cart" title="Tas Belanja" aria-label="Tas Belanja">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span class="badge-count" id="cart-badge">0</span>
-        </button>
-
-        <button type="button" class="mobile-menu-btn" id="btn-open-menu" aria-label="Buka Menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <div id="site-announcement" class="announcement-bar"></div>
+  <header id="site-header" class="site-header"></header>
 
   <main>
     <section class="page-banner">
@@ -80,49 +31,44 @@
         </div>
         <h1 class="section-heading">Galeri Butik &amp; Konsultasi</h1>
         <p class="section-subtitle" style="margin-inline:auto; margin-top:0.55rem;">
-          Kunjungi butik kami untuk melihat langsung tekstur kain, atau konsultasikan kebutuhan busana batik Anda bersama tim stylist kami.
+          Kunjungi butik kami untuk melihat langsung tekstur kain, atau konsultasikan kebutuhan busana batik Anda bersama tim kami.
         </p>
       </div>
     </section>
 
-    <!-- Lokasi Galeri & Formulir -->
+    <!-- Lokasi Galeri, Peta & Formulir -->
     <section class="section">
       <div class="container">
         <div class="contact-layout">
           <div style="display:flex; flex-direction:column; gap:1.25rem;">
-            <span class="eyebrow">Butik &amp; Sanggar Resmi</span>
+            <span class="eyebrow">Butik &amp; Galeri Resmi</span>
             <h2 class="section-heading">Kunjungi Rumah Giri Batik</h2>
 
-            <div class="service-card" style="padding: 1.4rem;">
-              <strong style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--primary);">1. Sanggar &amp; Butik Utama (Yogyakarta)</strong>
-              <p style="font-size: 0.88rem; color: var(--text-muted);">
-                Jl. Giri Indah No. 45, Dlingo, Bantul, D.I. Yogyakarta 55783<br>
-                Buka Setiap Hari: 09.00 – 18.00 WIB
-              </p>
+            <div class="service-card" style="padding: 1.5rem;" id="contact-info-card">
+              <strong style="font-family: var(--font-serif); font-size: 1.3rem; color: var(--primary);">Butik Utama Giri Batik</strong>
+              <p style="font-size: 0.9rem; color: var(--text-muted);" id="contact-location-text"></p>
+              <div style="display:flex; flex-direction:column; gap:0.35rem; font-size:0.88rem; color: var(--text-main);" id="contact-channels"></div>
             </div>
 
-            <div class="service-card" style="padding: 1.4rem;">
-              <strong style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--primary);">2. Galeri Surakarta (Laweyan)</strong>
-              <p style="font-size: 0.88rem; color: var(--text-muted);">
-                Jl. Slamet Riyadi No. 128, Laweyan, Surakarta, Jawa Tengah<br>
-                Buka Setiap Hari: 10.00 – 20.00 WIB
-              </p>
+            <div class="service-card" style="padding: 0; overflow: hidden;">
+              <iframe
+                id="contact-map-frame"
+                title="Peta Lokasi Area Tugu Yogyakarta"
+                src="about:blank"
+                width="600"
+                height="280"
+                style="border:0; width:100%; height:280px; display:block;"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
             </div>
 
-            <div class="service-card" style="padding: 1.4rem;">
-              <strong style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--primary);">3. Butik Showcase Jakarta Selatan</strong>
-              <p style="font-size: 0.88rem; color: var(--text-muted);">
-                Jl. Kemang Raya No. 72, Bangka, Jakarta Selatan<br>
-                Selasa – Minggu: 10.00 – 20.00 WIB
-              </p>
-            </div>
-
-            <div style="padding-top:0.5rem;">
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-                <strong>Layanan Pelanggan:</strong> +62 812-3456-7890 &bull; info@giribatik.co.id
-              </p>
-              <a href="https://wa.me/6281234567890?text=Halo%20Giri%20Batik,%20saya%20ingin%20berkonsultasi" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; padding-top:0.25rem;">
+              <a href="#" id="contact-wa-cta" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
                 Chat WhatsApp Sekarang
+              </a>
+              <a href="#" id="contact-ig-cta" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                Kunjungi Instagram
               </a>
             </div>
           </div>
@@ -139,7 +85,7 @@
 
               <div class="form-group">
                 <label for="c-phone">Nomor WhatsApp / Email</label>
-                <input type="text" id="c-phone" class="form-control" placeholder="0812xxxx atau email@domain.com" required>
+                <input type="text" id="c-phone" class="form-control" placeholder="0851xxxx atau email@domain.com" required>
               </div>
 
               <div class="form-group">
@@ -159,6 +105,7 @@
               </div>
 
               <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan via WhatsApp</button>
+              <p id="contact-form-status" role="status" aria-live="polite" style="font-size:0.84rem; color:var(--success); margin-top:0.75rem; min-height:1.2em;"></p>
             </form>
           </div>
         </div>
@@ -175,42 +122,42 @@
 
         <div class="faq-list" id="faq-list">
           <div class="faq-item open">
-            <button type="button" class="faq-question">
+            <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-ans-1">
               <span>Apakah bisa menukar ukuran jika baju kurang pas?</span>
-              <span>+</span>
+              <span aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
+            <div class="faq-answer" id="faq-ans-1">
               Tentu bisa. Giri Batik menyediakan garansi tukar ukuran hingga 7 hari sejak paket diterima, selama label tag masih terpasang dan busana belum dicuci.
             </div>
           </div>
 
           <div class="faq-item">
-            <button type="button" class="faq-question">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
               <span>Apakah setiap kain batik tulis disertai sertifikat keaslian?</span>
-              <span>+</span>
+              <span aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
+            <div class="faq-answer" id="faq-ans-2">
               Ya. Setiap pembelian kain batik tulis dan sutra ATBM dilengkapi sertifikat nomor seri resmi, nama pembatik, jenis pewarna alam, serta uraian makna filosofis motif.
             </div>
           </div>
 
           <div class="faq-item">
-            <button type="button" class="faq-question">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
               <span>Berapa lama pengerjaan pesanan seragam atau sarimbit custom?</span>
-              <span>+</span>
+              <span aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
+            <div class="faq-answer" id="faq-ans-3">
               Untuk penjahitan sarimbit atau seragam dari stok kain tersedia memerlukan waktu 10–14 hari kerja. Untuk pembuatan motif khusus perusahaan (custom cap/tulis), estimasi berkisar 3–6 minggu sesuai kerumitan motif.
             </div>
           </div>
 
           <div class="faq-item">
-            <button type="button" class="faq-question">
-              <span>Apakah Giri Batik melayani pengiriman ke luar Pulau Jawa dan mancanegara?</span>
-              <span>+</span>
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
+              <span>Apakah Giri Batik melayani pengiriman ke seluruh Indonesia?</span>
+              <span aria-hidden="true">+</span>
             </button>
-            <div class="faq-answer">
-              Kami melayani pengiriman ke seluruh provinsi di Indonesia serta pengiriman internasional (Singapura, Malaysia, Jepang, Eropa, dan AS) menggunakan kemasan kotak pelindung anti-lembap.
+            <div class="faq-answer" id="faq-ans-4">
+              Ya, kami melayani pengiriman ke Pulau Jawa dan seluruh wilayah Indonesia menggunakan kemasan kotak pelindung rapi agar kain dan busana tiba dalam kondisi prima.
             </div>
           </div>
         </div>
@@ -218,130 +165,48 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h3 style="font-family: var(--font-serif); font-size: 1.65rem; color: #FFFFFF; margin-bottom: 0.65rem;">Giri Batik</h3>
-          <p style="font-size: 0.88rem; color: rgba(250,248,244,0.75); margin-bottom: 1rem;">
-            Rumah batik modern berakar tradisi keraton Yogyakarta &amp; Solo. Menghadirkan busana batik, sarimbit, dan kain tulis berkualitas tinggi sejak 1998.
-          </p>
-          <p style="font-size: 0.84rem; color: rgba(250,248,244,0.85);">
-            <strong>Sanggar &amp; Butik Utama:</strong><br>
-            Jl. Giri Indah No. 45, Dlingo, Bantul, D.I. Yogyakarta 55783<br>
-            WhatsApp: +62 812-3456-7890 &bull; Email: info@giribatik.co.id
-          </p>
-        </div>
+  <footer id="site-footer" class="site-footer"></footer>
+  <div id="site-overlays"></div>
 
-        <div>
-          <h4 class="footer-heading">Koleksi</h4>
-          <ul class="footer-links">
-            <li><a href="koleksi.html?kategori=pria">Busana Pria</a></li>
-            <li><a href="koleksi.html?kategori=wanita">Busana Wanita</a></li>
-            <li><a href="koleksi.html?kategori=sarimbit">Sarimbit &amp; Keluarga</a></li>
-            <li><a href="koleksi.html?kategori=kain">Kain Tulis &amp; Sutra</a></li>
-            <li><a href="koleksi.html?kategori=hampers">Hampers &amp; Gift</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-heading">Perusahaan &amp; Layanan</h4>
-          <ul class="footer-links">
-            <li><a href="tentang.html">Tentang Giri Batik</a></li>
-            <li><a href="tentang.html#proses">Proses Membatik</a></li>
-            <li><a href="layanan.html">Seragam &amp; Korporat</a></li>
-            <li><a href="layanan.html#perawatan">Panduan Perawatan Kain</a></li>
-            <li><a href="kontak.html">Lokasi Butik &amp; FAQ</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-heading">Jurnal Wastra</h4>
-          <p style="font-size: 0.85rem; color: rgba(250,248,244,0.75);">
-            Daftarkan email untuk kabar peluncuran seri terbatas, promo eksklusif, dan undangan pameran sanggar.
-          </p>
-          <form class="footer-newsletter-form" id="footer-newsletter-form">
-            <input type="email" placeholder="Email Anda..." required aria-label="Alamat email">
-            <button type="submit">Daftar</button>
-          </form>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>&copy; 2026 Giri Batik Nusantara. Seluruh Hak Cipta Dilindungi.</span>
-        <div class="footer-social">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
-          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Backdrop & Global Drawers -->
-  <div class="drawer-backdrop" id="drawer-backdrop"></div>
-
-  <div class="search-overlay" id="search-overlay" aria-label="Pencarian Koleksi">
-    <div class="container">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
-        <span class="eyebrow" style="margin:0;">Cari Koleksi Giri Batik</span>
-        <button type="button" class="close-btn" data-close-overlay aria-label="Tutup Pencarian">&times;</button>
-      </div>
-      <form class="search-bar-box" id="global-search-form">
-        <input type="search" id="global-search-input" placeholder="Ketik motif, kategori, bahan...">
-        <button type="submit" class="btn btn-primary btn-sm">Cari</button>
-      </form>
-      <div class="search-results-preview" id="global-search-results"></div>
-    </div>
-  </div>
-
-  <aside class="side-drawer right" id="cart-drawer" aria-label="Tas Belanja">
-    <div class="drawer-header">
-      <h2 class="drawer-title">Tas Belanja</h2>
-      <button type="button" class="close-btn" data-close-overlay aria-label="Tutup Tas Belanja">&times;</button>
-    </div>
-    <div class="drawer-body" id="cart-drawer-body"></div>
-    <div class="drawer-footer">
-      <div style="display:flex; justify-content:space-between; margin-bottom:1rem; font-weight:600;">
-        <span>Subtotal</span>
-        <span id="cart-subtotal">Rp 0</span>
-      </div>
-      <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="cart-wa-checkout" style="width:100%;">
-        Pesan via WhatsApp
-      </a>
-    </div>
-  </aside>
-
-  <aside class="side-drawer right" id="wish-drawer" aria-label="Koleksi Favorit">
-    <div class="drawer-header">
-      <h2 class="drawer-title">Koleksi Favorit</h2>
-      <button type="button" class="close-btn" data-close-overlay aria-label="Tutup Favorit">&times;</button>
-    </div>
-    <div class="drawer-body" id="wish-drawer-body"></div>
-  </aside>
-
-  <aside class="side-drawer left" id="mobile-nav-drawer" aria-label="Menu Mobile">
-    <div class="drawer-header">
-      <h2 class="drawer-title">Menu</h2>
-      <button type="button" class="close-btn" data-close-overlay aria-label="Tutup Menu">&times;</button>
-    </div>
-    <div class="drawer-body">
-      <nav class="mobile-nav-list">
-        <a href="index.html" class="mobile-nav-item">Beranda</a>
-        <a href="koleksi.html" class="mobile-nav-item">Koleksi</a>
-        <a href="tentang.html" class="mobile-nav-item">Tentang Kami</a>
-        <a href="layanan.html" class="mobile-nav-item">Layanan &amp; Korporat</a>
-        <a href="kontak.html" class="mobile-nav-item active">Kontak &amp; Galeri</a>
-      </nav>
-    </div>
-  </aside>
-
-  <button type="button" class="back-to-top" id="back-to-top" aria-label="Kembali ke atas">&uarr;</button>
-
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/components.js"></script>
   <script src="assets/js/products.js"></script>
   <script src="assets/js/app.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      const cfg = window.GIRIBATIK_CONFIG || {};
+      const esc = (window.GiriUtils && window.GiriUtils.escapeHTML) || ((v) => String(v || ""));
+
+      const locEl = document.getElementById("contact-location-text");
+      if (locEl) {
+        locEl.innerHTML = `${esc(cfg.locationLabel)}<br>Buka ${esc(cfg.openingDays)}: ${esc(cfg.openingHours)}`;
+      }
+
+      const channelsEl = document.getElementById("contact-channels");
+      if (channelsEl) {
+        channelsEl.innerHTML = `
+          <div><strong>WhatsApp:</strong> <a href="${esc(cfg.whatsappUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${esc(cfg.whatsappDisplay)}</a></div>
+          <div><strong>Email:</strong> <a href="mailto:${esc(cfg.email)}" style="text-decoration:underline;">${esc(cfg.email)}</a></div>
+          <div><strong>Instagram:</strong> <a href="${esc(cfg.instagramUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${esc(cfg.instagramHandle)}</a></div>
+        `;
+      }
+
+      const mapFrame = document.getElementById("contact-map-frame");
+      if (mapFrame && cfg.mapEmbedUrl) {
+        mapFrame.src = cfg.mapEmbedUrl;
+      }
+
+      const waCta = document.getElementById("contact-wa-cta");
+      if (waCta) {
+        waCta.href = `https://wa.me/${cfg.whatsappNumber || "6285181666986"}?text=${encodeURIComponent(`Halo ${cfg.brandName || "Giri Batik"}, saya ingin berkonsultasi mengenai koleksi batik.`)}`;
+      }
+
+      const igCta = document.getElementById("contact-ig-cta");
+      if (igCta && cfg.instagramUrl) {
+        igCta.href = cfg.instagramUrl;
+        igCta.textContent = `Instagram ${cfg.instagramHandle || ""}`.trim();
+      }
+
       const params = new URLSearchParams(window.location.search);
       const topik = params.get("topik");
       const topicSelect = document.getElementById("c-topic");
@@ -351,6 +216,7 @@
       }
 
       const form = document.getElementById("contact-form");
+      const statusEl = document.getElementById("contact-form-status");
       form?.addEventListener("submit", (e) => {
         e.preventDefault();
         const name = document.getElementById("c-name").value.trim();
@@ -358,15 +224,19 @@
         const topic = topicSelect.options[topicSelect.selectedIndex].text;
         const msg = document.getElementById("c-message").value.trim();
 
-        const waText = `Halo Giri Batik,\nNama: ${name}\nKontak: ${phone}\nKeperluan: ${topic}\nPesan: ${msg}`;
-        window.GiriApp.showToast("Membuka WhatsApp untuk melanjutkan konsultasi...");
-        window.open(`https://wa.me/6281234567890?text=${encodeURIComponent(waText)}`, "_blank", "noopener");
+        const waText = `Halo ${cfg.brandName || "Giri Batik"},\nNama: ${name}\nKontak: ${phone}\nKeperluan: ${topic}\nPesan: ${msg}`;
+        if (statusEl) {
+          statusEl.textContent = "Mengarahkan pesan ke WhatsApp resmi Giri Batik...";
+        }
+        window.open(`https://wa.me/${cfg.whatsappNumber || "6285181666986"}?text=${encodeURIComponent(waText)}`, "_blank", "noopener,noreferrer");
         form.reset();
       });
 
       document.querySelectorAll(".faq-question").forEach((btn) => {
         btn.addEventListener("click", () => {
-          btn.closest(".faq-item").classList.toggle("open");
+          const item = btn.closest(".faq-item");
+          const isOpen = item.classList.toggle("open");
+          btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
         });
       });
     });

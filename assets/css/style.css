@@ -1,6 +1,6 @@
 /* ==========================================================================
    GIRI BATIK — DESIGN SYSTEM & GLOBAL STYLESHEET
-   Terinspirasi estetika editorial wastra modern (Hadinata Batik)
+   Estetika editorial wastra modern (lihat REFERENSI.md)
    Digunakan bersama oleh seluruh halaman HTML terpisah
    ========================================================================== */
 
@@ -85,6 +85,23 @@ button, input, select, textarea {
   font: inherit;
   color: inherit;
   outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-outline-light:focus-visible,
+.hero-nav-btn:focus-visible,
+.quick-add-btn:focus-visible,
+.footer-social a:focus-visible,
+.footer-links a:focus-visible {
+  outline-color: #E7C983;
 }
 
 button {
@@ -189,22 +206,10 @@ ul, ol {
   border: 1px solid var(--primary);
 }
 
-.btn-primary:hover {
-  background-color: var(--primary-hover);
-  border-color: var(--primary-hover);
-  transform: translateY(-1px);
-}
-
 .btn-gold {
   background-color: var(--accent);
   color: #FFFFFF;
   border: 1px solid var(--accent);
-}
-
-.btn-gold:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
-  transform: translateY(-1px);
 }
 
 .btn-outline {
@@ -213,22 +218,10 @@ ul, ol {
   border: 1px solid var(--border-medium);
 }
 
-.btn-outline:hover {
-  border-color: var(--primary);
-  background-color: var(--primary);
-  color: var(--text-inverse);
-}
-
 .btn-outline-light {
   background-color: transparent;
   color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.55);
-}
-
-.btn-outline-light:hover {
-  background-color: #FFFFFF;
-  color: var(--primary);
-  border-color: #FFFFFF;
 }
 
 .btn-sm {
@@ -249,9 +242,35 @@ ul, ol {
   padding-bottom: 0.2rem;
 }
 
-.link-arrow:hover {
-  color: var(--accent-hover);
-  gap: 0.75rem;
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-gold:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    color: var(--text-inverse);
+  }
+
+  .btn-outline-light:hover {
+    background-color: #FFFFFF;
+    color: var(--primary);
+    border-color: #FFFFFF;
+  }
+
+  .link-arrow:hover {
+    color: var(--accent-hover);
+    gap: 0.75rem;
+  }
 }
 
 /* ==========================================================================
@@ -355,9 +374,14 @@ ul, ol {
   transition: width var(--transition);
 }
 
-.nav-link:hover::after,
 .nav-link.active::after {
   width: 100%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover::after {
+    width: 100%;
+  }
 }
 
 .nav-link.active {
@@ -383,9 +407,11 @@ ul, ol {
   transition: background-color var(--transition), color var(--transition);
 }
 
-.icon-btn:hover {
-  background-color: var(--bg-soft);
-  color: var(--primary);
+@media (hover: hover) and (pointer: fine) {
+  .icon-btn:hover {
+    background-color: var(--bg-soft);
+    color: var(--primary);
+  }
 }
 
 .badge-count {
@@ -474,7 +500,8 @@ ul, ol {
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-lg);
-  transition: transform 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  visibility: hidden;
+  transition: transform 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94), visibility 0.32s ease;
 }
 
 .side-drawer.right {
@@ -489,6 +516,7 @@ ul, ol {
 
 .side-drawer.open {
   transform: translateX(0);
+  visibility: visible;
 }
 
 .drawer-header {
@@ -516,9 +544,11 @@ ul, ol {
   color: var(--text-muted);
 }
 
-.close-btn:hover {
-  background-color: var(--bg-soft);
-  color: var(--text-main);
+@media (hover: hover) and (pointer: fine) {
+  .close-btn:hover {
+    background-color: var(--bg-soft);
+    color: var(--text-main);
+  }
 }
 
 .drawer-body {
@@ -563,12 +593,14 @@ ul, ol {
   border-bottom: 1px solid var(--border-light);
   box-shadow: var(--shadow-lg);
   padding-block: 1.75rem;
+  visibility: hidden;
   transform: translateY(-110%);
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, visibility 0.3s ease;
 }
 
 .search-overlay.open {
   transform: translateY(0);
+  visibility: visible;
 }
 
 .search-bar-box {
@@ -603,8 +635,10 @@ ul, ol {
   transition: border-color var(--transition);
 }
 
-.search-mini-card:hover {
-  border-color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .search-mini-card:hover {
+    border-color: var(--accent);
+  }
 }
 
 .search-mini-card img {
@@ -615,7 +649,7 @@ ul, ol {
 }
 
 /* ==========================================================================
-   PRODUCT CARD COMPONENT (Hadinata-inspired clean fashion card)
+   PRODUCT CARD COMPONENT (lihat REFERENSI.md)
    ========================================================================== */
 .product-grid {
   display: grid;
@@ -644,11 +678,6 @@ ul, ol {
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 
-.product-card:hover {
-  border-color: var(--border-light);
-  box-shadow: var(--shadow-sm);
-}
-
 .product-media {
   position: relative;
   aspect-ratio: 3 / 4;
@@ -661,10 +690,6 @@ ul, ol {
   height: 100%;
   object-fit: cover;
   transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.product-card:hover .product-media img {
-  transform: scale(1.05);
 }
 
 .product-badge {
@@ -701,7 +726,6 @@ ul, ol {
   transition: all var(--transition);
 }
 
-.product-wish-btn:hover,
 .product-wish-btn.active {
   background-color: var(--primary);
   color: #FFFFFF;
@@ -719,7 +743,7 @@ ul, ol {
   transition: all var(--transition);
 }
 
-.product-card:hover .product-quick-actions {
+.product-card:focus-within .product-quick-actions {
   opacity: 1;
   transform: translateY(0);
 }
@@ -742,10 +766,6 @@ ul, ol {
   padding: 0.62rem 0.5rem;
   border-radius: var(--radius-xs);
   text-align: center;
-}
-
-.quick-add-btn:hover {
-  background-color: var(--accent);
 }
 
 .product-info {
@@ -771,8 +791,33 @@ ul, ol {
   color: var(--text-main);
 }
 
-.product-title:hover {
-  color: var(--accent-hover);
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover {
+    border-color: var(--border-light);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .product-card:hover .product-media img {
+    transform: scale(1.05);
+  }
+
+  .product-wish-btn:hover {
+    background-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  .product-card:hover .product-quick-actions {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .quick-add-btn:hover {
+    background-color: var(--accent);
+  }
+
+  .product-title:hover {
+    color: var(--accent-hover);
+  }
 }
 
 .product-fabric {
@@ -897,8 +942,10 @@ ul, ol {
   margin-bottom: 0.85rem;
 }
 
-.breadcrumb a:hover {
-  color: var(--primary);
+@media (hover: hover) and (pointer: fine) {
+  .breadcrumb a:hover {
+    color: var(--primary);
+  }
 }
 
 /* ==========================================================================
@@ -923,6 +970,14 @@ ul, ol {
   .footer-grid {
     grid-template-columns: 1.5fr 1fr 1fr 1.25fr;
   }
+  .footer-grid.footer-grid-3 {
+    grid-template-columns: 1.6fr 1fr 1fr;
+  }
+}
+
+.footer-disclaimer {
+  font-size: 0.74rem;
+  color: rgba(250, 248, 244, 0.56);
 }
 
 .footer-heading {
@@ -940,10 +995,6 @@ ul, ol {
   gap: 0.65rem;
   font-size: 0.88rem;
   color: rgba(250, 248, 244, 0.78);
-}
-
-.footer-links a:hover {
-  color: #E2C17A;
 }
 
 .footer-newsletter-form {
@@ -973,10 +1024,6 @@ ul, ol {
   text-transform: uppercase;
 }
 
-.footer-newsletter-form button:hover {
-  background-color: var(--accent-hover);
-}
-
 .footer-bottom {
   padding-top: 1.75rem;
   display: flex;
@@ -1004,11 +1051,6 @@ ul, ol {
   color: rgba(250, 248, 244, 0.85);
 }
 
-.footer-social a:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
 .back-to-top {
   position: fixed;
   bottom: 1.5rem;
@@ -1034,7 +1076,22 @@ ul, ol {
   visibility: visible;
 }
 
-.back-to-top:hover {
-  background-color: var(--primary);
-  color: #FFFFFF;
+@media (hover: hover) and (pointer: fine) {
+  .footer-links a:hover {
+    color: #E2C17A;
+  }
+
+  .footer-newsletter-form button:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .footer-social a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .back-to-top:hover {
+    background-color: var(--primary);
+    color: #FFFFFF;
+  }
 }

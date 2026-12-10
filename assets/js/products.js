@@ -48,7 +48,7 @@ window.GIRIBATIK_PRODUCTS = [
     image: "assets/images/prod-megamendung.jpg",
     sizes: ["S", "M", "L", "XL", "XXL"],
     philosophy: "Awan Megamendung mengajarkan kesejukan hati dan kesabaran pemimpin di tengah situasi apa pun.",
-    description: "Kemeja batik pria motif Megamendung bernuansa biru indigo dalam dan aksen keemasan halus. Dilengkapi furing katun hero yang menyerap keringat dengan potongan modern reguler.",
+    description: "Kemeja batik pria motif Megamendung bernuansa biru indigo dalam dan aksen keemasan halus. Dilengkapi furing katun halus yang menyerap keringat dengan potongan modern reguler.",
     care: "Cuci dengan air dingin tanpa diperas keras, jemur di tempat teduh."
   },
   {
