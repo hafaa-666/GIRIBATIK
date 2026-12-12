@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -11,7 +11,7 @@
   <meta property="og:description" content="Busana batik modern, sarimbit keluarga, dan kain batik tulis pewarna alam khas Yogyakarta sejak 1998.">
   <meta property="og:image" content="assets/images/hero-banner-1.jpg">
   <title>Giri Batik — Setiap Motif Menyimpan Cerita</title>
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/glass.css">
@@ -72,7 +72,7 @@
       </div>
     </section>
 
-    <!-- 2. Belanja Berdasarkan Kategori (Shop by Category) -->
+    <!-- 2. Kategori Koleksi (4 kolom konsisten, ikon motif tanpa pengulangan foto) -->
     <section class="section">
       <div class="container">
         <div class="section-head-row">
@@ -80,48 +80,55 @@
             <span class="eyebrow">Kurasi Kategori</span>
             <h2 class="section-heading">Belanja Berdasarkan Kategori</h2>
           </div>
-          <a href="koleksi.html" class="link-arrow">Lihat Semua Koleksi &rarr;</a>
+          <a href="koleksi.html" class="link-arrow">Semua Kategori &amp; Hampers &rarr;</a>
         </div>
 
-        <div class="category-grid">
-          <a href="koleksi.html?kategori=pria" class="category-card">
-            <img src="assets/images/cat-pria.jpg" alt="Koleksi Kemeja Batik Pria" width="896" height="1200">
-            <div class="category-caption">
-              <h3>Busana Pria</h3>
-              <span>Kemeja &amp; Dobby</span>
-            </div>
+        <div class="home-grid-4">
+          <a href="koleksi.html?kategori=pria" class="category-tile">
+            <span class="category-tile-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="12,3 21,12 12,21 3,12"></polygon>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </span>
+            <h3>Busana Pria</h3>
+            <p>Kemeja batik tulis dan dobby berfuring nyaman untuk agenda kerja maupun acara kenegaraan.</p>
+            <span class="category-tile-cta">Lihat Koleksi &rarr;</span>
           </a>
 
-          <a href="koleksi.html?kategori=wanita" class="category-card">
-            <img src="assets/images/cat-wanita.jpg" alt="Koleksi Busana Batik Wanita" width="385" height="1056">
-            <div class="category-caption">
-              <h3>Busana Wanita</h3>
-              <span>Blouse &amp; Kebaya</span>
-            </div>
+          <a href="koleksi.html?kategori=wanita" class="category-tile">
+            <span class="category-tile-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3c3 4 6 6 6 10a6 6 0 1 1-12 0c0-4 3-6 6-10z"></path>
+              </svg>
+            </span>
+            <h3>Busana Wanita</h3>
+            <p>Tunik kontemporer, blouse dobby, dan set kebaya encim untuk wisuda hingga resepsi.</p>
+            <span class="category-tile-cta">Lihat Koleksi &rarr;</span>
           </a>
 
-          <a href="koleksi.html?kategori=sarimbit" class="category-card">
-            <img src="assets/images/cat-sarimbit.jpg" alt="Koleksi Sarimbit Couple dan Keluarga" width="896" height="1200">
-            <div class="category-caption">
-              <h3>Sarimbit</h3>
-              <span>Couple &amp; Keluarga</span>
-            </div>
+          <a href="koleksi.html?kategori=sarimbit" class="category-tile">
+            <span class="category-tile-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="9" cy="12" r="5"></circle>
+                <circle cx="15" cy="12" r="5"></circle>
+              </svg>
+            </span>
+            <h3>Sarimbit &amp; Keluarga</h3>
+            <p>Paduan serasi pasangan dan keluarga bermotif Sidomukti dan Padma untuk momen spesial.</p>
+            <span class="category-tile-cta">Lihat Koleksi &rarr;</span>
           </a>
 
-          <a href="koleksi.html?kategori=kain" class="category-card">
-            <img src="assets/images/cat-kain.jpg" alt="Koleksi Kain Batik Tulis dan Sutra" width="896" height="1200">
-            <div class="category-caption">
-              <h3>Kain &amp; Sutra</h3>
-              <span>Tulis &amp; ATBM</span>
-            </div>
-          </a>
-
-          <a href="koleksi.html?kategori=hampers" class="category-card">
-            <img src="assets/images/cat-hampers.jpg" alt="Koleksi Hampers Eksklusif Giri Batik" width="896" height="1200">
-            <div class="category-caption">
-              <h3>Hampers</h3>
-              <span>Bingkisan VIP</span>
-            </div>
+          <a href="koleksi.html?kategori=kain" class="category-tile">
+            <span class="category-tile-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="4" y="5" width="16" height="14" rx="2"></rect>
+                <path d="M4 10h16M9 5v14"></path>
+              </svg>
+            </span>
+            <h3>Kain &amp; Sutra</h3>
+            <p>Lembaran kain batik tulis pewarna alam, sutra ATBM, serta selendang truntum pilihan kolektor.</p>
+            <span class="category-tile-cta">Lihat Koleksi &rarr;</span>
           </a>
         </div>
       </div>
@@ -138,47 +145,12 @@
           <a href="koleksi.html?sort=newest" class="link-arrow">Jelajahi Semua &rarr;</a>
         </div>
 
-        <div class="product-grid product-grid-4" id="home-new-arrivals"></div>
+        <div class="home-grid-4" id="home-new-arrivals"></div>
       </div>
     </section>
 
-    <!-- 4. Editorial Brand Story Banner (Ilustrasi vektor ornamen batik agar tidak menduplikasi foto) -->
-    <section class="section-sm">
-      <div class="container">
-        <div class="editorial-split">
-          <div class="editorial-media" style="background: linear-gradient(135deg, #231812 0%, #3A2519 58%, #4F3222 100%); display:flex; align-items:center; justify-content:center; padding: 2.5rem;">
-            <svg viewBox="0 0 360 280" width="360" height="280" role="img" aria-label="Ilustrasi ornamen geometris motif Kawung dan Parang Giri Batik" style="width:100%; max-width:340px; height:auto;">
-              <rect x="10" y="10" width="340" height="260" rx="8" fill="none" stroke="#B88E38" stroke-opacity="0.45" stroke-width="1.5"/>
-              <rect x="24" y="24" width="312" height="232" rx="4" fill="none" stroke="#E7C983" stroke-opacity="0.25" stroke-width="1"/>
-              <g transform="translate(180 140)" stroke="#E7C983" fill="none">
-                <polygon points="0,-78 78,0 0,78 -78,0" stroke-width="1.6" stroke-opacity="0.75"/>
-                <polygon points="0,-54 54,0 0,54 -54,0" stroke-width="1.2" stroke-opacity="0.5"/>
-                <circle cx="0" cy="-26" r="18" fill="#B88E38" fill-opacity="0.22" stroke-width="1.2"/>
-                <circle cx="26" cy="0" r="18" fill="#B88E38" fill-opacity="0.22" stroke-width="1.2"/>
-                <circle cx="0" cy="26" r="18" fill="#B88E38" fill-opacity="0.22" stroke-width="1.2"/>
-                <circle cx="-26" cy="0" r="18" fill="#B88E38" fill-opacity="0.22" stroke-width="1.2"/>
-                <circle cx="0" cy="0" r="10" fill="#E7C983"/>
-              </g>
-              <text x="180" y="238" text-anchor="middle" fill="#FAF8F4" font-family="Georgia, serif" font-size="13" letter-spacing="4">WARISAN WASTRA 1998</text>
-            </svg>
-          </div>
-          <div class="editorial-body">
-            <span class="eyebrow">Filosofi Giri Batik</span>
-            <h2 class="section-heading">Kenyamanan Modern, Mutu Warisan Keraton</h2>
-            <p class="section-subtitle">
-              Sejak 1998 dengan sanggar produksi di perbukitan Dlingo, Bantul, Yogyakarta, Giri Batik menjaga pakem canting tangan murni menggunakan katun primissima, dobby tenun, hingga sutra ATBM yang sejuk untuk aktivitas masa kini.
-            </p>
-            <blockquote class="editorial-quote">
-              &ldquo;Ketika canting menyentuh kain mori, di sanalah doa, ketekunan, dan martabat budaya menyatu.&rdquo;
-            </blockquote>
-            <a href="tentang.html" class="btn btn-primary">Pelajari Proses &amp; Sejarah</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Produk Terlaris (Best Sellers) -->
-    <section class="section bg-surface">
+    <!-- 4. Karya Paling Diminati (Best Sellers) -->
+    <section class="section">
       <div class="container">
         <div class="section-head-row">
           <div>
@@ -188,98 +160,85 @@
           <a href="koleksi.html" class="link-arrow">Lihat Katalog Lengkap &rarr;</a>
         </div>
 
-        <div class="product-grid product-grid-4" id="home-best-sellers"></div>
+        <div class="home-grid-4" id="home-best-sellers"></div>
       </div>
     </section>
 
-    <!-- 6. Panduan Momen & Layanan Khusus (Occasion Guide) -->
-    <section class="section">
+    <!-- 5. Cerita Singkat & Keunggulan (Tata letak konsisten rata kiri, grid 4 kolom sama) -->
+    <section class="section bg-surface">
       <div class="container">
-        <div class="section-head-center">
-          <span class="eyebrow">Panduan Busana</span>
-          <h2 class="section-heading">Hadir Istimewa di Setiap Momen</h2>
+        <div class="home-story-block">
+          <span class="eyebrow">Filosofi Giri Batik</span>
+          <h2 class="section-heading">Kenyamanan Modern, Mutu Warisan Keraton</h2>
           <p class="section-subtitle">
-            Temukan padu padan batik yang tepat untuk agenda formal, hari bahagia keluarga, hingga kebutuhan seragam perusahaan.
+            Sejak 1998 dengan sanggar produksi di perbukitan Dlingo, Bantul, Yogyakarta, Giri Batik menjaga pakem canting tangan murni menggunakan katun primissima, dobby tenun, hingga sutra ATBM yang sejuk untuk aktivitas masa kini.
           </p>
+          <blockquote class="editorial-quote">
+            &ldquo;Ketika canting menyentuh kain mori, di sanalah doa, ketekunan, dan martabat budaya menyatu.&rdquo;
+          </blockquote>
+          <a href="tentang.html" class="btn btn-primary">Pelajari Proses &amp; Sejarah</a>
         </div>
 
-        <div class="occasion-grid">
-          <a href="koleksi.html?kategori=sarimbit" class="occasion-card">
-            <span class="occasion-num">01</span>
-            <h3>Lamaran &amp; Seserahan</h3>
-            <p>Set sarimbit motif Sidomukti dan Truntum bermakna doa restu untuk pasangan dan keluarga inti.</p>
-            <span class="link-arrow">Pilih Sarimbit &rarr;</span>
-          </a>
-
-          <a href="koleksi.html?kategori=wanita" class="occasion-card">
-            <span class="occasion-num">02</span>
-            <h3>Resepsi &amp; Wisuda</h3>
-            <p>Kebaya encim modern, blouse Sekar Jagad, serta selendang sutra prada emas yang anggun.</p>
-            <span class="link-arrow">Lihat Busana Wanita &rarr;</span>
-          </a>
-
-          <a href="koleksi.html?kategori=pria" class="occasion-card">
-            <span class="occasion-num">03</span>
-            <h3>Kantor &amp; Kenegaraan</h3>
-            <p>Kemeja batik pria berfuring sutra dengan sambungan motif rapi yang berwibawa sepanjang hari.</p>
-            <span class="link-arrow">Lihat Kemeja Pria &rarr;</span>
-          </a>
-
-          <a href="layanan.html" class="occasion-card">
-            <span class="occasion-num">04</span>
-            <h3>Seragam &amp; Hampers Korporat</h3>
-            <p>Layanan desain motif khusus instansi, seragam keluarga besar, dan bingkisan eksklusif berlogo.</p>
-            <span class="link-arrow">Konsultasi Layanan &rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Keunggulan Giri Batik -->
-    <section class="section-sm bg-soft">
-      <div class="container">
-        <div class="pillars-grid">
-          <div class="pillar-item">
+        <div class="home-grid-4">
+          <article class="pillar-card">
             <div class="pillar-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
                 <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
               </svg>
             </div>
-            <h4>Canting &amp; Jahitan Presisi</h4>
-            <p>Motif menyambung simetris pada bagian saku serta potongan pola nyaman.</p>
-          </div>
+            <h3>Canting &amp; Jahitan Presisi</h3>
+            <p>Motif menyambung simetris pada bagian saku serta potongan pola yang nyaman dipakai.</p>
+          </article>
 
-          <div class="pillar-item">
+          <article class="pillar-card">
             <div class="pillar-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
               </svg>
             </div>
-            <h4>Pewarna Soga Alami</h4>
-            <p>Ekstrak kayu tingi, tegeran, dan tarum indigo yang awet dan ramah lingkungan.</p>
-          </div>
+            <h3>Pewarna Soga Alami</h3>
+            <p>Ekstrak kayu tingi, tegeran, dan tarum indigo yang awet serta ramah lingkungan.</p>
+          </article>
 
-          <div class="pillar-item">
+          <article class="pillar-card">
             <div class="pillar-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               </svg>
             </div>
-            <h4>Sertifikat Keaslian</h4>
+            <h3>Sertifikat Keaslian</h3>
             <p>Setiap kain tulis dilengkapi kartu nomor seri dan uraian makna filosofis motif.</p>
-          </div>
+          </article>
 
-          <div class="pillar-item">
+          <article class="pillar-card">
             <div class="pillar-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <polyline points="23 4 23 10 17 10"></polyline>
                 <polyline points="1 20 1 14 7 14"></polyline>
                 <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
               </svg>
             </div>
-            <h4>Garansi Tukar Ukuran</h4>
+            <h3>Garansi Tukar Ukuran</h3>
             <p>Kemudahan penukaran ukuran hingga 7 hari setelah pesanan diterima.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Ajakan (CTA Akhir Konsisten Rata Kiri) -->
+    <section class="section bg-soft">
+      <div class="container">
+        <div class="home-cta-panel">
+          <span class="eyebrow">Layanan Personal &amp; Korporat</span>
+          <h2 class="section-heading">Siapkan Busana Batik Terbaik untuk Agenda Anda</h2>
+          <p class="section-subtitle">
+            Temukan karya siap pakai di katalog kami atau konsultasikan pembuatan seragam instansi, sarimbit keluarga, dan hampers eksklusif bersama tim Giri Batik.
+          </p>
+          <div class="home-cta-actions">
+            <a href="koleksi.html" class="btn btn-primary">Jelajahi Semua Koleksi</a>
+            <a href="layanan.html" class="btn btn-outline">Layanan &amp; Korporat</a>
+            <a href="kontak.html" class="btn btn-gold">Hubungi Galeri</a>
           </div>
         </div>
       </div>
@@ -304,10 +263,9 @@
         newWrap.innerHTML = newest.map((p) => window.GiriApp.buildProductCard(p)).join("");
       }
 
-      const newestIds = new Set(newest.map((p) => p.id));
       const bestWrap = document.getElementById("home-best-sellers");
+      const best = products.filter((p) => p.bestSeller).slice(0, 4);
       if (bestWrap) {
-        const best = products.filter((p) => p.bestSeller && !newestIds.has(p.id)).slice(0, 4);
         bestWrap.innerHTML = best.map((p) => window.GiriApp.buildProductCard(p)).join("");
       }
 

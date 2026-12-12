@@ -157,6 +157,15 @@ body:not([data-page="home"]) .hero-nav-btn {
   color: #FFFFFF;
 }
 
+/* --- 5. Panel Ringkasan Pesanan Checkout (di atas .bg-soft bergradasi hangat) --- */
+.checkout-section-ambient .checkout-summary-card {
+  background: linear-gradient(160deg, rgba(255, 253, 249, 0.88) 0%, var(--glass-bg-strong) 100%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border-warm);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+}
+
 @media (hover: hover) and (pointer: fine) {
   body:not([data-page="home"]) .hero-nav-btn:hover {
     background-color: var(--glass-bg-dark-strong);
@@ -178,7 +187,8 @@ body:not([data-page="home"]) .hero-nav-btn {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   body:not([data-page="home"]) .site-header,
   .side-drawer,
-  .search-overlay {
+  .search-overlay,
+  .checkout-section-ambient .checkout-summary-card {
     background: #FAF8F4;
   }
 
@@ -200,6 +210,7 @@ body:not([data-page="home"]) .hero-nav-btn {
   body:not([data-page="home"]) .site-header,
   .side-drawer,
   .search-overlay,
+  .checkout-section-ambient .checkout-summary-card,
   body:not([data-page="home"]) .hero-content,
   body:not([data-page="home"]) .hero-nav-btn,
   .product-badge,
@@ -213,6 +224,7 @@ body:not([data-page="home"]) .hero-nav-btn {
   body:not([data-page="home"]) .site-header,
   .side-drawer,
   .search-overlay,
+  .checkout-section-ambient .checkout-summary-card,
   .product-badge,
   .product-wish-btn {
     background: #FAF8F4;

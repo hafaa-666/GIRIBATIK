@@ -45,15 +45,14 @@
       })
       .join("");
 
+    const logoPath = cfg.logoPath || "assets/images/logo-giribatik.png";
+    const logoAlt = cfg.logoAlt || `Logo ${cfg.brandName || "Giri Batik"}`;
+    const logoAttrs = getImageSizeAttrs(logoPath);
+
     el.innerHTML = `
       <div class="container header-inner">
         <a href="index.html" class="brand-logo" aria-label="Beranda ${escapeHTML(cfg.brandName)}">
-          <div class="brand-mark" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6">
-              <polygon points="50,10 90,50 50,90 10,50"/>
-              <circle cx="50" cy="50" r="16" fill="currentColor"/>
-            </svg>
-          </div>
+          <img src="${escapeHTML(logoPath)}" alt="${escapeHTML(logoAlt)}" ${logoAttrs} class="brand-logo-img">
           <div class="brand-text">
             <span class="brand-name">${escapeHTML(cfg.brandName)}</span>
             <span class="brand-tagline">${escapeHTML(cfg.cityTagline)}</span>
@@ -102,12 +101,38 @@
     const el = document.getElementById("site-footer");
     if (!el) return;
 
-    const newsletterBlock = cfg.showNewsletter
+    const logoPath = cfg.logoPath || "assets/images/logo-giribatik.png";
+    const logoAlt = cfg.logoAlt || `Logo ${cfg.brandName || "Giri Batik"}`;
+    const logoAttrs = getImageSizeAttrs(logoPath);
+
+    const mapBlock = cfg.mapEmbedUrl
       ? `
         <div>
+          <h4 class="footer-heading">Lokasi Butik</h4>
+          <p style="font-size: 0.84rem; color: rgba(250,248,244,0.78);">
+            ${escapeHTML(cfg.locationLabel || "Area Tugu Yogyakarta")} &bull; ${escapeHTML(cfg.openingHours || "08.00–16.00 WIB")}
+          </p>
+          <div class="footer-map-wrap">
+            <iframe
+              class="footer-map-frame"
+              title="Peta Lokasi ${escapeHTML(cfg.locationLabel || "Area Tugu Yogyakarta")}"
+              src="${escapeHTML(cfg.mapEmbedUrl)}"
+              width="600"
+              height="170"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      `
+      : "";
+
+    const newsletterBlock = cfg.showNewsletter
+      ? `
+        <div style="margin-top: 1.25rem;">
           <h4 class="footer-heading">Jurnal Wastra</h4>
-          <p style="font-size: 0.85rem; color: rgba(250,248,244,0.75);">
-            Daftarkan email untuk kabar peluncuran seri terbatas, promo eksklusif, dan undangan pameran.
+          <p style="font-size: 0.84rem; color: rgba(250,248,244,0.75);">
+            Daftarkan email untuk kabar peluncuran seri terbatas dan undangan pameran.
           </p>
           <form class="footer-newsletter-form" id="footer-newsletter-form">
             <input type="email" placeholder="Email Anda..." required aria-label="Alamat email">
@@ -117,12 +142,11 @@
       `
       : "";
 
-    const gridClass = cfg.showNewsletter ? "footer-grid" : "footer-grid footer-grid-3";
-
     el.innerHTML = `
       <div class="container">
-        <div class="${gridClass}">
+        <div class="footer-grid">
           <div>
+            <img src="${escapeHTML(logoPath)}" alt="${escapeHTML(logoAlt)}" ${logoAttrs} class="footer-logo-img">
             <h3 style="font-family: var(--font-serif); font-size: 1.65rem; color: #FFFFFF; margin-bottom: 0.65rem;">${escapeHTML(cfg.brandName)}</h3>
             <p style="font-size: 0.88rem; color: rgba(250,248,244,0.75); margin-bottom: 1rem;">
               ${escapeHTML(cfg.footerDescription)}
@@ -157,7 +181,10 @@
             </ul>
           </div>
 
-          ${newsletterBlock}
+          <div>
+            ${mapBlock}
+            ${newsletterBlock}
+          </div>
         </div>
 
         <div class="footer-bottom">
@@ -213,8 +240,8 @@
             <span>Subtotal</span>
             <span id="cart-subtotal">Rp 0</span>
           </div>
-          <a href="${escapeHTML(cfg.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="cart-wa-checkout" style="width:100%;">
-            Pesan via WhatsApp
+          <a href="checkout.html" class="btn btn-primary" id="cart-checkout-btn" style="width:100%;">
+            Checkout
           </a>
         </div>
       </aside>

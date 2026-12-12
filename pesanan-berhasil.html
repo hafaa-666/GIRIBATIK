@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rincian pesanan Giri Batik yang berhasil dibuat beserta ringkasan item, alamat, biaya, dan tombol konfirmasi WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Giri Batik">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Pesanan Berhasil — Giri Batik">
+  <meta property="og:description" content="Lihat kode pesanan, ringkasan belanja, dan kirim konfirmasi pesanan Anda ke WhatsApp resmi Giri Batik.">
+  <meta property="og:image" content="assets/images/hero-banner-1.jpg">
+  <title>Pesanan Berhasil — Giri Batik</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/glass.css">
+</head>
+<body data-page="pesanan-berhasil">
+
+  <div id="site-announcement" class="announcement-bar"></div>
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Beranda</a>
+          <span>/</span>
+          <a href="checkout.html">Checkout</a>
+          <span>/</span>
+          <span>Pesanan Berhasil</span>
+        </div>
+        <h1 class="section-heading">Status Pesanan Anda</h1>
+      </div>
+    </section>
+
+    <section class="section bg-soft">
+      <div class="container" id="order-success-root">
+        <div class="order-success-empty" id="order-empty-state" hidden>
+          <span class="eyebrow">Belum Ada Pesanan</span>
+          <h2 class="section-heading" style="font-size: clamp(1.65rem, 3vw, 2.1rem); margin-bottom: 0.65rem;">Tidak Ada Pesanan Tersimpan</h2>
+          <p class="section-subtitle" style="margin-inline: auto; margin-bottom: 1.65rem;">
+            Anda belum membuat pesanan pada sesi ini atau data pesanan telah dibersihkan. Silakan pilih koleksi batik dan selesaikan formulir checkout terlebih dahulu.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.85rem;">
+            <a href="koleksi.html" class="btn btn-primary">Jelajahi Koleksi</a>
+            <a href="checkout.html" class="btn btn-outline">Buka Halaman Checkout</a>
+          </div>
+        </div>
+
+        <div id="order-detail-wrap" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <div id="site-overlays"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const app = window.GiriApp;
+      const cfg = window.GIRIBATIK_CONFIG || {};
+      const checkoutCfg = cfg.checkout || {};
+      const esc =
+        (window.GiriUtils && window.GiriUtils.escapeHTML) ||
+        (app && app.escapeHTML) ||
+        ((v) => String(v || ""));
+      const getImageSizeAttrs =
+        (window.GiriUtils && window.GiriUtils.getImageSizeAttrs) || (() => "");
+      const formatRupiah =
+        (app && app.formatRupiah) || window.formatRupiah || ((n) => "Rp " + Number(n || 0));
+
+      const emptyEl = document.getElementById("order-empty-state");
+      const wrapEl = document.getElementById("order-detail-wrap");
+      const order = app && typeof app.getLastOrder === "function" ? app.getLastOrder() : null;
+
+      if (!order) {
+        if (emptyEl) emptyEl.hidden = false;
+        if (wrapEl) wrapEl.hidden = true;
+        return;
+      }
+
+      if (emptyEl) emptyEl.hidden = true;
+      if (!wrapEl) return;
+
+      const methodObj = (checkoutCfg.paymentMethods || []).find((m) => m.id === order.payment.methodId) || {};
+      const paymentLabel = order.payment.provider
+        ? `${order.payment.methodLabel} — ${order.payment.provider}`
+        : order.payment.methodLabel;
+
+      const addressLines = [
+        order.address.fullAddress,
+        `Kec. ${order.address.district}, ${order.address.city}`,
+        `${order.address.province} ${order.address.postalCode}`,
+        order.address.landmark ? `Patokan: ${order.address.landmark}` : ""
+      ].filter(Boolean);
+
+      const itemsHTML = order.items
+        .map((item) => {
+          const lineTotal = item.price * item.qty;
+          const sizeAttrs = getImageSizeAttrs(item.image);
+          return `
+            <div class="summary-item">
+              <img src="${esc(item.image)}" alt="${esc(item.name)}" ${sizeAttrs}>
+              <div class="summary-item-info">
+                <span class="summary-item-name">${esc(item.name)}</span>
+                <span class="summary-item-meta">Varian: ${esc(item.size)} &bull; ${Number(item.qty)} &times; ${esc(formatRupiah(item.price))}</span>
+              </div>
+              <span class="summary-item-price">${esc(formatRupiah(lineTotal))}</span>
+            </div>
+          `;
+        })
+        .join("");
+
+      const shippingDisplay = order.shipping.isFreeShipping
+        ? `<span style="text-decoration:line-through; color:var(--text-light); margin-right:0.35rem;">${esc(formatRupiah(order.shipping.baseCost))}</span> <strong style="color:var(--success);">Gratis Ongkir Pulau Jawa</strong>`
+        : esc(formatRupiah(order.shippingCost));
+
+      const waUrl = app.buildOrderWhatsAppUrl(order);
+
+      wrapEl.hidden = false;
+      wrapEl.innerHTML = `
+        <div class="order-code-banner">
+          <span class="eyebrow" style="color: var(--success);">Pesanan Tercatat di Peramban</span>
+          <h2 class="section-heading" style="font-size: clamp(1.75rem, 3.2vw, 2.35rem);">Terima Kasih, ${esc(order.customer.name)}</h2>
+          <p style="font-size: 0.92rem; color: var(--text-muted); margin-top: 0.5rem;">
+            Silakan tekan tombol WhatsApp di bawah untuk mengirimkan rincian pesanan ini ke tim resmi ${esc(cfg.brandName || "Giri Batik")}.
+          </p>
+          <div class="order-code-pill" aria-label="Kode Pesanan">${esc(order.code)}</div>
+        </div>
+
+        <div class="order-detail-grid">
+          <div class="order-card">
+            <span class="eyebrow">Rincian Item &amp; Pengiriman</span>
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem;">Daftar Produk</h3>
+            <div class="summary-items-list">${itemsHTML}</div>
+
+            <div class="order-meta-grid">
+              <div class="order-meta-box">
+                <h3>Data Penerima</h3>
+                <p><strong>${esc(order.customer.name)}</strong></p>
+                <p>WhatsApp: ${esc(order.customer.whatsapp)}</p>
+                ${order.customer.email ? `<p>Email: ${esc(order.customer.email)}</p>` : ""}
+              </div>
+
+              <div class="order-meta-box">
+                <h3>Alamat Pengiriman</h3>
+                ${addressLines.map((line) => `<p>${esc(line)}</p>`).join("")}
+              </div>
+            </div>
+
+            <div class="order-meta-box" style="margin-top: 1rem;">
+              <h3>Catatan Pesanan</h3>
+              <p>${order.notes ? esc(order.notes) : "-"}</p>
+            </div>
+          </div>
+
+          <aside class="order-card">
+            <span class="eyebrow">Pembayaran &amp; Konfirmasi</span>
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 1rem;">Ringkasan Pembayaran</h3>
+
+            <div class="summary-totals">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <strong>${esc(formatRupiah(order.subtotal))}</strong>
+              </div>
+              <div class="summary-row">
+                <span>Ongkos Kirim (${esc(order.shipping.courier)})</span>
+                <span>${shippingDisplay}</span>
+              </div>
+              <div class="summary-row">
+                <span>Estimasi Tiba</span>
+                <span>${esc(order.shipping.etdDays)}</span>
+              </div>
+              <div class="summary-row">
+                <span>Metode Pembayaran</span>
+                <strong>${esc(paymentLabel)}</strong>
+              </div>
+              <div class="summary-row summary-total">
+                <span>Total Pembayaran</span>
+                <span>${esc(formatRupiah(order.total))}</span>
+              </div>
+            </div>
+
+            <div class="payment-info-note" style="margin-top: 1.15rem;">
+              <strong style="display:block; margin-bottom:0.25rem;">Petunjuk Pembayaran (${esc(paymentLabel)}):</strong>
+              <p>${esc(methodObj.instruction || "")}</p>
+              <p style="margin-top:0.45rem; font-weight:600;">${esc(checkoutCfg.paymentConfirmationNote || "Detail pembayaran dikirim melalui WhatsApp setelah pesanan dikonfirmasi.")}</p>
+            </div>
+
+            <p class="privacy-box" style="margin-top: 1rem;">
+              ${esc(checkoutCfg.privacyNotice || "Data pesanan hanya tersimpan lokal di peramban Anda dan dikirimkan langsung ke WhatsApp oleh pembeli.")}
+            </p>
+
+            <div style="display:flex; flex-direction:column; gap:0.75rem; margin-top: 1.25rem;">
+              <a href="${esc(waUrl)}" id="order-wa-send" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+                Kirim Pesanan via WhatsApp
+              </a>
+              <a href="koleksi.html" class="btn btn-outline" style="width:100%;">
+                Kembali ke Koleksi
+              </a>
+            </div>
+          </aside>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>

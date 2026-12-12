@@ -69,10 +69,22 @@ function collectHtmlTargets(content) {
 
 function collectJsTargets(content) {
   const targets = [];
-  const strRegex = /["']((?:assets\/[^"']+\.(?:jpg|jpeg|png|webp|svg|css|js))|(?:[a-z0-9_-]+\.html(?:\?[^"']*)?))["']/gi;
+  const strRegex = /["'`]((?:assets\/[^"'`$]+\.(?:jpg|jpeg|png|webp|svg|css|js))|(?:[a-z0-9_-]+\.html(?:\?[^"'`]*)?))["'`]/gi;
   let match;
   while ((match = strRegex.exec(content)) !== null) {
-    targets.push(match[1]);
+    const candidate = match[1];
+    if (candidate.includes("${")) continue;
+    targets.push(candidate);
+  }
+  return targets;
+}
+
+function collectInlineScriptTargets(html) {
+  const targets = [];
+  const scriptRegex = /<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;
+  let match;
+  while ((match = scriptRegex.exec(html)) !== null) {
+    targets.push(...collectJsTargets(match[1]));
   }
   return targets;
 }
@@ -118,6 +130,9 @@ function run() {
     const content = fs.readFileSync(file, "utf8");
     for (const target of collectHtmlTargets(content)) {
       verify(file, path.dirname(file), target);
+    }
+    for (const target of collectInlineScriptTargets(content)) {
+      verify(file, ROOT_DIR, target);
     }
   }
 

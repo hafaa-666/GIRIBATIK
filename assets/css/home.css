@@ -1,5 +1,6 @@
 /* ==========================================================================
    GIRI BATIK — BERANDA (HOME PAGE) STYLESHEET (assets/css/home.css)
+   Tata letak konsisten: seluruh seksi sejajar rata kiri dan memakai grid 4 kolom seragam.
    ========================================================================== */
 
 /* --- Hero Slider --- */
@@ -21,8 +22,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-slide,
-  .hero-dot,
-  .category-card img {
+  .hero-dot {
     transition: none;
   }
 }
@@ -137,100 +137,81 @@
   width: 42px;
 }
 
-/* --- Shop by Category Grid --- */
-.category-grid {
+/* --- Grid 4 Kolom Konsisten di Seluruh Beranda --- */
+.home-grid-4 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
-@media (min-width: 768px) {
-  .category-grid {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1.2rem;
+@media (min-width: 1024px) {
+  .home-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 }
 
-.category-card {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
+/* --- Kartu Kategori (tanpa pengulangan foto produk) --- */
+.category-tile {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-xs);
-  background-color: var(--bg-soft);
-}
-
-.category-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  transition: transform 0.65s ease;
+  padding: 1.65rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: border-color var(--transition), transform var(--transition);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .category-card:hover img {
-    transform: scale(1.06);
+  .category-tile:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
   }
 }
 
-.category-caption {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(20, 14, 10, 0) 48%, rgba(20, 14, 10, 0.78) 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.25rem 1rem;
-  color: #FFFFFF;
-}
-
-.category-caption h3 {
-  font-family: var(--font-serif);
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-
-.category-caption span {
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #E7C983;
-  margin-top: 0.2rem;
-}
-
-/* --- Editorial Story Split Banner --- */
-.editorial-split {
-  display: grid;
-  grid-template-columns: 1fr;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-light);
-}
-
-@media (min-width: 900px) {
-  .editorial-split {
-    grid-template-columns: 1.05fr 1fr;
-  }
-}
-
-.editorial-media {
-  position: relative;
-  min-height: 360px;
-  overflow: hidden;
-}
-
-.editorial-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.editorial-body {
-  padding: clamp(2rem, 5vw, 4rem);
-  display: flex;
-  flex-direction: column;
+.category-tile-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-xs);
+  background-color: var(--accent-soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  margin-bottom: 0.25rem;
+}
+
+.category-tile h3 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.category-tile p {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.category-tile-cta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-top: 0.35rem;
+}
+
+/* --- Cerita Singkat (Rata Kiri Konsisten, Tanpa Pola Zig-Zag) --- */
+.home-story-block {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 1.15rem;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
 }
 
 .editorial-quote {
@@ -242,91 +223,53 @@
   padding-left: 1rem;
 }
 
-/* --- Occasion Cards (Belanja Sesuai Acara) --- */
-.occasion-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-@media (min-width: 768px) {
-  .occasion-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.occasion-card {
-  background-color: var(--bg-surface);
+.pillar-card {
+  background-color: var(--bg-page);
   border: 1px solid var(--border-light);
-  padding: 1.75rem 1.4rem;
+  border-radius: var(--radius-xs);
+  padding: 1.5rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  transition: border-color var(--transition), transform var(--transition);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .occasion-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-3px);
-  }
-}
-
-.occasion-num {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--accent);
-}
-
-.occasion-card h3 {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-}
-
-.occasion-card p {
-  font-size: 0.86rem;
-  color: var(--text-muted);
-  flex: 1;
-}
-
-/* --- Value Pillars --- */
-.pillars-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-}
-
-@media (min-width: 900px) {
-  .pillars-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.pillar-item {
-  text-align: center;
-  padding: 1.25rem 0.75rem;
+  align-items: flex-start;
+  gap: 0.55rem;
 }
 
 .pillar-icon {
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 0.9rem;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background-color: var(--accent-soft);
   color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-bottom: 0.2rem;
 }
 
-.pillar-item h4 {
+.pillar-card h3 {
   font-family: var(--font-serif);
-  font-size: 1.2rem;
-  margin-bottom: 0.35rem;
+  font-size: 1.25rem;
+  color: var(--primary);
 }
 
-.pillar-item p {
-  font-size: 0.84rem;
+.pillar-card p {
+  font-size: 0.85rem;
   color: var(--text-muted);
+}
+
+/* --- Ajakan Akhir (CTA Konsisten Rata Kiri) --- */
+.home-cta-panel {
+  border-top: 1px solid var(--border-medium);
+  padding-top: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.home-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
 }

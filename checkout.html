@@ -1,0 +1,224 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Checkout pesanan Giri Batik: isi alamat pengiriman, pilih kurir, estimasi ongkos kirim, dan metode pembayaran.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Giri Batik">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Checkout Pesanan — Giri Batik">
+  <meta property="og:description" content="Selesaikan rincian pengiriman dan metode pembayaran pesanan koleksi Giri Batik Anda.">
+  <meta property="og:image" content="assets/images/hero-banner-1.jpg">
+  <title>Checkout Pesanan — Giri Batik</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/glass.css">
+</head>
+<body data-page="checkout">
+
+  <div id="site-announcement" class="announcement-bar"></div>
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Beranda</a>
+          <span>/</span>
+          <a href="koleksi.html">Koleksi</a>
+          <span>/</span>
+          <span>Checkout</span>
+        </div>
+        <h1 class="section-heading">Checkout Pesanan</h1>
+        <p class="section-subtitle" style="margin-inline:auto; margin-top:0.55rem;">
+          Lengkapi data penerima, alamat pengiriman, kurir, dan metode pembayaran sebelum membuat pesanan.
+        </p>
+      </div>
+    </section>
+
+    <section class="section bg-soft checkout-section-ambient">
+      <div class="container">
+        <!-- Keadaan Keranjang Kosong -->
+        <div class="checkout-empty-card" id="checkout-empty-state" hidden>
+          <span class="eyebrow">Tas Belanja Kosong</span>
+          <h2 class="section-heading" style="font-size: clamp(1.65rem, 3vw, 2.1rem); margin-bottom: 0.65rem;">Belum Ada Koleksi di Tas Belanja</h2>
+          <p class="section-subtitle" style="margin-inline: auto; margin-bottom: 1.65rem;">
+            Silakan pilih busana batik atau kain tulis terlebih dahulu dari katalog kami sebelum melanjutkan ke checkout.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.85rem;">
+            <a href="koleksi.html" class="btn btn-primary">Jelajahi Koleksi</a>
+            <a href="index.html" class="btn btn-outline">Kembali ke Beranda</a>
+          </div>
+        </div>
+
+        <!-- Grid 2 Kolom Checkout -->
+        <div class="checkout-layout" id="checkout-main-grid" hidden>
+          <form class="checkout-form-column" id="checkout-form" novalidate>
+            <div id="checkout-error-summary" class="checkout-error-summary" role="alert" aria-live="polite" hidden></div>
+
+            <!-- 1. Data Pembeli -->
+            <fieldset class="checkout-fieldset">
+              <legend class="checkout-legend">1. Data Pembeli</legend>
+              <div class="form-grid-2">
+                <div class="form-group form-group-full">
+                  <label for="co-name">Nama Lengkap<span class="required-mark" aria-hidden="true">*</span></label>
+                  <input type="text" id="co-name" name="name" class="form-control" autocomplete="name" maxlength="60" placeholder="Contoh: Raka Pradipta" aria-describedby="err-co-name" required>
+                  <p class="field-error" id="err-co-name"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="co-wa">Nomor WhatsApp<span class="required-mark" aria-hidden="true">*</span></label>
+                  <input type="tel" id="co-wa" name="whatsapp" class="form-control" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx atau +628xxxxxxxxxx" aria-describedby="hint-co-wa err-co-wa" required>
+                  <span class="field-hint" id="hint-co-wa">Terima awalan 08xx, 62, atau +62 (9–14 digit).</span>
+                  <p class="field-error" id="err-co-wa"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="co-email">Email (Opsional)</label>
+                  <input type="email" id="co-email" name="email" class="form-control" autocomplete="email" maxlength="100" placeholder="nama@domain.com" aria-describedby="err-co-email">
+                  <p class="field-error" id="err-co-email"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 2. Alamat Pengiriman -->
+            <fieldset class="checkout-fieldset">
+              <legend class="checkout-legend">2. Alamat Pengiriman</legend>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="co-province">Provinsi<span class="required-mark" aria-hidden="true">*</span></label>
+                  <select id="co-province" name="province" class="form-control" aria-describedby="err-co-province" required>
+                    <option value="">-- Pilih Provinsi --</option>
+                  </select>
+                  <p class="field-error" id="err-co-province"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="co-city">Kota / Kabupaten<span class="required-mark" aria-hidden="true">*</span></label>
+                  <input type="text" id="co-city" name="city" class="form-control" autocomplete="address-level2" maxlength="60" placeholder="Contoh: Kota Yogyakarta" aria-describedby="err-co-city" required>
+                  <p class="field-error" id="err-co-city"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="co-district">Kecamatan<span class="required-mark" aria-hidden="true">*</span></label>
+                  <input type="text" id="co-district" name="district" class="form-control" maxlength="60" placeholder="Contoh: Jetis" aria-describedby="err-co-district" required>
+                  <p class="field-error" id="err-co-district"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="co-postal">Kode Pos<span class="required-mark" aria-hidden="true">*</span></label>
+                  <input type="text" id="co-postal" name="postalCode" class="form-control" autocomplete="postal-code" inputmode="numeric" maxlength="5" placeholder="55233" aria-describedby="hint-co-postal err-co-postal" required>
+                  <span class="field-hint" id="hint-co-postal">Tepat 5 digit angka.</span>
+                  <p class="field-error" id="err-co-postal"></p>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="co-address">Alamat Lengkap<span class="required-mark" aria-hidden="true">*</span></label>
+                  <textarea id="co-address" name="fullAddress" rows="3" class="form-control" autocomplete="street-address" maxlength="200" placeholder="Nama jalan, nomor rumah, RT/RW, atau nama gedung..." aria-describedby="hint-co-address err-co-address" required></textarea>
+                  <span class="field-hint" id="hint-co-address">Minimal 10 karakter, maksimal 200 karakter.</span>
+                  <p class="field-error" id="err-co-address"></p>
+                </div>
+
+                <div class="form-group form-group-full" style="margin-bottom: 0;">
+                  <label for="co-landmark">Patokan / Penanda Lokasi (Opsional)</label>
+                  <input type="text" id="co-landmark" name="landmark" class="form-control" maxlength="100" placeholder="Mis. Dekat Tugu Yogyakarta, pagar kayu cokelat" aria-describedby="err-co-landmark">
+                  <p class="field-error" id="err-co-landmark"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 3. Pengiriman -->
+            <fieldset class="checkout-fieldset">
+              <legend class="checkout-legend">3. Pengiriman</legend>
+              <p class="field-hint" id="co-shipping-preview" style="margin-top:0.45rem;"></p>
+              <div class="choice-list" id="co-courier-list" role="radiogroup" aria-label="Pilih Kurir Pengiriman"></div>
+              <p class="field-error" id="err-co-courier" style="margin-top:0.55rem;"></p>
+              <p class="field-hint" id="co-shipping-disclaimer" style="margin-top:0.65rem;"></p>
+            </fieldset>
+
+            <!-- 4. Metode Pembayaran -->
+            <fieldset class="checkout-fieldset">
+              <legend class="checkout-legend">4. Metode Pembayaran</legend>
+              <div class="choice-list" id="co-payment-list" role="radiogroup" aria-label="Pilih Metode Pembayaran"></div>
+              <p class="field-error" id="err-co-payment" style="margin-top:0.55rem;"></p>
+              <p class="payment-info-note" id="co-payment-note"></p>
+            </fieldset>
+
+            <!-- 5. Catatan & Konfirmasi -->
+            <fieldset class="checkout-fieldset">
+              <legend class="checkout-legend">5. Catatan &amp; Persetujuan</legend>
+              <div class="form-group" style="margin-top: 0.75rem;">
+                <label for="co-notes">Catatan Pesanan (Opsional)</label>
+                <textarea id="co-notes" name="notes" rows="3" class="form-control" maxlength="140" placeholder="Mis. Sertakan kartu ucapan, permintaan ukuran lengan, atau jadwal pengiriman..." aria-describedby="hint-co-notes err-co-notes"></textarea>
+                <div class="field-hint-row">
+                  <span class="field-hint" id="hint-co-notes">Maksimal 140 karakter.</span>
+                  <span class="char-counter" id="co-notes-count" aria-live="polite">0/140</span>
+                </div>
+                <p class="field-error" id="err-co-notes"></p>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0.85rem;">
+                <label class="consent-row" for="co-consent">
+                  <input type="checkbox" id="co-consent" name="consent" aria-describedby="err-co-consent" required>
+                  <span>Saya memahami bahwa ini proyek akademik (bisnis fiktif) dan pesanan dikonfirmasi lewat WhatsApp.</span>
+                </label>
+                <p class="field-error" id="err-co-consent"></p>
+              </div>
+
+              <p class="privacy-box" id="co-privacy-notice" style="margin-bottom: 1.15rem;"></p>
+
+              <button type="submit" class="btn btn-primary" id="checkout-submit-btn" style="width: 100%;">
+                Buat Pesanan
+              </button>
+            </fieldset>
+          </form>
+
+          <!-- Panel Ringkasan Pesanan (menggunakan token glass.css di atas .bg-soft) -->
+          <aside class="checkout-summary-card" aria-label="Ringkasan Pesanan">
+            <span class="eyebrow">Ringkasan Biaya</span>
+            <h2 style="font-family: var(--font-serif); font-size: 1.55rem;">Pesanan Anda</h2>
+
+            <div class="summary-items-list" id="summary-items-list"></div>
+
+            <div class="summary-totals">
+              <div class="summary-row">
+                <span>Subtotal Produk</span>
+                <strong id="summary-subtotal">Rp 0</strong>
+              </div>
+              <div class="summary-row">
+                <span>Ongkos Kirim</span>
+                <span id="summary-shipping">Pilih provinsi</span>
+              </div>
+              <div class="summary-row" id="summary-etd-row" hidden>
+                <span>Estimasi Pengiriman</span>
+                <span id="summary-etd">-</span>
+              </div>
+              <div class="summary-row summary-total">
+                <span>Total Pembayaran</span>
+                <span id="summary-total">Rp 0</span>
+              </div>
+            </div>
+
+            <div class="summary-free-badge is-pending" id="summary-free-badge"></div>
+
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 1rem;">
+              Harga produk dihitung langsung dari katalog resmi Giri Batik untuk menjaga keakuratan total pesanan.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <div id="site-overlays"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/checkout.js"></script>
+</body>
+</html>

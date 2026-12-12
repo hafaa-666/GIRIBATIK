@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -11,7 +11,7 @@
   <meta property="og:description" content="Informasi lokasi butik Giri Batik di Area Tugu Yogyakarta, WhatsApp, email, Instagram, dan formulir konsultasi.">
   <meta property="og:image" content="assets/images/hero-banner-1.jpg">
   <title>Kontak &amp; Galeri Butik — Giri Batik</title>
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/glass.css">
@@ -36,88 +36,149 @@
       </div>
     </section>
 
-    <!-- Lokasi Galeri, Peta & Formulir -->
-    <section class="section">
+    <!-- 1. Kepala Seksi di Atas Latar Polos Ivory -->
+    <section class="section-sm" style="padding-bottom: 1.5rem;">
       <div class="container">
-        <div class="contact-layout">
-          <div style="display:flex; flex-direction:column; gap:1.25rem;">
-            <span class="eyebrow">Butik &amp; Galeri Resmi</span>
-            <h2 class="section-heading">Kunjungi Rumah Giri Batik</h2>
+        <span class="eyebrow">Butik &amp; Galeri Resmi</span>
+        <h2 class="section-heading">Kunjungi Rumah Giri Batik</h2>
+        <p class="section-subtitle" style="margin-top: 0.65rem;">
+          Kunjungi galeri kami atau sampaikan pertanyaan produk, pesanan seragam, hingga keluhan layanan melalui kanal resmi Giri Batik.
+        </p>
+      </div>
+    </section>
 
-            <div class="service-card" style="padding: 1.5rem;" id="contact-info-card">
-              <strong style="font-family: var(--font-serif); font-size: 1.3rem; color: var(--primary);">Butik Utama Giri Batik</strong>
-              <p style="font-size: 0.9rem; color: var(--text-muted);" id="contact-location-text"></p>
-              <div style="display:flex; flex-direction:column; gap:0.35rem; font-size:0.88rem; color: var(--text-main);" id="contact-channels"></div>
-            </div>
+    <!-- 2. Deretan 4 Kartu Kanal Kontak -->
+    <section class="section-sm" style="padding-top: 0.5rem;" aria-label="Kanal Kontak Resmi">
+      <div class="container">
+        <div class="contact-channels-grid">
+          <article class="contact-channel-card">
+            <span class="eyebrow" style="margin:0;">Layanan Cepat</span>
+            <h2 class="contact-channel-title">WhatsApp</h2>
+            <p class="contact-channel-value" id="contact-wa-display">-</p>
+            <p class="contact-channel-meta">Konsultasi motif, cek ukuran, serta konfirmasi pesanan dan keluhan pelanggan.</p>
+            <a href="#" id="contact-wa-cta" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm contact-channel-action">
+              Chat WhatsApp
+            </a>
+          </article>
 
-            <div class="service-card" style="padding: 0; overflow: hidden;">
-              <iframe
-                id="contact-map-frame"
-                title="Peta Lokasi Area Tugu Yogyakarta"
-                src="about:blank"
-                width="600"
-                height="280"
-                style="border:0; width:100%; height:280px; display:block;"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade">
-              </iframe>
-            </div>
+          <article class="contact-channel-card">
+            <span class="eyebrow" style="margin:0;">Surat Resmi</span>
+            <h2 class="contact-channel-title">Email</h2>
+            <p class="contact-channel-value" id="contact-email-display">-</p>
+            <p class="contact-channel-meta">Penawaran seragam korporat, kerja sama instansi, dan korespondensi tertulis.</p>
+            <a href="#" id="contact-email-cta" class="btn btn-outline btn-sm contact-channel-action">
+              Kirim Email
+            </a>
+          </article>
 
-            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; padding-top:0.25rem;">
-              <a href="#" id="contact-wa-cta" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
-                Chat WhatsApp Sekarang
-              </a>
-              <a href="#" id="contact-ig-cta" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                Kunjungi Instagram
-              </a>
-            </div>
-          </div>
+          <article class="contact-channel-card">
+            <span class="eyebrow" style="margin:0;">Media Sosial</span>
+            <h2 class="contact-channel-title">Instagram</h2>
+            <p class="contact-channel-value" id="contact-ig-display">-</p>
+            <p class="contact-channel-meta">Ikuti rilis motif terbaru, inspirasi padu padan sarimbit, dan kabar pameran.</p>
+            <a href="#" id="contact-ig-cta" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm contact-channel-action">
+              Kunjungi Instagram
+            </a>
+          </article>
 
-          <div class="form-card">
-            <span class="eyebrow">Formulir Pesan</span>
-            <h2 style="font-family: var(--font-serif); font-size: 1.75rem; margin-bottom: 1rem;">Kirim Permintaan Konsultasi</h2>
-
-            <form id="contact-form">
-              <div class="form-group">
-                <label for="c-name">Nama Lengkap</label>
-                <input type="text" id="c-name" class="form-control" placeholder="Masukkan nama Anda" required>
-              </div>
-
-              <div class="form-group">
-                <label for="c-phone">Nomor WhatsApp / Email</label>
-                <input type="text" id="c-phone" class="form-control" placeholder="0851xxxx atau email@domain.com" required>
-              </div>
-
-              <div class="form-group">
-                <label for="c-topic">Keperluan</label>
-                <select id="c-topic" class="form-control">
-                  <option value="umum">Pertanyaan Produk / Ukuran</option>
-                  <option value="korporat">Pesanan Seragam Kantor &amp; Korporat</option>
-                  <option value="sarimbit">Custom Sarimbit / Pernikahan</option>
-                  <option value="hampers">Pesanan Hampers VIP</option>
-                  <option value="workshop">Kunjungan Workshop Sanggar</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="c-message">Pesan &amp; Detail Kebutuhan</label>
-                <textarea id="c-message" rows="4" class="form-control" placeholder="Ceritakan jumlah, ukuran, atau jadwal acara Anda..." required></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan via WhatsApp</button>
-              <p id="contact-form-status" role="status" aria-live="polite" style="font-size:0.84rem; color:var(--success); margin-top:0.75rem; min-height:1.2em;"></p>
-            </form>
-          </div>
+          <article class="contact-channel-card">
+            <span class="eyebrow" style="margin:0;">Kunjungan Galeri</span>
+            <h2 class="contact-channel-title">Jam Buka &amp; Lokasi</h2>
+            <p class="contact-channel-value" id="contact-location-label">-</p>
+            <p class="contact-channel-meta" id="contact-location-text">-</p>
+            <a href="#site-footer" class="link-arrow contact-channel-action">Lihat Peta di Footer &darr;</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- 3. Blok Formulir Full-Width -->
+    <section class="section bg-soft">
+      <div class="container">
+        <div class="contact-form-block contact-form-card" id="contact-form-block">
+          <span class="eyebrow">Formulir Pesan</span>
+          <h2 class="section-heading" style="margin-bottom: 0.5rem;">Kirim Pesan, Pertanyaan, atau Keluhan</h2>
+          <p class="readable-note">
+            Lengkapi data kontak dan kebutuhan Anda di bawah ini agar pesan dapat langsung dikirim ke WhatsApp resmi Giri Batik.
+          </p>
+
+          <div class="contact-form-banner">
+            <img src="assets/images/hero-banner-1.jpg" alt="Koleksi busana sarimbit Giri Batik di ruang galeri pendopo" width="1376" height="768" loading="lazy">
+          </div>
+
+          <form id="contact-form" novalidate>
+            <div class="contact-form-grid">
+              <div class="form-group">
+                <label for="c-name">Nama Lengkap<span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="c-name" name="name" class="form-control" maxlength="60" placeholder="Masukkan nama Anda" aria-describedby="err-c-name" required>
+                <p class="field-error" id="err-c-name"></p>
+              </div>
+
+              <div class="form-group">
+                <label for="c-phone">Nomor WhatsApp / Email<span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="c-phone" name="contact" class="form-control" maxlength="100" placeholder="0851xxxx atau email@domain.com" aria-describedby="err-c-phone" required>
+                <p class="field-error" id="err-c-phone"></p>
+              </div>
+
+              <div class="form-group contact-topic-group is-full" id="c-topic-group">
+                <label for="c-topic">Keperluan</label>
+                <select id="c-topic" name="topic" class="form-control" aria-controls="c-topic-other-wrap c-complaint-wrap" aria-expanded="false">
+                  <optgroup label="Pertanyaan">
+                    <option value="info-produk">Info produk dan ukuran</option>
+                    <option value="pemesanan-pengiriman">Pemesanan dan pengiriman</option>
+                    <option value="korporat">Layanan korporat dan kerja sama</option>
+                    <option value="pembayaran">Metode pembayaran</option>
+                  </optgroup>
+                  <optgroup label="Keluhan">
+                    <option value="keluhan-luntur">Kain luntur</option>
+                    <option value="keluhan-kualitas">Kualitas produk (jahitan, bahan, cacat)</option>
+                    <option value="keluhan-ukuran">Ukuran tidak sesuai</option>
+                    <option value="keluhan-layanan">Keluhan layanan</option>
+                    <option value="keluhan-pengiriman">Keluhan pengiriman</option>
+                  </optgroup>
+                  <option value="lainnya">Lainnya</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="c-complaint-wrap" hidden>
+                <label for="c-order-code">Nomor Pesanan (Opsional)</label>
+                <input type="text" id="c-order-code" name="orderCode" class="form-control" maxlength="16" placeholder="Contoh: GB-261210-A7K9" aria-describedby="hint-c-order-code err-c-order-code">
+                <span class="field-hint" id="hint-c-order-code">Format GB-YYMMDD-XXXX jika ada. Foto produk bisa dikirim lewat WhatsApp setelah pesan ini terkirim.</span>
+                <p class="field-error" id="err-c-order-code"></p>
+              </div>
+
+              <div class="form-group form-group-full" id="c-topic-other-wrap" hidden>
+                <label for="c-topic-other">Sebutkan keperluan Anda<span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="c-topic-other" name="topicOther" class="form-control" maxlength="100" placeholder="Tuliskan keperluan Anda (maks. 100 karakter)" aria-describedby="hint-c-topic-other err-c-topic-other">
+                <div class="field-hint-row">
+                  <span class="field-hint" id="hint-c-topic-other">Maksimal 100 karakter.</span>
+                  <span class="char-counter" id="c-topic-other-count" aria-live="polite">0/100</span>
+                </div>
+                <p class="field-error" id="err-c-topic-other"></p>
+              </div>
+
+              <div class="form-group form-group-full">
+                <label for="c-message">Pesan &amp; Detail Kebutuhan<span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea id="c-message" name="message" rows="4" class="form-control" maxlength="500" placeholder="Ceritakan jumlah, ukuran, atau jadwal acara Anda..." aria-describedby="err-c-message" required></textarea>
+                <p class="field-error" id="err-c-message"></p>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan via WhatsApp</button>
+            <p id="contact-form-status" role="status" aria-live="polite" style="font-size:0.84rem; color:var(--success); margin-top:0.75rem; min-height:1.2em;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FAQ (Selebar Penuh Wadah Situs) -->
     <section class="section bg-surface" id="faq">
-      <div class="container" style="max-width: 860px;">
-        <div class="section-head-center">
-          <span class="eyebrow">Informasi Pelanggan</span>
-          <h2 class="section-heading">Pertanyaan Umum (FAQ)</h2>
+      <div class="container">
+        <div class="section-head-row" style="margin-bottom: 1.75rem;">
+          <div>
+            <span class="eyebrow">Informasi Pelanggan</span>
+            <h2 class="section-heading">Pertanyaan Umum (FAQ)</h2>
+          </div>
         </div>
 
         <div class="faq-list" id="faq-list">
@@ -177,23 +238,19 @@
       const cfg = window.GIRIBATIK_CONFIG || {};
       const esc = (window.GiriUtils && window.GiriUtils.escapeHTML) || ((v) => String(v || ""));
 
+      const locLabelEl = document.getElementById("contact-location-label");
+      if (locLabelEl) {
+        locLabelEl.textContent = cfg.locationLabel || "Area Tugu Yogyakarta";
+      }
+
       const locEl = document.getElementById("contact-location-text");
       if (locEl) {
-        locEl.innerHTML = `${esc(cfg.locationLabel)}<br>Buka ${esc(cfg.openingDays)}: ${esc(cfg.openingHours)}`;
+        locEl.innerHTML = `Buka ${esc(cfg.openingDays)}: ${esc(cfg.openingHours)}<br>Peta lokasi interaktif tersedia di bagian bawah halaman (footer).`;
       }
 
-      const channelsEl = document.getElementById("contact-channels");
-      if (channelsEl) {
-        channelsEl.innerHTML = `
-          <div><strong>WhatsApp:</strong> <a href="${esc(cfg.whatsappUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${esc(cfg.whatsappDisplay)}</a></div>
-          <div><strong>Email:</strong> <a href="mailto:${esc(cfg.email)}" style="text-decoration:underline;">${esc(cfg.email)}</a></div>
-          <div><strong>Instagram:</strong> <a href="${esc(cfg.instagramUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${esc(cfg.instagramHandle)}</a></div>
-        `;
-      }
-
-      const mapFrame = document.getElementById("contact-map-frame");
-      if (mapFrame && cfg.mapEmbedUrl) {
-        mapFrame.src = cfg.mapEmbedUrl;
+      const waDisplayEl = document.getElementById("contact-wa-display");
+      if (waDisplayEl) {
+        waDisplayEl.textContent = cfg.whatsappDisplay || "0851-8166-6986";
       }
 
       const waCta = document.getElementById("contact-wa-cta");
@@ -201,35 +258,272 @@
         waCta.href = `https://wa.me/${cfg.whatsappNumber || "6285181666986"}?text=${encodeURIComponent(`Halo ${cfg.brandName || "Giri Batik"}, saya ingin berkonsultasi mengenai koleksi batik.`)}`;
       }
 
+      const emailDisplayEl = document.getElementById("contact-email-display");
+      if (emailDisplayEl) {
+        emailDisplayEl.textContent = cfg.email || "";
+      }
+
+      const emailCta = document.getElementById("contact-email-cta");
+      if (emailCta && cfg.email) {
+        emailCta.href = `mailto:${cfg.email}`;
+      }
+
+      const igDisplayEl = document.getElementById("contact-ig-display");
+      if (igDisplayEl) {
+        igDisplayEl.textContent = cfg.instagramHandle || "";
+      }
+
       const igCta = document.getElementById("contact-ig-cta");
       if (igCta && cfg.instagramUrl) {
         igCta.href = cfg.instagramUrl;
-        igCta.textContent = `Instagram ${cfg.instagramHandle || ""}`.trim();
+        igCta.textContent = `Buka Instagram`;
       }
+
+      const limits = (cfg.checkout && cfg.checkout.limits) || {};
+      const customTopicMax = Number.isInteger(limits.customTopicMax) ? limits.customTopicMax : 100;
 
       const params = new URLSearchParams(window.location.search);
       const topik = params.get("topik");
       const topicSelect = document.getElementById("c-topic");
+      const otherWrap = document.getElementById("c-topic-other-wrap");
+      const otherInput = document.getElementById("c-topic-other");
+      const otherCounter = document.getElementById("c-topic-other-count");
+      const complaintWrap = document.getElementById("c-complaint-wrap");
+      const orderCodeInput = document.getElementById("c-order-code");
+
+      if (otherInput) {
+        otherInput.maxLength = customTopicMax;
+      }
+
       if (topik && topicSelect) {
         const valid = Array.from(topicSelect.options).some((o) => o.value === topik);
-        if (valid) topicSelect.value = topik;
+        if (valid) {
+          topicSelect.value = topik;
+        } else if (topik === "workshop" && otherInput) {
+          topicSelect.value = "lainnya";
+          otherInput.value = "Kunjungan Workshop Sanggar";
+        }
       }
 
       const form = document.getElementById("contact-form");
       const statusEl = document.getElementById("contact-form-status");
+      const nameInput = document.getElementById("c-name");
+      const phoneInput = document.getElementById("c-phone");
+      const messageInput = document.getElementById("c-message");
+
+      function setFieldError(inputEl, errId, msg) {
+        const errEl = document.getElementById(errId);
+        if (errEl) errEl.textContent = msg || "";
+        if (inputEl) {
+          if (msg) inputEl.setAttribute("aria-invalid", "true");
+          else inputEl.removeAttribute("aria-invalid");
+        }
+      }
+
+      function updateOtherCounter() {
+        if (!otherInput || !otherCounter) return;
+        otherCounter.textContent = `${otherInput.value.length}/${customTopicMax}`;
+      }
+
+      function isComplaintSelected() {
+        if (!topicSelect) return false;
+        const selectedOpt = topicSelect.options[topicSelect.selectedIndex];
+        return Boolean(selectedOpt && selectedOpt.parentElement && selectedOpt.parentElement.label === "Keluhan");
+      }
+
+      const topicGroupEl = document.getElementById("c-topic-group");
+
+      function syncTopicDependentFields() {
+        if (!topicSelect) return;
+        const isOther = topicSelect.value === "lainnya";
+        const isComplaint = isComplaintSelected();
+
+        if (topicGroupEl) {
+          topicGroupEl.classList.toggle("is-full", !isComplaint);
+        }
+
+        if (otherWrap && otherInput) {
+          otherWrap.hidden = !isOther;
+          otherInput.required = isOther;
+          if (!isOther) {
+            otherInput.value = "";
+            setFieldError(otherInput, "err-c-topic-other", "");
+          }
+          updateOtherCounter();
+        }
+
+        if (complaintWrap && orderCodeInput) {
+          complaintWrap.hidden = !isComplaint;
+          if (!isComplaint) {
+            orderCodeInput.value = "";
+            setFieldError(orderCodeInput, "err-c-order-code", "");
+          }
+        }
+
+        topicSelect.setAttribute("aria-expanded", isOther || isComplaint ? "true" : "false");
+      }
+
+      function validateContactName() {
+        const val = nameInput.value.trim();
+        if (!val) {
+          const msg = "Nama lengkap wajib diisi.";
+          setFieldError(nameInput, "err-c-name", msg);
+          return msg;
+        }
+        if (val.length < 2) {
+          const msg = "Nama lengkap minimal 2 karakter.";
+          setFieldError(nameInput, "err-c-name", msg);
+          return msg;
+        }
+        setFieldError(nameInput, "err-c-name", "");
+        return "";
+      }
+
+      function validateContactPhone() {
+        const val = phoneInput.value.trim();
+        if (!val) {
+          const msg = "Nomor WhatsApp atau email wajib diisi.";
+          setFieldError(phoneInput, "err-c-phone", msg);
+          return msg;
+        }
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+        const compactPhone = val.replace(/[\s\-()]/g, "");
+        const digits = compactPhone.replace(/\D/g, "");
+        const isPhone = /^\+?\d+$/.test(compactPhone) && digits.length >= 9 && digits.length <= 15;
+        if (!isEmail && !isPhone) {
+          const msg = "Masukkan nomor WhatsApp yang valid (9–15 digit) atau alamat email.";
+          setFieldError(phoneInput, "err-c-phone", msg);
+          return msg;
+        }
+        setFieldError(phoneInput, "err-c-phone", "");
+        return "";
+      }
+
+      function validateTopicOther() {
+        if (!topicSelect || topicSelect.value !== "lainnya" || !otherInput) {
+          setFieldError(otherInput, "err-c-topic-other", "");
+          return "";
+        }
+        const val = otherInput.value.trim();
+        if (!val) {
+          const msg = "Silakan sebutkan keperluan Anda.";
+          setFieldError(otherInput, "err-c-topic-other", msg);
+          return msg;
+        }
+        if (val.length > customTopicMax) {
+          const msg = `Keterangan keperluan maksimal ${customTopicMax} karakter.`;
+          setFieldError(otherInput, "err-c-topic-other", msg);
+          return msg;
+        }
+        setFieldError(otherInput, "err-c-topic-other", "");
+        return "";
+      }
+
+      function validateOrderCode() {
+        if (!isComplaintSelected() || !orderCodeInput) {
+          setFieldError(orderCodeInput, "err-c-order-code", "");
+          return "";
+        }
+        const val = orderCodeInput.value.trim().toUpperCase();
+        if (!val) {
+          setFieldError(orderCodeInput, "err-c-order-code", "");
+          return "";
+        }
+        if (!/^GB-\d{6}-[A-Z0-9]{4}$/.test(val)) {
+          const msg = "Format nomor pesanan harus GB-YYMMDD-XXXX (contoh: GB-261210-A7K9).";
+          setFieldError(orderCodeInput, "err-c-order-code", msg);
+          return msg;
+        }
+        setFieldError(orderCodeInput, "err-c-order-code", "");
+        return "";
+      }
+
+      function validateContactMessage() {
+        const val = messageInput.value.trim();
+        if (!val) {
+          const msg = "Pesan dan detail kebutuhan wajib diisi.";
+          setFieldError(messageInput, "err-c-message", msg);
+          return msg;
+        }
+        if (val.length < 5) {
+          const msg = "Pesan minimal 5 karakter agar tim kami dapat membantu dengan tepat.";
+          setFieldError(messageInput, "err-c-message", msg);
+          return msg;
+        }
+        setFieldError(messageInput, "err-c-message", "");
+        return "";
+      }
+
+      topicSelect?.addEventListener("change", () => {
+        syncTopicDependentFields();
+        if (topicSelect.value === "lainnya") {
+          otherInput?.focus();
+        }
+      });
+
+      otherInput?.addEventListener("input", updateOtherCounter);
+      otherInput?.addEventListener("blur", validateTopicOther);
+      orderCodeInput?.addEventListener("blur", validateOrderCode);
+      nameInput?.addEventListener("blur", validateContactName);
+      phoneInput?.addEventListener("blur", validateContactPhone);
+      messageInput?.addEventListener("blur", validateContactMessage);
+
+      syncTopicDependentFields();
+
       form?.addEventListener("submit", (e) => {
         e.preventDefault();
-        const name = document.getElementById("c-name").value.trim();
-        const phone = document.getElementById("c-phone").value.trim();
-        const topic = topicSelect.options[topicSelect.selectedIndex].text;
-        const msg = document.getElementById("c-message").value.trim();
-
-        const waText = `Halo ${cfg.brandName || "Giri Batik"},\nNama: ${name}\nKontak: ${phone}\nKeperluan: ${topic}\nPesan: ${msg}`;
         if (statusEl) {
-          statusEl.textContent = "Mengarahkan pesan ke WhatsApp resmi Giri Batik...";
+          statusEl.style.color = "var(--success)";
+          statusEl.textContent = "";
+        }
+
+        const checks = [
+          { msg: validateContactName(), el: nameInput },
+          { msg: validateContactPhone(), el: phoneInput },
+          { msg: validateTopicOther(), el: otherInput },
+          { msg: validateOrderCode(), el: orderCodeInput },
+          { msg: validateContactMessage(), el: messageInput }
+        ];
+        const firstInvalid = checks.find((c) => Boolean(c.msg));
+        if (firstInvalid) {
+          if (statusEl) {
+            statusEl.style.color = "var(--danger)";
+            statusEl.textContent = firstInvalid.msg;
+          }
+          firstInvalid.el?.focus();
+          return;
+        }
+
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const isOther = topicSelect.value === "lainnya";
+        const isComplaint = isComplaintSelected();
+        const selectedOption = topicSelect.options[topicSelect.selectedIndex];
+        const topic = isOther
+          ? otherInput.value.trim()
+          : isComplaint
+          ? `Keluhan — ${selectedOption.text}`
+          : selectedOption.text;
+        const orderCode = isComplaint && orderCodeInput ? orderCodeInput.value.trim().toUpperCase() : "";
+        const msg = messageInput.value.trim();
+
+        const waLines = [
+          `Halo ${cfg.brandName || "Giri Batik"},`,
+          `Nama: ${name}`,
+          `Kontak: ${phone}`,
+          `Keperluan: ${topic}`,
+          orderCode ? `Nomor Pesanan: ${orderCode}` : null,
+          `Pesan: ${msg}`
+        ].filter(Boolean);
+        const waText = waLines.join("\n");
+
+        if (statusEl) {
+          statusEl.style.color = "var(--success)";
+          statusEl.innerHTML = `Mengarahkan pesan keperluan <strong>${esc(topic)}</strong> ke WhatsApp resmi ${esc(cfg.brandName || "Giri Batik")}...`;
         }
         window.open(`https://wa.me/${cfg.whatsappNumber || "6285181666986"}?text=${encodeURIComponent(waText)}`, "_blank", "noopener,noreferrer");
         form.reset();
+        syncTopicDependentFields();
       });
 
       document.querySelectorAll(".faq-question").forEach((btn) => {

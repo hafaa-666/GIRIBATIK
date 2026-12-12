@@ -11,3 +11,9 @@ Dokumen ini mencatat sumber inspirasi visual untuk proyek akademik **Giri Batik*
      - Palet warna bernuansa hangat (ivory, cokelat sogan/espresso, dan aksen emas antik).
      - Struktur kartu produk rasio `3:4` yang bersih dengan badge dan aksi cepat saat hover.
      - Pola navigasi atas sticky beserta drawer keranjang, favorit, dan overlay pencarian.
+
+2. **Batik Keris**
+   - **URL:** https://batikkeris.co.id/contact
+   - **Bagian yang menjadi inspirasi:**
+     - Tata letak halaman kontak satu alur vertikal selebar penuh wadah (banner gambar besar di bagian atas, kolom isian formulir lebar penuh dengan grid dua kolom pada desktop, serta tombol kirim lebar penuh).
+   - *Catatan:* Tidak ada teks, foto, logo, atau aset apa pun yang disalin dari situs tersebut.

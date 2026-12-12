@@ -287,6 +287,22 @@ window.GIRIBATIK_PRODUCTS = [
   }
 ];
 
+(function validateProductFlags() {
+  const conflicts = window.GIRIBATIK_PRODUCTS.filter(
+    (p) => Boolean(p.newArrival) && Boolean(p.bestSeller)
+  );
+  if (conflicts.length > 0 && typeof console !== "undefined" && typeof console.warn === "function") {
+    console.warn(
+      "[Giri Batik] Produk tidak boleh memiliki newArrival dan bestSeller sekaligus:",
+      conflicts.map((p) => p.id)
+    );
+  }
+})();
+
+const rupiahFormatter = new Intl.NumberFormat("id-ID");
+
 window.formatRupiah = function (amount) {
-  return "Rp " + Number(amount).toLocaleString("id-ID");
+  const num = Number(amount);
+  const safeAmount = Number.isFinite(num) ? Math.round(num) : 0;
+  return "Rp " + rupiahFormatter.format(safeAmount);
 };

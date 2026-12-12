@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -11,7 +11,7 @@
   <meta property="og:description" content="Rincian produk, filosofi motif, ukuran, dan spesifikasi material koleksi Giri Batik.">
   <meta property="og:image" content="assets/images/cat-kain.jpg">
   <title>Detail Produk — Giri Batik</title>
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/glass.css">
@@ -128,20 +128,37 @@
               </div>
             </div>
 
-            <div style="display:flex; flex-wrap:wrap; gap: 0.85rem; margin-top: 0.4rem;">
+            <div class="product-action-row">
               <div class="qty-control" style="height: 46px;">
-                <button type="button" id="detail-qty-minus" aria-label="Kurangi jumlah" style="width:38px; height:100%;">&#8722;</button>
+                <button type="button" id="detail-qty-minus" aria-label="Kurangi jumlah" style="width:38px; height:100%;" disabled>&#8722;</button>
                 <span id="detail-qty-val" style="padding-inline: 1rem;">1</span>
                 <button type="button" id="detail-qty-plus" aria-label="Tambah jumlah" style="width:38px; height:100%;">+</button>
               </div>
 
-              <button type="button" class="btn btn-primary" id="detail-add-cart" style="flex:1; min-width: 200px;">
+              <button type="button" class="btn btn-primary" id="detail-add-cart" style="flex:1; min-width: 190px;">
                 Tambah ke Tas Belanja
               </button>
 
-              <button type="button" class="btn btn-outline" data-wish-id="${esc(product.id)}" data-wish-toggle="${esc(product.id)}" aria-pressed="false" title="Simpan ke Favorit">
+              <button type="button" class="btn btn-outline" id="detail-wish-btn" data-wish-id="${esc(product.id)}" data-wish-toggle="${esc(product.id)}" aria-pressed="false" title="Simpan ke Favorit">
                 &#9825; Favorit
               </button>
+
+              <button type="button" class="btn btn-outline" id="detail-share-btn" aria-expanded="false" aria-controls="detail-share-panel" aria-label="Bagikan ${esc(product.name)}">
+                Bagikan
+              </button>
+            </div>
+            <p id="detail-qty-hint" class="field-hint" style="margin:0;">Maksimal 20 pcs per varian dalam satu pesanan.</p>
+
+            <div class="share-inline-panel" id="detail-share-panel" hidden>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <strong style="font-size:0.84rem; color:var(--primary);">Bagikan Produk Ini</strong>
+                <button type="button" id="detail-share-close" aria-label="Tutup panel bagikan" style="font-size:1.1rem; color:var(--text-muted); padding:0.15rem 0.4rem;">&times;</button>
+              </div>
+              <div class="share-inline-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="detail-copy-link">Salin tautan</button>
+                <a href="#" id="detail-share-wa" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">WhatsApp</a>
+              </div>
+              <p id="detail-share-status" class="field-hint" role="status" aria-live="polite" style="margin:0; min-height:1.1em;"></p>
             </div>
 
             <a href="${esc(cfg.whatsappUrl || "#")}" id="detail-wa-btn" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="width: 100%;">
@@ -181,20 +198,137 @@
         });
       });
 
-      document.getElementById("detail-qty-minus")?.addEventListener("click", () => {
-        if (qty > 1) qty--;
-        document.getElementById("detail-qty-val").textContent = qty;
-        updateWA();
+      const limits = (cfg.checkout && cfg.checkout.limits) || {};
+      const minQty = Number.isInteger(limits.qtyMin) ? limits.qtyMin : 1;
+      const maxQty = Number.isInteger(limits.qtyMax) ? limits.qtyMax : 20;
+
+      const qtyValEl = document.getElementById("detail-qty-val");
+      const qtyMinusBtn = document.getElementById("detail-qty-minus");
+      const qtyPlusBtn = document.getElementById("detail-qty-plus");
+
+      function syncQtyUI() {
+        if (qtyValEl) qtyValEl.textContent = qty;
+        if (qtyMinusBtn) qtyMinusBtn.disabled = qty <= minQty;
+        if (qtyPlusBtn) qtyPlusBtn.disabled = qty >= maxQty;
+      }
+
+      qtyMinusBtn?.addEventListener("click", () => {
+        if (qty > minQty) {
+          qty--;
+          syncQtyUI();
+          updateWA();
+        }
       });
 
-      document.getElementById("detail-qty-plus")?.addEventListener("click", () => {
-        qty++;
-        document.getElementById("detail-qty-val").textContent = qty;
-        updateWA();
+      qtyPlusBtn?.addEventListener("click", () => {
+        if (qty < maxQty) {
+          qty++;
+          syncQtyUI();
+          updateWA();
+        }
       });
+
+      syncQtyUI();
 
       document.getElementById("detail-add-cart")?.addEventListener("click", (e) => {
         window.GiriApp.addToCart(product.id, selectedSize, qty, e.currentTarget);
+      });
+
+      if (window.GiriApp && typeof window.GiriApp.syncWishlistButtons === "function") {
+        window.GiriApp.syncWishlistButtons();
+      }
+
+      // Tombol Bagikan (Web Share API -> fallback panel inline)
+      const shareBtn = document.getElementById("detail-share-btn");
+      const sharePanel = document.getElementById("detail-share-panel");
+      const shareClose = document.getElementById("detail-share-close");
+      const copyBtn = document.getElementById("detail-copy-link");
+      const shareWaLink = document.getElementById("detail-share-wa");
+      const shareStatusEl = document.getElementById("detail-share-status");
+
+      function getCleanShareUrl() {
+        return window.location.href.split("#")[0];
+      }
+
+      function syncSharePanel(isOpen) {
+        if (!shareBtn || !sharePanel) return;
+        sharePanel.hidden = !isOpen;
+        shareBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        if (isOpen && shareWaLink) {
+          const shareUrl = getCleanShareUrl();
+          const shareText = `${product.name} — ${window.formatRupiah(product.price)}\n${shareUrl}`;
+          shareWaLink.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+        }
+      }
+
+      function copyWithFallback(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise((resolve, reject) => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            const ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            if (ok) resolve();
+            else reject(new Error("Salin gagal"));
+          } catch (err) {
+            document.body.removeChild(ta);
+            reject(err);
+          }
+        });
+      }
+
+      shareBtn?.addEventListener("click", async () => {
+        const shareUrl = getCleanShareUrl();
+        if (typeof navigator.share === "function") {
+          try {
+            await navigator.share({
+              title: product.name,
+              text: `${product.name} — ${window.formatRupiah(product.price)}`,
+              url: shareUrl
+            });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") {
+              return;
+            }
+          }
+        }
+        const willOpen = sharePanel ? sharePanel.hidden : false;
+        syncSharePanel(willOpen);
+      });
+
+      shareClose?.addEventListener("click", () => {
+        syncSharePanel(false);
+        shareBtn?.focus();
+      });
+
+      let copyResetTimer = null;
+      copyBtn?.addEventListener("click", () => {
+        const shareUrl = getCleanShareUrl();
+        copyWithFallback(shareUrl)
+          .then(() => {
+            copyBtn.textContent = "✓ Tautan disalin";
+            if (shareStatusEl) {
+              shareStatusEl.textContent = "Tautan produk disalin ke papan klip.";
+            }
+            clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(() => {
+              copyBtn.textContent = "Salin tautan";
+            }, 2000);
+          })
+          .catch(() => {
+            if (shareStatusEl) {
+              shareStatusEl.textContent = "Tidak dapat menyalin otomatis. Salin alamat dari bilah peramban Anda.";
+            }
+          });
       });
 
       const relatedWrap = document.getElementById("related-products");

@@ -5,8 +5,40 @@
    ========================================================================== */
 
 (function () {
-  const CART_KEY = "giribatik_cart_v2";
-  const WISH_KEY = "giribatik_wish_v2";
+  function getConfig() {
+    return (
+      window.GIRIBATIK_CONFIG || {
+        brandName: "Giri Batik",
+        whatsappNumber: "6285181666986",
+        whatsappUrl: "https://wa.me/6285181666986"
+      }
+    );
+  }
+
+  function getStorageKeys() {
+    const cfg = getConfig();
+    return Object.assign(
+      {
+        cart: "giribatik_cart_v2",
+        wish: "giribatik_wish_v2",
+        lastOrder: "giribatik_last_order"
+      },
+      cfg.storageKeys || {}
+    );
+  }
+
+  function getCheckoutConfig() {
+    const cfg = getConfig();
+    return cfg.checkout || {};
+  }
+
+  function getQtyBounds() {
+    const limits = getCheckoutConfig().limits || {};
+    return {
+      min: Number.isInteger(limits.qtyMin) ? limits.qtyMin : 1,
+      max: Number.isInteger(limits.qtyMax) ? limits.qtyMax : 20
+    };
+  }
 
   const escapeHTML =
     (window.GiriUtils && window.GiriUtils.escapeHTML) ||
@@ -26,38 +58,111 @@
       return "";
     };
 
-  function getConfig() {
-    return window.GIRIBATIK_CONFIG || {
-      whatsappNumber: "6285181666986",
-      whatsappUrl: "https://wa.me/6285181666986"
-    };
+  const rupiahIntl = new Intl.NumberFormat("id-ID");
+  function formatRupiah(amount) {
+    if (typeof window.formatRupiah === "function") {
+      return window.formatRupiah(amount);
+    }
+    const num = Number(amount);
+    return "Rp " + rupiahIntl.format(Number.isFinite(num) ? Math.round(num) : 0);
   }
 
-  // --- Penyimpanan State ---
+  function findProductById(productId) {
+    if (typeof productId !== "string" || !productId) return null;
+    const products = window.GIRIBATIK_PRODUCTS || [];
+    return products.find((p) => p.id === productId) || null;
+  }
+
+  // --- Sanitasi & Penyimpanan State (tidak memercayai harga/struktur localStorage) ---
+  function sanitizeCartItems(raw) {
+    if (!Array.isArray(raw)) return [];
+    const bounds = getQtyBounds();
+    const map = new Map();
+
+    for (const entry of raw) {
+      if (!entry || typeof entry !== "object") continue;
+      const product = findProductById(entry.id);
+      if (!product) continue;
+
+      if (typeof entry.qty !== "number" || !Number.isInteger(entry.qty)) continue;
+      if (entry.qty < bounds.min || entry.qty > bounds.max) continue;
+
+      const availableSizes = Array.isArray(product.sizes) && product.sizes.length > 0 ? product.sizes : ["All Size"];
+      let size = typeof entry.size === "string" ? entry.size.trim() : "";
+      if (!size || (availableSizes.length > 0 && !availableSizes.includes(size))) {
+        size = availableSizes[0];
+      }
+
+      const key = `${product.id}::${size}`;
+      const existing = map.get(key);
+      if (existing) {
+        existing.qty = Math.min(bounds.max, existing.qty + entry.qty);
+      } else {
+        map.set(key, {
+          id: product.id,
+          sku: product.sku || "",
+          name: product.name,
+          categoryLabel: product.categoryLabel || "",
+          price: Number(product.price),
+          image: product.image,
+          size: size,
+          qty: entry.qty
+        });
+      }
+    }
+
+    return Array.from(map.values());
+  }
+
   function getCart() {
     try {
-      return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+      const keys = getStorageKeys();
+      const raw = JSON.parse(localStorage.getItem(keys.cart));
+      return sanitizeCartItems(raw);
     } catch {
       return [];
     }
   }
 
   function saveCart(cart) {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    const keys = getStorageKeys();
+    const clean = sanitizeCartItems(cart);
+    const persistPayload = clean.map((item) => ({
+      id: item.id,
+      size: item.size,
+      qty: item.qty
+    }));
+    localStorage.setItem(keys.cart, JSON.stringify(persistPayload));
     updateBadges();
     renderCartDrawer();
+    window.dispatchEvent(new CustomEvent("giribatik:cart-updated"));
+  }
+
+  function clearCart() {
+    const keys = getStorageKeys();
+    localStorage.removeItem(keys.cart);
+    updateBadges();
+    renderCartDrawer();
+    window.dispatchEvent(new CustomEvent("giribatik:cart-updated"));
   }
 
   function getWishlist() {
     try {
-      return JSON.parse(localStorage.getItem(WISH_KEY)) || [];
+      const keys = getStorageKeys();
+      const raw = JSON.parse(localStorage.getItem(keys.wish));
+      if (!Array.isArray(raw)) return [];
+      return raw.filter((id) => typeof id === "string" && Boolean(findProductById(id)));
     } catch {
       return [];
     }
   }
 
   function saveWishlist(list) {
-    localStorage.setItem(WISH_KEY, JSON.stringify(list));
+    const keys = getStorageKeys();
+    const validIds = Array.isArray(list)
+      ? Array.from(new Set(list.filter((id) => typeof id === "string" && Boolean(findProductById(id)))))
+      : [];
+    localStorage.setItem(keys.wish, JSON.stringify(validIds));
     updateBadges();
     renderWishlistDrawer();
     syncWishlistButtons();
@@ -65,24 +170,34 @@
 
   // --- Operasi Keranjang (tanpa popup / drawer otomatis) ---
   function addToCart(productId, size = null, qty = 1, triggerBtn = null) {
-    const products = window.GIRIBATIK_PRODUCTS || [];
-    const product = products.find((p) => p.id === productId);
+    const product = findProductById(productId);
     if (!product) return;
 
-    const chosenSize = size || (product.sizes && product.sizes[0]) || "All Size";
+    const bounds = getQtyBounds();
+    const numericQty = Number(qty);
+    const safeDelta = Number.isInteger(numericQty)
+      ? Math.max(bounds.min, Math.min(bounds.max, numericQty))
+      : bounds.min;
+
+    const availableSizes = Array.isArray(product.sizes) && product.sizes.length > 0 ? product.sizes : ["All Size"];
+    const chosenSize =
+      typeof size === "string" && availableSizes.includes(size.trim())
+        ? size.trim()
+        : availableSizes[0];
+
     const cart = getCart();
-    const existing = cart.find((item) => item.id === productId && item.size === chosenSize);
+    const existing = cart.find((item) => item.id === product.id && item.size === chosenSize);
 
     if (existing) {
-      existing.qty += qty;
+      existing.qty = Math.min(bounds.max, existing.qty + safeDelta);
     } else {
       cart.push({
         id: product.id,
         name: product.name,
-        price: product.price,
+        price: Number(product.price),
         image: product.image,
         size: chosenSize,
-        qty: qty
+        qty: safeDelta
       });
     }
 
@@ -109,21 +224,248 @@
   function updateCartQty(index, delta) {
     const cart = getCart();
     if (!cart[index]) return;
-    cart[index].qty += delta;
-    if (cart[index].qty <= 0) {
+    const bounds = getQtyBounds();
+    const nextQty = cart[index].qty + delta;
+    if (nextQty <= 0) {
       cart.splice(index, 1);
+    } else {
+      cart[index].qty = Math.min(bounds.max, nextQty);
     }
     saveCart(cart);
   }
 
   function removeCartItem(index) {
     const cart = getCart();
+    if (!cart[index]) return;
     cart.splice(index, 1);
     saveCart(cart);
   }
 
+  // --- Perhitungan Ongkir & Utilitas Pesanan Checkout ---
+  function calculateShipping(provinceName, subtotal) {
+    const checkoutCfg = getCheckoutConfig();
+    const provinces = Array.isArray(checkoutCfg.provinces) ? checkoutCfg.provinces : [];
+    const zones = checkoutCfg.shippingZones || {};
+    const threshold = Number(checkoutCfg.freeShippingJavaThreshold) || 1000000;
+    const safeSubtotal = Number.isFinite(Number(subtotal)) ? Math.max(0, Number(subtotal)) : 0;
+
+    const prov = provinces.find((p) => p.name === provinceName) || null;
+    if (!prov || !zones[prov.zone]) {
+      return {
+        selected: false,
+        provinceName: "",
+        zoneKey: "",
+        zoneLabel: "",
+        baseCost: 0,
+        cost: 0,
+        etdDays: "",
+        isJava: false,
+        codEligible: false,
+        isFreeShipping: false,
+        freeThreshold: threshold
+      };
+    }
+
+    const zone = zones[prov.zone];
+    const isFreeShipping = Boolean(zone.isJava) && safeSubtotal >= threshold;
+    return {
+      selected: true,
+      provinceName: prov.name,
+      zoneKey: prov.zone,
+      zoneLabel: zone.label,
+      baseCost: Number(zone.cost) || 0,
+      cost: isFreeShipping ? 0 : Number(zone.cost) || 0,
+      etdDays: zone.etdDays || "",
+      isJava: Boolean(zone.isJava),
+      codEligible: Boolean(zone.codEligible),
+      isFreeShipping,
+      freeThreshold: threshold
+    };
+  }
+
+  function generateOrderCode(now = new Date()) {
+    const prefix = getCheckoutConfig().orderCodePrefix || "GB";
+    const yy = String(now.getFullYear()).slice(-2);
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let suffix = "";
+    if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+      const arr = new Uint32Array(4);
+      window.crypto.getRandomValues(arr);
+      for (let i = 0; i < 4; i++) {
+        suffix += chars[arr[i] % chars.length];
+      }
+    } else {
+      for (let i = 0; i < 4; i++) {
+        suffix += chars[Math.floor(Math.random() * chars.length)];
+      }
+    }
+    return `${prefix}-${yy}${mm}${dd}-${suffix}`;
+  }
+
+  function buildOrderWhatsAppMessage(order) {
+    if (!order || typeof order !== "object") return "";
+    const cfg = getConfig();
+    const brand = cfg.brandName || "Giri Batik";
+    const items = Array.isArray(order.items) ? order.items : [];
+
+    const itemLines = items
+      .map((item, idx) => {
+        const lineTotal = Number(item.price) * Number(item.qty);
+        return `${idx + 1}. ${item.name} (Ukuran/Varian: ${item.size}) x${item.qty} — ${formatRupiah(lineTotal)}`;
+      })
+      .join("\n");
+
+    const shipping = order.shipping || {};
+    const customer = order.customer || {};
+    const address = order.address || {};
+    const payment = order.payment || {};
+
+    const shippingLabel = shipping.isFreeShipping
+      ? `Gratis Ongkir Pulau Jawa (hemat ${formatRupiah(shipping.baseCost)})`
+      : formatRupiah(shipping.cost);
+
+    const paymentText = payment.provider
+      ? `${payment.methodLabel} (${payment.provider})`
+      : payment.methodLabel || "-";
+
+    const fullAddrParts = [
+      address.fullAddress,
+      address.district ? `Kec. ${address.district}` : "",
+      address.city,
+      address.province,
+      address.postalCode
+    ].filter(Boolean);
+
+    const lines = [
+      `Halo ${brand}, saya ingin mengonfirmasi pesanan berikut:`,
+      "",
+      `Kode Pesanan: ${order.code}`,
+      "",
+      "Daftar Item:",
+      itemLines,
+      "",
+      `Subtotal: ${formatRupiah(order.subtotal)}`,
+      `Ongkos Kirim (${shipping.courier || "-"}, est. ${shipping.etdDays || "-"}): ${shippingLabel}`,
+      `Total Pembayaran: ${formatRupiah(order.total)}`,
+      `Metode Pembayaran: ${paymentText}`,
+      "",
+      "Data Penerima:",
+      `Nama: ${customer.name || "-"}`,
+      `WhatsApp: ${customer.whatsapp || "-"}`,
+      customer.email ? `Email: ${customer.email}` : null,
+      "",
+      "Alamat Pengiriman:",
+      fullAddrParts.join(", "),
+      address.landmark ? `Patokan: ${address.landmark}` : null,
+      "",
+      `Catatan: ${order.notes ? order.notes : "-"}`
+    ].filter((line) => line !== null);
+
+    return lines.join("\n");
+  }
+
+  function buildOrderWhatsAppUrl(order) {
+    const cfg = getConfig();
+    const waNumber = cfg.whatsappNumber || "6285181666986";
+    const message = buildOrderWhatsAppMessage(order);
+    return `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+  }
+
+  function sanitizeStoredOrder(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    if (typeof raw.code !== "string" || !/^GB-\d{6}-[A-Z0-9]{4}$/.test(raw.code)) return null;
+
+    const cleanItems = sanitizeCartItems(raw.items);
+    if (cleanItems.length === 0) return null;
+
+    const customer = raw.customer && typeof raw.customer === "object" ? raw.customer : null;
+    const address = raw.address && typeof raw.address === "object" ? raw.address : null;
+    const shipping = raw.shipping && typeof raw.shipping === "object" ? raw.shipping : null;
+    const payment = raw.payment && typeof raw.payment === "object" ? raw.payment : null;
+    if (!customer || !address || !shipping || !payment) return null;
+
+    if (typeof customer.name !== "string" || !customer.name.trim()) return null;
+    if (typeof customer.whatsapp !== "string" || !customer.whatsapp.trim()) return null;
+    if (typeof address.province !== "string" || typeof address.fullAddress !== "string") return null;
+
+    const checkoutCfg = getCheckoutConfig();
+    const validCouriers = (checkoutCfg.couriers || []).map((c) => c.id);
+    const validMethod = (checkoutCfg.paymentMethods || []).find((m) => m.id === payment.methodId);
+    if (!validMethod || !validCouriers.includes(shipping.courier)) return null;
+
+    const subtotal = cleanItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const calcShip = calculateShipping(address.province, subtotal);
+    if (!calcShip.selected) return null;
+    if (validMethod.diyOnly && !calcShip.codEligible) return null;
+
+    const provider =
+      typeof payment.provider === "string" &&
+      Array.isArray(validMethod.providers) &&
+      validMethod.providers.includes(payment.provider)
+        ? payment.provider
+        : "";
+
+    return {
+      code: raw.code,
+      createdAt: typeof raw.createdAt === "string" ? raw.createdAt : new Date().toISOString(),
+      items: cleanItems,
+      customer: {
+        name: customer.name.trim().slice(0, 60),
+        whatsapp: customer.whatsapp.trim().slice(0, 20),
+        email: typeof customer.email === "string" ? customer.email.trim().slice(0, 100) : ""
+      },
+      address: {
+        province: calcShip.provinceName,
+        city: String(address.city || "").trim().slice(0, 60),
+        district: String(address.district || "").trim().slice(0, 60),
+        postalCode: String(address.postalCode || "").trim().slice(0, 5),
+        fullAddress: String(address.fullAddress || "").trim().slice(0, 200),
+        landmark: typeof address.landmark === "string" ? address.landmark.trim().slice(0, 100) : ""
+      },
+      shipping: {
+        courier: shipping.courier,
+        zoneKey: calcShip.zoneKey,
+        zoneLabel: calcShip.zoneLabel,
+        etdDays: calcShip.etdDays,
+        baseCost: calcShip.baseCost,
+        cost: calcShip.cost,
+        isFreeShipping: calcShip.isFreeShipping
+      },
+      payment: {
+        methodId: validMethod.id,
+        methodLabel: validMethod.label,
+        provider: provider
+      },
+      notes: typeof raw.notes === "string" ? raw.notes.trim().slice(0, 140) : "",
+      subtotal: subtotal,
+      shippingCost: calcShip.cost,
+      total: subtotal + calcShip.cost
+    };
+  }
+
+  function saveLastOrder(order) {
+    const clean = sanitizeStoredOrder(order);
+    if (!clean) return null;
+    const keys = getStorageKeys();
+    localStorage.setItem(keys.lastOrder, JSON.stringify(clean));
+    return clean;
+  }
+
+  function getLastOrder() {
+    try {
+      const keys = getStorageKeys();
+      const raw = JSON.parse(localStorage.getItem(keys.lastOrder));
+      return sanitizeStoredOrder(raw);
+    } catch {
+      return null;
+    }
+  }
+
   // --- Operasi Wishlist ---
   function toggleWishlist(productId) {
+    if (!findProductById(productId)) return;
     const list = getWishlist();
     const idx = list.indexOf(productId);
     if (idx > -1) {
@@ -141,6 +483,9 @@
       const active = list.includes(id);
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
+      if (btn.classList.contains("btn-outline")) {
+        btn.innerHTML = active ? "&#9829; Tersimpan di Favorit" : "&#9825; Favorit";
+      }
     });
   }
 
@@ -166,7 +511,7 @@
   function renderCartDrawer() {
     const body = document.getElementById("cart-drawer-body");
     const totalEl = document.getElementById("cart-subtotal");
-    const waBtn = document.getElementById("cart-wa-checkout");
+    const checkoutBtn = document.getElementById("cart-checkout-btn");
     if (!body) return;
 
     const cart = getCart();
@@ -178,8 +523,8 @@
           <a href="koleksi.html" class="btn btn-primary btn-sm">Jelajahi Koleksi</a>
         </div>
       `;
-      if (totalEl) totalEl.textContent = "Rp 0";
-      if (waBtn) waBtn.style.display = "none";
+      if (totalEl) totalEl.textContent = formatRupiah(0);
+      if (checkoutBtn) checkoutBtn.style.display = "none";
       return;
     }
 
@@ -192,7 +537,7 @@
         const safeImg = escapeHTML(item.image);
         const safeName = escapeHTML(item.name);
         const safeSize = escapeHTML(item.size);
-        const safePrice = escapeHTML(window.formatRupiah(item.price));
+        const safePrice = escapeHTML(formatRupiah(item.price));
         const sizeAttrs = getImageSizeAttrs(item.image);
 
         return `
@@ -216,16 +561,10 @@
       })
       .join("");
 
-    if (totalEl) totalEl.textContent = window.formatRupiah(subtotal);
-
-    if (waBtn) {
-      const cfg = getConfig();
-      waBtn.style.display = "inline-flex";
-      const lines = cart
-        .map((i, idx) => `${idx + 1}. ${i.name} (${i.size}) x${i.qty} — ${window.formatRupiah(i.price * i.qty)}`)
-        .join("\n");
-      const msg = `Halo ${cfg.brandName || "Giri Batik"}, saya ingin memesan koleksi berikut:\n${lines}\n\nTotal: ${window.formatRupiah(subtotal)}`;
-      waBtn.href = `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    if (totalEl) totalEl.textContent = formatRupiah(subtotal);
+    if (checkoutBtn) {
+      checkoutBtn.style.display = "inline-flex";
+      checkoutBtn.setAttribute("href", "checkout.html");
     }
   }
 
@@ -254,20 +593,45 @@
         const safeImg = escapeHTML(p.image);
         const safeName = escapeHTML(p.name);
         const safeFabric = escapeHTML(p.fabric);
-        const safePrice = escapeHTML(window.formatRupiah(p.price));
+        const safePrice = escapeHTML(formatRupiah(p.price));
         const sizeAttrs = getImageSizeAttrs(p.image);
+        const sizes = Array.isArray(p.sizes) ? p.sizes : [];
+        const hasMultiSizes = sizes.length > 1;
+        const sizeSectionHTML =
+          sizes.length > 0
+            ? `
+              <div style="margin-top: 0.35rem;">
+                <span style="font-size: 0.72rem; color: var(--text-muted);">${hasMultiSizes ? "Pilih ukuran:" : "Ukuran:"}</span>
+                <div class="wish-size-group" role="group" aria-label="Pilihan ukuran ${safeName}">
+                  ${sizes
+                    .map((sz) => {
+                      const isOnlyOne = !hasMultiSizes;
+                      return `<button type="button" class="wish-size-btn${isOnlyOne ? " active" : ""}" data-wish-size="${escapeHTML(sz)}" aria-pressed="${isOnlyOne ? "true" : "false"}">${escapeHTML(sz)}</button>`;
+                    })
+                    .join("")}
+                </div>
+              </div>
+            `
+            : "";
 
         return `
-          <div class="cart-item">
+          <div class="cart-item" data-wish-item="${safeId}">
             <img src="${safeImg}" alt="${safeName}" ${sizeAttrs}>
             <div class="cart-item-info">
               <a href="produk.html?id=${encodedId}" style="font-family: var(--font-serif); font-size: 1.05rem; font-weight: 600;">${safeName}</a>
               <span style="font-size: 0.78rem; color: var(--text-muted);">${safeFabric}</span>
               <span style="font-size: 0.88rem; font-weight: 600; color: var(--primary);">${safePrice}</span>
-              <div style="display:flex; gap: 0.6rem; margin-top: 0.4rem;">
-                <button type="button" class="btn btn-primary btn-sm" style="padding: 0.38rem 0.75rem; font-size: 0.7rem;" data-add-cart="${safeId}">+ Tas Belanja</button>
+              ${sizeSectionHTML}
+              <div class="wish-controls-row">
+                <div class="qty-control">
+                  <button type="button" data-wish-qty="dec" aria-label="Kurangi jumlah ${safeName}" disabled>&#8722;</button>
+                  <span data-wish-qty-val>1</span>
+                  <button type="button" data-wish-qty="inc" aria-label="Tambah jumlah ${safeName}">+</button>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" style="padding: 0.4rem 0.78rem; font-size: 0.72rem;" data-wish-add="${safeId}">Tambah ke Tas</button>
                 <button type="button" style="font-size: 0.75rem; color: var(--text-muted); text-decoration: underline;" data-wish-toggle="${safeId}">Hapus</button>
               </div>
+              <p class="wish-inline-msg" data-wish-msg aria-live="polite"></p>
             </div>
           </div>
         `;
@@ -509,6 +873,118 @@
         return;
       }
 
+      const wishSizeBtn = e.target.closest("[data-wish-size]");
+      if (wishSizeBtn) {
+        const card = wishSizeBtn.closest("[data-wish-item]");
+        if (!card) return;
+        card.querySelectorAll("[data-wish-size]").forEach((btn) => {
+          const isMatch = btn === wishSizeBtn;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+        });
+        const msgEl = card.querySelector("[data-wish-msg]");
+        if (msgEl) {
+          msgEl.className = "wish-inline-msg";
+          msgEl.textContent = "";
+        }
+        return;
+      }
+
+      const wishQtyBtn = e.target.closest("[data-wish-qty]");
+      if (wishQtyBtn) {
+        const card = wishQtyBtn.closest("[data-wish-item]");
+        if (!card) return;
+        const valEl = card.querySelector("[data-wish-qty-val]");
+        const decBtn = card.querySelector('[data-wish-qty="dec"]');
+        const incBtn = card.querySelector('[data-wish-qty="inc"]');
+        if (!valEl) return;
+
+        const bounds = getQtyBounds();
+        let currentQty = parseInt(valEl.textContent, 10);
+        if (!Number.isInteger(currentQty) || currentQty < bounds.min) currentQty = bounds.min;
+
+        const dir = wishQtyBtn.getAttribute("data-wish-qty");
+        if (dir === "inc" && currentQty < bounds.max) currentQty++;
+        if (dir === "dec" && currentQty > bounds.min) currentQty--;
+
+        valEl.textContent = String(currentQty);
+        if (decBtn) decBtn.disabled = currentQty <= bounds.min;
+        if (incBtn) incBtn.disabled = currentQty >= bounds.max;
+        return;
+      }
+
+      const wishAddBtn = e.target.closest("[data-wish-add]");
+      if (wishAddBtn) {
+        const card = wishAddBtn.closest("[data-wish-item]");
+        const productId = wishAddBtn.getAttribute("data-wish-add");
+        const product = findProductById(productId);
+        if (!card || !product) return;
+
+        const msgEl = card.querySelector("[data-wish-msg]");
+        const valEl = card.querySelector("[data-wish-qty-val]");
+        const decBtn = card.querySelector('[data-wish-qty="dec"]');
+        const incBtn = card.querySelector('[data-wish-qty="inc"]');
+        const bounds = getQtyBounds();
+
+        const sizes = Array.isArray(product.sizes) ? product.sizes : [];
+        let chosenSize = "All Size";
+        if (sizes.length > 0) {
+          const activeSizeBtn = card.querySelector("[data-wish-size].active");
+          if (!activeSizeBtn) {
+            if (msgEl) {
+              msgEl.className = "wish-inline-msg is-error";
+              msgEl.textContent = "Pilih ukuran terlebih dahulu.";
+            }
+            return;
+          }
+          chosenSize = activeSizeBtn.getAttribute("data-wish-size");
+        }
+
+        let reqQty = valEl ? parseInt(valEl.textContent, 10) : bounds.min;
+        if (!Number.isInteger(reqQty) || reqQty < bounds.min) reqQty = bounds.min;
+        if (reqQty > bounds.max) reqQty = bounds.max;
+
+        const cart = getCart();
+        const existingItem = cart.find((item) => item.id === product.id && item.size === chosenSize);
+        const existingQty = existingItem ? existingItem.qty : 0;
+
+        if (existingQty >= bounds.max) {
+          if (msgEl) {
+            msgEl.className = "wish-inline-msg is-error";
+            msgEl.textContent = `Jumlah varian "${chosenSize}" di tas belanja sudah maksimal (${bounds.max}).`;
+          }
+          return;
+        }
+
+        const clampedAdd = Math.min(reqQty, bounds.max - existingQty);
+        const wasClamped = existingQty + reqQty > bounds.max;
+
+        addToCart(product.id, chosenSize, clampedAdd, null);
+
+        const defaultLabel = wishAddBtn.dataset.defaultLabel || "Tambah ke Tas";
+        wishAddBtn.dataset.defaultLabel = defaultLabel;
+        wishAddBtn.textContent = `✓ Ditambahkan (${clampedAdd})`;
+        clearTimeout(wishAddBtn._wishResetTimer);
+        wishAddBtn._wishResetTimer = setTimeout(() => {
+          wishAddBtn.textContent = defaultLabel;
+        }, 2000);
+
+        if (valEl) valEl.textContent = String(bounds.min);
+        if (decBtn) decBtn.disabled = true;
+        if (incBtn) incBtn.disabled = false;
+
+        if (msgEl) {
+          if (wasClamped) {
+            msgEl.className = "wish-inline-msg is-warn";
+            msgEl.textContent = `Total varian ini di tas dijepit ke maksimal ${bounds.max} pcs (+${clampedAdd} ditambahkan).`;
+          } else {
+            msgEl.className = "wish-inline-msg";
+            msgEl.textContent = "";
+          }
+        }
+        return;
+      }
+
       const wishBtn = e.target.closest("[data-wish-toggle]");
       if (wishBtn) {
         toggleWishlist(wishBtn.getAttribute("data-wish-toggle"));
@@ -535,17 +1011,28 @@
   }
 
   // API Publik
+  window.buildOrderWhatsAppMessage = buildOrderWhatsAppMessage;
   window.GiriApp = {
     addToCart,
     updateCartQty,
     removeCartItem,
+    clearCart,
     toggleWishlist,
+    syncWishlistButtons,
     buildProductCard,
     escapeHTML,
+    formatRupiah,
     openDrawer,
     closeAllOverlays,
     getCart,
-    getWishlist
+    getWishlist,
+    calculateShipping,
+    generateOrderCode,
+    buildOrderWhatsAppMessage,
+    buildOrderWhatsAppUrl,
+    saveLastOrder,
+    getLastOrder,
+    sanitizeStoredOrder
   };
 
   document.addEventListener("DOMContentLoaded", () => {
