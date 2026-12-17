@@ -1154,3 +1154,171 @@
     flex-wrap: wrap;
   }
 }
+
+/* --- Simulasi Pemakaian / AI Try-On (koleksi.html) --- */
+.tryon-section[hidden] {
+  display: none !important;
+}
+
+.tryon-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xs);
+  padding: clamp(1.1rem, 2.5vw, 1.85rem);
+}
+
+@media (min-width: 768px) {
+  .tryon-card {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tryon-card {
+    grid-template-columns: minmax(320px, 500px) minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+}
+
+.tryon-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-dark);
+}
+
+.tryon-video-el {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.tryon-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.tryon-slot-meta {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-hover);
+}
+
+.tryon-product-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-main);
+}
+
+.tryon-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tryon-price-row .price-current {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.tryon-price-row .price-old {
+  font-size: 0.92rem;
+  color: var(--text-light);
+  text-decoration: line-through;
+}
+
+.tryon-product-meta {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: 58ch;
+}
+
+.tryon-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  width: 100%;
+  padding-top: 0.75rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.tryon-nav-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tryon-arrow-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tryon-arrow-btn:hover {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    color: #FFFFFF;
+  }
+}
+
+.tryon-dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tryon-dot {
+  width: 24px;
+  height: 4px;
+  border-radius: 99px;
+  background-color: var(--border-medium);
+  transition: width var(--transition), background-color var(--transition);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tryon-dot:hover {
+    background-color: var(--accent);
+  }
+}
+
+.tryon-dot.active {
+  width: 36px;
+  background-color: var(--accent);
+}
+
+.tryon-disclaimer {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}

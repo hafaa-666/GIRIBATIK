@@ -7,6 +7,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const vm = require("vm");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 const IGNORE_PREFIXES = [
@@ -69,7 +70,7 @@ function collectHtmlTargets(content) {
 
 function collectJsTargets(content) {
   const targets = [];
-  const strRegex = /["'`]((?:assets\/[^"'`$]+\.(?:jpg|jpeg|png|webp|svg|css|js))|(?:[a-z0-9_-]+\.html(?:\?[^"'`]*)?))["'`]/gi;
+  const strRegex = /["'`]((?:assets\/[^"'`$]+\.(?:jpg|jpeg|png|webp|svg|mp4|webm|ogg|css|js))|(?:[a-z0-9_-]+\.html(?:\?[^"'`]*)?))["'`]/gi;
   let match;
   while ((match = strRegex.exec(content)) !== null) {
     const candidate = match[1];
@@ -77,6 +78,18 @@ function collectJsTargets(content) {
     targets.push(candidate);
   }
   return targets;
+}
+
+function loadFeatureFlags() {
+  const configPath = path.join(ROOT_DIR, "assets", "js", "config.js");
+  if (!fs.existsSync(configPath)) return {};
+  try {
+    const sandbox = { window: {} };
+    vm.runInNewContext(fs.readFileSync(configPath, "utf8"), sandbox);
+    return sandbox.window.GIRIBATIK_CONFIG || {};
+  } catch {
+    return {};
+  }
 }
 
 function collectInlineScriptTargets(html) {
@@ -103,6 +116,22 @@ function run() {
   const htmlFiles = walkFiles(ROOT_DIR, [".html"]);
   const jsFiles = walkFiles(path.join(ROOT_DIR, "assets", "js"), [".js"]);
   const cssFiles = walkFiles(path.join(ROOT_DIR, "assets", "css"), [".css"]);
+  const cfg = loadFeatureFlags();
+  const media = cfg.media || {};
+  const heroVideo = media.heroVideo || {};
+  const showVideo = media.showVideo || {};
+  const tryOn = media.tryOn || {};
+
+  const requiredVideoPaths = new Set();
+  if (heroVideo.enabled === true) {
+    if (heroVideo.src) requiredVideoPaths.add(normalizePathTarget(heroVideo.src));
+    if (heroVideo.poster) requiredVideoPaths.add(normalizePathTarget(heroVideo.poster));
+  }
+  if (showVideo.enabled === true) {
+    if (showVideo.src) requiredVideoPaths.add(normalizePathTarget(showVideo.src));
+    if (showVideo.poster) requiredVideoPaths.add(normalizePathTarget(showVideo.poster));
+  }
+  const checkTryOnFiles = tryOn.enabled === true;
 
   const errors = [];
   let checkedCount = 0;
@@ -111,6 +140,12 @@ function run() {
     if (isExternalOrIgnored(rawTarget)) return;
     const cleanTarget = normalizePathTarget(rawTarget);
     if (!cleanTarget) return;
+
+    if (cleanTarget.startsWith("assets/video/tryon/")) {
+      if (!checkTryOnFiles) return;
+    } else if (cleanTarget.startsWith("assets/video/")) {
+      if (!requiredVideoPaths.has(cleanTarget)) return;
+    }
 
     const resolved = cleanTarget.startsWith("/")
       ? path.join(ROOT_DIR, cleanTarget.slice(1))

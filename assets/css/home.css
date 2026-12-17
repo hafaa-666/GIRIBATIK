@@ -86,7 +86,63 @@
 .hero-cta-group {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.85rem;
+}
+
+/* --- Lapisan Video Latar Hero (tanpa efek kaca; aktif hanya bila enabled & valid) --- */
+.hero-video-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hero-video-layer[hidden],
+.hero-video-toggle[hidden],
+.hero-nav-btn[hidden],
+.hero-dots[hidden] {
+  display: none !important;
+}
+
+.hero-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+  display: block;
+}
+
+.hero-slider.is-video-mode .hero-slide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hero-slider.is-video-mode .hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 3;
+  background: transparent;
+}
+
+.hero-slider.is-video-mode .hero-slide.active > img {
+  display: none;
+}
+
+.hero-slider.is-video-mode .hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(25, 16, 11, 0.84) 0%,
+    rgba(25, 16, 11, 0.58) 54%,
+    rgba(25, 16, 11, 0.28) 100%
+  );
+}
+
+.hero-video-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
 .hero-nav-btn {
@@ -272,4 +328,53 @@
   flex-wrap: wrap;
   gap: 0.85rem;
   margin-top: 0.35rem;
+}
+
+/* --- Video Iklan Beranda (tampil hanya saat promoVideo.enabled = true) --- */
+.promo-video-section[hidden] {
+  display: none !important;
+}
+
+.promo-video-frame {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-dark);
+}
+
+.promo-video-player {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.promo-video-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  margin-top: 0.9rem;
+}
+
+.promo-video-disclosure {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.promo-video-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.promo-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
 }

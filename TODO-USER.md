@@ -44,3 +44,19 @@ Berikut adalah hal-hal yang perlu dikonfirmasi atau dilengkapi secara bertahap:
 
 8. **Lengkapi Entri Sumber Gambar di `CREDITS.md`**
    - Entri sumber untuk `logo-giribatik.png` (Gemini AI) dan 4 foto produk AI-sementara sudah dicatat di `CREDITS.md`. Foto banner dan kategori lainnya (`hero-banner-1.jpg`, `hero-banner-2.jpg`, `cat-*.jpg`, `prod-megamendung.jpg`) masih perlu diisi sumber/lisensinya di `CREDITS.md` pada Fase 5.
+
+9. **Menyiapkan Aset Video Fashion Show & Klip Video AI Try-On**
+   - **Berkas Video Fashion Show Beranda (`media.heroVideo` & `media.showVideo` — default `enabled: false` di `assets/js/config.js`):**
+     - `assets/video/fashion-show.mp4` — Video utama yang dipakai oleh latar Hero dan seksi **Giri Batik Fashion Show** (kedua tempat boleh memakai berkas yang sama).
+     - `assets/video/fashion-show-poster.jpg` — Gambar poster `16:9` sebelum video diputar.
+     - **Spesifikasi wajib:** MP4 (H.264), resolusi `1280×720` (`16:9`), **tanpa audio** (atau senyap), durasi **1–2 menit**, ukuran **maksimal ≤ 25 MB** (**peringatan: jangan melebihi 50 MB** agar tidak memperlambat pemuatan halaman maupun melanggar batas hosting statis/GitHub).
+   - **Berkas Klip Video AI Try-On di `koleksi.html` (`media.tryOn` — default `enabled: false` di `assets/js/config.js`):**
+     - Sediakan klip video pendek dan poster khusus produk `bestSeller` kategori **pria** dan **wanita** (saat ini `gb-pria-01` dan `gb-wanita-02`):
+       - `assets/video/tryon/<id>.mp4` (mis. `assets/video/tryon/gb-pria-01.mp4`, `assets/video/tryon/gb-wanita-02.mp4`)
+       - `assets/video/tryon/<id>.jpg` (poster `1280×720` untuk masing-masing klip)
+     - **Spesifikasi wajib:** MP4 (H.264), resolusi `1280×720` (`16:9`), **tanpa audio**, durasi **≤ 15 detik per klip**, ukuran **≤ 5 MB per klip** (**peringatan bila ada berkas > 50 MB**).
+   - **Cara menyalakan bendera:**
+     1. Simpan seluruh berkas video dan poster di `assets/video/` dan `assets/video/tryon/`.
+     2. Di `assets/js/products.js`, isi field `tryOn` pada produk `bestSeller` pria/wanita: `tryOn: { video: "assets/video/tryon/<id>.mp4", poster: "assets/video/tryon/<id>.jpg", alt: "Simulasi pemakaian <Nama Produk>" }`.
+     3. Di `assets/js/config.js` bagian `media`, ubah `heroVideo.enabled`, `showVideo.enabled`, dan `tryOn.enabled` dari `false` menjadi `true` sesuai aset yang sudah siap.
+   - **Melengkapi `CREDITS.md`:** Setelah berkas ditempatkan, lengkapi nama alat pembuat AI pada bagian `## Aset Video & Simulasi Pemakaian AI` di `CREDITS.md`.

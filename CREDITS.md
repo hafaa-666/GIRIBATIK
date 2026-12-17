@@ -22,3 +22,7 @@ Berdasarkan catatan proyek berjalan, foto berikut dibuat dengan bantuan AI dan d
 - `assets/images/cat-kain.jpg` (896 × 1200 px) — *(Belum tercatat sumber/lisensi final; perlu diisi)*
 - `assets/images/cat-hampers.jpg` (896 × 1200 px) — *(Belum tercatat sumber/lisensi final; perlu diisi)*
 - `assets/images/prod-megamendung.jpg` (896 × 1200 px) — *(Belum tercatat sumber/lisensi final; perlu diisi)*
+
+## Aset Video & Simulasi Pemakaian AI *(Menunggu Berkas Pengguna)*
+- `assets/video/fashion-show.mp4` & `assets/video/fashion-show-poster.jpg` (Video Latar Hero & Seksi *Giri Batik Fashion Show* di Beranda) — dihasilkan AI *(alat: ... — lengkapi nama alat AI saat berkas ditambahkan)*.
+- `assets/video/tryon/<id>.mp4` & `assets/video/tryon/<id>.jpg` (Klip Video *Simulasi Pemakaian / AI Try-On* di Koleksi, mis. `gb-pria-01`, `gb-wanita-02`) — dihasilkan AI *(alat: ... — lengkapi nama alat AI saat berkas ditambahkan)*.

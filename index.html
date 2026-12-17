@@ -23,8 +23,22 @@
   <header id="site-header" class="site-header"></header>
 
   <main>
-    <!-- 1. Hero Editorial Slider -->
+    <!-- 1. Hero Editorial Slider (lapisan video latar aktif bila media.heroVideo.enabled = true & valid) -->
     <section class="hero-slider" id="hero-slider" aria-label="Sorotan Koleksi Utama">
+      <div class="hero-video-layer" id="hero-video-layer" hidden>
+        <video
+          id="hero-bg-video"
+          class="hero-bg-video"
+          width="1280"
+          height="720"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+        ></video>
+      </div>
+
       <div class="hero-slide active">
         <img src="assets/images/hero-banner-1.jpg" alt="Koleksi Sarimbit Giri Batik di Pendopo Jawa" width="1376" height="768">
         <div class="hero-overlay">
@@ -38,6 +52,10 @@
               <div class="hero-cta-group">
                 <a href="koleksi.html" class="btn btn-gold">Jelajahi Koleksi</a>
                 <a href="koleksi.html?kategori=sarimbit" class="btn btn-outline-light">Lihat Sarimbit</a>
+                <button type="button" class="btn btn-outline-light btn-sm hero-video-toggle" id="hero-video-toggle" hidden aria-pressed="false" aria-label="Putar video latar hero">
+                  <span aria-hidden="true" id="hero-video-toggle-icon">&#9654;</span>
+                  <span id="hero-video-toggle-label">Putar Video</span>
+                </button>
               </div>
             </div>
           </div>
@@ -226,7 +244,49 @@
       </div>
     </section>
 
-    <!-- 6. Ajakan (CTA Akhir Konsisten Rata Kiri) -->
+    <!-- 6. Giri Batik Fashion Show (tepat sebelum Layanan Personal & Korporat; aktif bila media.showVideo.enabled = true & berkas valid) -->
+    <section class="section promo-video-section" id="show-video-section" hidden aria-labelledby="show-video-heading">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="eyebrow">Sorotan Video</span>
+            <h2 class="section-heading" id="show-video-heading">Giri Batik Fashion Show</h2>
+          </div>
+        </div>
+
+        <div class="promo-video-frame">
+          <video
+            id="show-video-player"
+            class="promo-video-player"
+            width="1280"
+            height="720"
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="Video Giri Batik Fashion Show"
+          ></video>
+        </div>
+
+        <div class="promo-video-bar">
+          <p class="promo-video-disclosure" id="show-video-disclosure">
+            Video dan simulasi dibuat dengan AI; model bukan orang sungguhan.
+          </p>
+          <div class="promo-video-controls">
+            <button type="button" class="btn btn-outline btn-sm promo-ctrl-btn" id="show-video-toggle" aria-pressed="false" aria-label="Putar video">
+              <span aria-hidden="true" id="show-video-toggle-icon">&#9654;</span>
+              <span id="show-video-toggle-label">Putar Video</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm promo-ctrl-btn" id="show-video-mute" aria-pressed="true" aria-label="Aktifkan suara video">
+              <span aria-hidden="true" id="show-video-mute-icon">&#128263;</span>
+              <span id="show-video-mute-label">Aktifkan Suara</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Ajakan (CTA Akhir Konsisten Rata Kiri) -->
     <section class="section bg-soft">
       <div class="container">
         <div class="home-cta-panel">
@@ -335,6 +395,287 @@
       }
 
       startAuto();
+
+      // --- Kontrol Video Hero & Giri Batik Fashion Show (hanya 1 video aktif diputar pada satu waktu) ---
+      (function initHomeMediaVideos() {
+        const cfg = window.GIRIBATIK_CONFIG || {};
+        const mediaCfg = cfg.media || {};
+        const heroCfg = mediaCfg.heroVideo || {};
+        const showCfg = mediaCfg.showVideo || {};
+        const disclosureText =
+          mediaCfg.aiDisclosure || "Video dan simulasi dibuat dengan AI; model bukan orang sungguhan.";
+
+        const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        const saveData = Boolean(connection && connection.saveData);
+        const allowAutoPlay = !prefersReducedMotion && !saveData;
+
+        // Elemen Hero Video
+        const heroLayer = document.getElementById("hero-video-layer");
+        const heroVideoEl = document.getElementById("hero-bg-video");
+        const heroToggleBtn = document.getElementById("hero-video-toggle");
+        const heroToggleIcon = document.getElementById("hero-video-toggle-icon");
+        const heroToggleLabel = document.getElementById("hero-video-toggle-label");
+        const heroPrevBtn = document.getElementById("hero-prev");
+        const heroNextBtn = document.getElementById("hero-next");
+        const heroDotsEl = document.getElementById("hero-dots");
+
+        // Elemen Show Video (Fashion Show sebelum Layanan Personal & Korporat)
+        const showSectionEl = document.getElementById("show-video-section");
+        const showVideoEl = document.getElementById("show-video-player");
+        const showHeadingEl = document.getElementById("show-video-heading");
+        const showDisclosureEl = document.getElementById("show-video-disclosure");
+        const showToggleBtn = document.getElementById("show-video-toggle");
+        const showToggleIcon = document.getElementById("show-video-toggle-icon");
+        const showToggleLabel = document.getElementById("show-video-toggle-label");
+        const showMuteBtn = document.getElementById("show-video-mute");
+        const showMuteIcon = document.getElementById("show-video-mute-icon");
+        const showMuteLabel = document.getElementById("show-video-mute-label");
+
+        let heroVideoActive = false;
+        let heroVisible = false;
+        let heroUserPaused = false;
+        let showVideoActive = false;
+        let showVisible = false;
+        let showUserPaused = false;
+        let heroObserver = null;
+        let showObserver = null;
+
+        function syncHeroVideoToggle() {
+          if (!heroVideoEl || !heroToggleBtn) return;
+          const isPlaying = !heroVideoEl.paused && !heroVideoEl.ended;
+          heroToggleBtn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+          heroToggleBtn.setAttribute(
+            "aria-label",
+            isPlaying ? "Jeda video latar hero" : "Putar video latar hero"
+          );
+          if (heroToggleIcon) heroToggleIcon.textContent = isPlaying ? "\u23F8" : "\u25B6";
+          if (heroToggleLabel) heroToggleLabel.textContent = isPlaying ? "Jeda Video" : "Putar Video";
+        }
+
+        function fallbackHeroToSlider() {
+          heroVideoActive = false;
+          if (heroObserver) {
+            heroObserver.disconnect();
+            heroObserver = null;
+          }
+          if (heroVideoEl) {
+            try {
+              heroVideoEl.pause();
+            } catch {}
+            heroVideoEl.removeAttribute("src");
+            heroVideoEl.removeAttribute("poster");
+          }
+          if (sliderEl) sliderEl.classList.remove("is-video-mode");
+          if (heroLayer) heroLayer.hidden = true;
+          if (heroToggleBtn) heroToggleBtn.hidden = true;
+          if (heroPrevBtn) heroPrevBtn.hidden = false;
+          if (heroNextBtn) heroNextBtn.hidden = false;
+          if (heroDotsEl) heroDotsEl.hidden = false;
+          startAuto();
+        }
+
+        function syncShowVideoControls() {
+          if (!showVideoEl) return;
+          const isPlaying = !showVideoEl.paused && !showVideoEl.ended;
+          if (showToggleBtn) {
+            showToggleBtn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+            showToggleBtn.setAttribute("aria-label", isPlaying ? "Jeda video" : "Putar video");
+          }
+          if (showToggleIcon) showToggleIcon.textContent = isPlaying ? "\u23F8" : "\u25B6";
+          if (showToggleLabel) showToggleLabel.textContent = isPlaying ? "Jeda Video" : "Putar Video";
+
+          const isMuted = Boolean(showVideoEl.muted);
+          if (showMuteBtn) {
+            showMuteBtn.setAttribute("aria-pressed", isMuted ? "true" : "false");
+            showMuteBtn.setAttribute(
+              "aria-label",
+              isMuted ? "Aktifkan suara video" : "Bisukan suara video"
+            );
+          }
+          if (showMuteIcon) showMuteIcon.textContent = isMuted ? "\uD83D\uDD07" : "\uD83D\uDD0A";
+          if (showMuteLabel) showMuteLabel.textContent = isMuted ? "Aktifkan Suara" : "Bisukan Suara";
+        }
+
+        function hideShowSection() {
+          showVideoActive = false;
+          showVisible = false;
+          if (showObserver) {
+            showObserver.disconnect();
+            showObserver = null;
+          }
+          if (showVideoEl) {
+            try {
+              showVideoEl.pause();
+            } catch {}
+            showVideoEl.removeAttribute("src");
+            showVideoEl.removeAttribute("poster");
+          }
+          if (showSectionEl) showSectionEl.hidden = true;
+          reconcileAutoPlayback();
+        }
+
+        function pauseOtherVideo(which) {
+          if (which === "hero" && showVideoEl && !showVideoEl.paused) {
+            showVideoEl.pause();
+          } else if (which === "show" && heroVideoEl && !heroVideoEl.paused) {
+            heroVideoEl.pause();
+          }
+        }
+
+        function reconcileAutoPlayback() {
+          if (showVideoActive && showVisible) {
+            if (heroVideoEl && !heroVideoEl.paused) heroVideoEl.pause();
+            if (allowAutoPlay && !showUserPaused && showVideoEl && showVideoEl.paused) {
+              showVideoEl.play().catch(() => syncShowVideoControls());
+            }
+            return;
+          }
+
+          if (showVideoEl && !showVideoEl.paused && !showVisible) {
+            showVideoEl.pause();
+          }
+
+          if (heroVideoActive && heroVisible) {
+            const showPlaying = Boolean(showVideoEl && !showVideoEl.paused);
+            if (!showPlaying && allowAutoPlay && !heroUserPaused && heroVideoEl && heroVideoEl.paused) {
+              heroVideoEl.play().catch(() => syncHeroVideoToggle());
+            }
+          } else if (heroVideoEl && !heroVideoEl.paused && !heroVisible) {
+            heroVideoEl.pause();
+          }
+        }
+
+        // Inisialisasi Hero Video (hanya bila enabled = true DAN prefers-reduced-motion & Save-Data tidak aktif)
+        if (
+          sliderEl &&
+          heroLayer &&
+          heroVideoEl &&
+          heroCfg.enabled === true &&
+          heroCfg.src &&
+          allowAutoPlay
+        ) {
+          heroVideoActive = true;
+          stopAuto();
+          goToSlide(0);
+          sliderEl.classList.add("is-video-mode");
+          heroLayer.hidden = false;
+          if (heroToggleBtn) heroToggleBtn.hidden = false;
+          if (heroPrevBtn) heroPrevBtn.hidden = true;
+          if (heroNextBtn) heroNextBtn.hidden = true;
+          if (heroDotsEl) heroDotsEl.hidden = true;
+
+          heroVideoEl.muted = true;
+          heroVideoEl.loop = true;
+          heroVideoEl.playsInline = true;
+          if (heroCfg.poster) heroVideoEl.poster = heroCfg.poster;
+          heroVideoEl.src = heroCfg.src;
+          syncHeroVideoToggle();
+
+          heroVideoEl.addEventListener("error", fallbackHeroToSlider);
+          heroVideoEl.addEventListener("play", () => {
+            pauseOtherVideo("hero");
+            syncHeroVideoToggle();
+          });
+          heroVideoEl.addEventListener("pause", syncHeroVideoToggle);
+
+          if (heroToggleBtn) {
+            heroToggleBtn.addEventListener("click", () => {
+              if (!heroVideoActive) return;
+              if (heroVideoEl.paused) {
+                heroUserPaused = false;
+                pauseOtherVideo("hero");
+                heroVideoEl.play().catch(() => syncHeroVideoToggle());
+              } else {
+                heroUserPaused = true;
+                heroVideoEl.pause();
+              }
+            });
+          }
+
+          if ("IntersectionObserver" in window) {
+            heroObserver = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  heroVisible = entry.isIntersecting;
+                  reconcileAutoPlayback();
+                });
+              },
+              { threshold: 0.25 }
+            );
+            heroObserver.observe(sliderEl);
+          } else {
+            heroVisible = true;
+            reconcileAutoPlayback();
+          }
+        } else {
+          fallbackHeroToSlider();
+        }
+
+        // Inisialisasi Seksi Fashion Show (sebelum Layanan Personal & Korporat)
+        if (showSectionEl && showVideoEl && showCfg.enabled === true && showCfg.src) {
+          showVideoActive = true;
+          if (showHeadingEl && showCfg.title) {
+            showHeadingEl.textContent = showCfg.title;
+            showVideoEl.setAttribute("aria-label", "Video " + showCfg.title);
+          }
+          if (showDisclosureEl) showDisclosureEl.textContent = disclosureText;
+
+          showVideoEl.muted = true;
+          showVideoEl.loop = true;
+          showVideoEl.playsInline = true;
+          if (showCfg.poster) showVideoEl.poster = showCfg.poster;
+          showVideoEl.src = showCfg.src;
+          showSectionEl.hidden = false;
+          syncShowVideoControls();
+
+          showVideoEl.addEventListener("error", hideShowSection);
+          showVideoEl.addEventListener("play", () => {
+            pauseOtherVideo("show");
+            syncShowVideoControls();
+          });
+          showVideoEl.addEventListener("pause", syncShowVideoControls);
+          showVideoEl.addEventListener("volumechange", syncShowVideoControls);
+
+          if (showToggleBtn) {
+            showToggleBtn.addEventListener("click", () => {
+              if (!showVideoActive) return;
+              if (showVideoEl.paused) {
+                showUserPaused = false;
+                pauseOtherVideo("show");
+                showVideoEl.play().catch(() => syncShowVideoControls());
+              } else {
+                showUserPaused = true;
+                showVideoEl.pause();
+              }
+            });
+          }
+
+          if (showMuteBtn) {
+            showMuteBtn.addEventListener("click", () => {
+              showVideoEl.muted = !showVideoEl.muted;
+              syncShowVideoControls();
+            });
+          }
+
+          if ("IntersectionObserver" in window) {
+            showObserver = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  showVisible = entry.isIntersecting;
+                  reconcileAutoPlayback();
+                });
+              },
+              { threshold: 0.35 }
+            );
+            showObserver.observe(showSectionEl);
+          } else {
+            showVisible = true;
+            reconcileAutoPlayback();
+          }
+        } else if (showSectionEl) {
+          showSectionEl.hidden = true;
+        }
+      })();
     });
   </script>
 </body>

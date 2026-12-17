@@ -117,6 +117,8 @@ window.GIRIBATIK_PRODUCTS = [
     bestSeller: true,
     featured: true,
     image: "assets/images/cat-pria.jpg",
+    /* Opsional (khusus bestSeller pria/wanita): objek { video, poster, alt } bila klip video try-on tersedia */
+    tryOn: null,
     sizes: ["S", "M", "L", "XL", "XXL"],
     philosophy: "Parang Barong melambangkan keteguhan jiwa, kebijaksanaan, dan wibawa seorang pemimpin dalam menghadapi tantangan.",
     description: "Kemeja batik pria potongan modern tailored fit dengan sambungan motif presisi di bagian saku dan placket kancing depan. Menggunakan kain katun primissima berfuring halus sehingga sejuk dan rapi sepanjang hari.",
@@ -163,6 +165,7 @@ window.GIRIBATIK_PRODUCTS = [
     bestSeller: true,
     featured: true,
     image: "assets/images/prod-kebaya-encim.jpg",
+    tryOn: null,
     sizes: ["S", "M", "L", "XL"],
     philosophy: "Wahyu Tumurun adalah doa agar pemakainya selalu dianugerahi rahmat, petunjuk, dan kemuliaan lahir batin.",
     description: "Perpaduan kebaya encim modern warna ivory berbiku bordir lembut dengan rok lilit bermotif Wahyu Tumurun yang mudah disesuaikan dengan berbagai bentuk tubuh.",

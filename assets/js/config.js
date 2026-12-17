@@ -33,6 +33,25 @@
     disclaimer: "Proyek akademik, bisnis fiktif — Universitas Sugeng Hartono",
     showNewsletter: false,
 
+    /* Aset Video & Simulasi AI (default nonaktif hingga berkas video tersedia) */
+    media: {
+      heroVideo: {
+        enabled: false,
+        src: "assets/video/fashion-show.mp4",
+        poster: "assets/video/fashion-show-poster.jpg"
+      },
+      showVideo: {
+        enabled: false,
+        src: "assets/video/fashion-show.mp4",
+        poster: "assets/video/fashion-show-poster.jpg",
+        title: "Giri Batik Fashion Show"
+      },
+      tryOn: {
+        enabled: false
+      },
+      aiDisclosure: "Video dan simulasi dibuat dengan AI; model bukan orang sungguhan."
+    },
+
     /* Navigasi Utama */
     navItems: [
       { key: "home", label: "Beranda", href: "index.html" },
