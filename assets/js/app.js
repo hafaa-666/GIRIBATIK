@@ -21,7 +21,9 @@
       {
         cart: "giribatik_cart_v2",
         wish: "giribatik_wish_v2",
-        lastOrder: "giribatik_last_order"
+        lastOrder: "giribatik_last_order",
+        orders: "giribatik_orders_v1",
+        profile: "giribatik_profile_v1"
       },
       cfg.storageKeys || {}
     );
@@ -450,6 +452,11 @@
     if (!clean) return null;
     const keys = getStorageKeys();
     localStorage.setItem(keys.lastOrder, JSON.stringify(clean));
+    // Simpan juga ke riwayat pesanan (maksimal 20 pesanan terakhir, tanpa duplikat)
+    const history = getOrderHistory().filter((item) => item.code !== clean.code);
+    history.unshift(clean);
+    localStorage.setItem(keys.orders, JSON.stringify(history.slice(0, 20)));
+    window.dispatchEvent(new CustomEvent("giribatik:orders-updated"));
     return clean;
   }
 
@@ -461,6 +468,68 @@
     } catch {
       return null;
     }
+  }
+
+  function getOrderHistory() {
+    try {
+      const keys = getStorageKeys();
+      const raw = JSON.parse(localStorage.getItem(keys.orders));
+      if (!Array.isArray(raw)) return [];
+      return raw.map((entry) => sanitizeStoredOrder(entry)).filter(Boolean);
+    } catch {
+      return [];
+    }
+  }
+
+  // --- Profil Pelanggan (hanya localStorage, tanpa server/database) ---
+  function sanitizeProfile(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const str = (val, max) => (typeof val === "string" ? val.trim().slice(0, max) : "");
+    const name = str(raw.name, 60);
+    const whatsapp = str(raw.whatsapp, 20);
+    if (!name || !whatsapp) return null;
+
+    const email = str(raw.email, 100);
+    const emailValid = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    const checkoutCfg = getCheckoutConfig();
+    const provinces = Array.isArray(checkoutCfg.provinces) ? checkoutCfg.provinces : [];
+    const provinceRaw = str(raw.province, 60);
+    const provinceValid = provinces.some((p) => p.name === provinceRaw) ? provinceRaw : "";
+
+    const postalRaw = str(raw.postalCode, 5);
+
+    return {
+      name: name,
+      email: emailValid ? email : "",
+      whatsapp: whatsapp,
+      province: provinceValid,
+      city: str(raw.city, 60),
+      district: str(raw.district, 60),
+      postalCode: /^\d{5}$/.test(postalRaw) ? postalRaw : "",
+      fullAddress: str(raw.fullAddress, 200),
+      landmark: str(raw.landmark, 100),
+      updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : new Date().toISOString()
+    };
+  }
+
+  function getProfile() {
+    try {
+      const keys = getStorageKeys();
+      const raw = JSON.parse(localStorage.getItem(keys.profile));
+      return sanitizeProfile(raw);
+    } catch {
+      return null;
+    }
+  }
+
+  function saveProfile(raw) {
+    const clean = sanitizeProfile(raw);
+    if (!clean) return null;
+    const keys = getStorageKeys();
+    localStorage.setItem(keys.profile, JSON.stringify(clean));
+    window.dispatchEvent(new CustomEvent("giribatik:profile-updated"));
+    return clean;
   }
 
   // --- Operasi Wishlist ---
@@ -1341,7 +1410,11 @@
     buildOrderWhatsAppUrl,
     saveLastOrder,
     getLastOrder,
-    sanitizeStoredOrder
+    getOrderHistory,
+    sanitizeStoredOrder,
+    getProfile,
+    saveProfile,
+    sanitizeProfile
   };
 
   document.addEventListener("DOMContentLoaded", () => {

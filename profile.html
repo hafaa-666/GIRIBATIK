@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Profil pelanggan Giri Batik: data diri, riwayat pesanan, dan koleksi favorit yang tersimpan di peramban Anda.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Giri Batik">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Profil Saya — Giri Batik">
+  <meta property="og:description" content="Kelola data diri, lihat riwayat pesanan, dan koleksi favorit Anda di Giri Batik.">
+  <meta property="og:image" content="assets/images/hero-banner-1.jpg">
+  <title>Profil Saya — Giri Batik</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/glass.css">
+</head>
+<body data-page="profil">
+
+  <header id="site-header" class="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Beranda</a>
+          <span>/</span>
+          <span>Profil Saya</span>
+        </div>
+        <h1 class="section-heading">Profil Pelanggan</h1>
+        <p class="section-subtitle" style="margin-inline:auto; margin-top:0.55rem;">
+          Atur data diri, pantau riwayat pesanan, dan lihat kembali koleksi favorit Anda.
+        </p>
+      </div>
+    </section>
+
+    <section class="section bg-soft">
+      <div class="container">
+        <div class="profile-layout">
+          <!-- Kartu Ringkasan Profil -->
+          <aside class="profile-sidebar" aria-label="Ringkasan Profil">
+            <div class="profile-card">
+              <div class="profile-avatar" id="profile-avatar" aria-hidden="true">?</div>
+              <h2 class="profile-name" id="profile-card-name">Lengkapi Profil Anda</h2>
+              <p class="profile-contact" id="profile-card-contact">Belum ada data kontak tersimpan.</p>
+
+              <div class="profile-stats" aria-label="Ringkasan Aktivitas">
+                <div class="profile-stat">
+                  <strong id="profile-stat-orders">0</strong>
+                  <span>Pesanan</span>
+                </div>
+                <div class="profile-stat">
+                  <strong id="profile-stat-wish">0</strong>
+                  <span>Favorit</span>
+                </div>
+                <div class="profile-stat">
+                  <strong id="profile-stat-cart">0</strong>
+                  <span>Di Tas</span>
+                </div>
+              </div>
+
+              <p class="profile-local-note">
+                Website ini tidak memakai database atau server. Data profil, pesanan, dan favorit hanya tersimpan di peramban (localStorage) perangkat ini.
+              </p>
+            </div>
+          </aside>
+
+          <div class="profile-main">
+            <!-- Formulir Data Diri -->
+            <section class="profile-panel" aria-labelledby="profile-form-heading">
+              <div class="profile-panel-head">
+                <h2 class="profile-panel-title" id="profile-form-heading">Data Diri</h2>
+                <span class="eyebrow" style="margin:0;">Tersimpan Lokal</span>
+              </div>
+
+              <form id="profile-form" novalidate>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="p-name">Nama Lengkap<span class="required-mark" aria-hidden="true">*</span></label>
+                    <input type="text" id="p-name" name="name" class="form-control" maxlength="60" placeholder="Masukkan nama Anda" autocomplete="name" aria-describedby="err-p-name" required>
+                    <p class="field-error" id="err-p-name"></p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="p-whatsapp">Nomor WhatsApp<span class="required-mark" aria-hidden="true">*</span></label>
+                    <input type="tel" id="p-whatsapp" name="whatsapp" class="form-control" maxlength="20" placeholder="08xxxxxxxxxx" autocomplete="tel" aria-describedby="err-p-whatsapp" required>
+                    <p class="field-error" id="err-p-whatsapp"></p>
+                  </div>
+
+                  <div class="form-group form-group-full">
+                    <label for="p-email">Email (opsional)</label>
+                    <input type="email" id="p-email" name="email" class="form-control" maxlength="100" placeholder="nama@email.com" autocomplete="email" aria-describedby="err-p-email">
+                    <p class="field-error" id="err-p-email"></p>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="p-province">Provinsi</label>
+                    <select id="p-province" name="province" class="form-control" autocomplete="address-level1">
+                      <option value="">Pilih provinsi</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="p-city">Kota / Kabupaten</label>
+                    <input type="text" id="p-city" name="city" class="form-control" maxlength="60" placeholder="Contoh: Bantul" autocomplete="address-level2">
+                  </div>
+
+                  <div class="form-group">
+                    <label for="p-district">Kecamatan</label>
+                    <input type="text" id="p-district" name="district" class="form-control" maxlength="60" placeholder="Contoh: Dlingo" autocomplete="address-level3">
+                  </div>
+
+                  <div class="form-group">
+                    <label for="p-postal">Kode Pos</label>
+                    <input type="text" id="p-postal" name="postalCode" class="form-control" maxlength="5" inputmode="numeric" placeholder="5 digit angka" autocomplete="postal-code" aria-describedby="err-p-postal">
+                    <p class="field-error" id="err-p-postal"></p>
+                  </div>
+
+                  <div class="form-group form-group-full">
+                    <label for="p-address">Alamat Lengkap</label>
+                    <textarea id="p-address" name="fullAddress" class="form-control" rows="3" maxlength="200" placeholder="Nama jalan, nomor rumah, RT/RW, kelurahan" autocomplete="street-address"></textarea>
+                  </div>
+
+                  <div class="form-group form-group-full">
+                    <label for="p-landmark">Patokan (opsional)</label>
+                    <input type="text" id="p-landmark" name="landmark" class="form-control" maxlength="100" placeholder="Contoh: dekat masjid dusun">
+                  </div>
+                </div>
+
+                <div class="profile-form-actions">
+                  <button type="submit" class="btn btn-primary">Simpan Profil</button>
+                  <span class="profile-form-status" id="profile-form-status" role="status" aria-live="polite"></span>
+                </div>
+              </form>
+            </section>
+
+            <!-- Riwayat Pesanan -->
+            <section class="profile-panel" aria-labelledby="profile-orders-heading">
+              <div class="profile-panel-head">
+                <h2 class="profile-panel-title" id="profile-orders-heading">Riwayat Pesanan</h2>
+                <a href="koleksi.html" class="link-arrow">Mulai Belanja &rarr;</a>
+              </div>
+              <div id="profile-orders"></div>
+            </section>
+
+            <!-- Koleksi Favorit -->
+            <section class="profile-panel" aria-labelledby="profile-wishlist-heading">
+              <div class="profile-panel-head">
+                <h2 class="profile-panel-title" id="profile-wishlist-heading">Koleksi Favorit</h2>
+                <a href="koleksi.html" class="link-arrow">Lihat Katalog &rarr;</a>
+              </div>
+              <div id="profile-wishlist"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+  <div id="site-overlays"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/profile.js"></script>
+</body>
+</html>

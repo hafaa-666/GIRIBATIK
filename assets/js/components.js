@@ -81,6 +81,13 @@
             <span class="badge-count" id="cart-badge">0</span>
           </button>
 
+          <a href="profile.html" class="icon-btn${activePage === "profil" ? " active" : ""}" id="btn-open-profile" title="Profil Saya" aria-label="Profil Saya"${activePage === "profil" ? ' aria-current="page"' : ""}>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+
           <button type="button" class="mobile-menu-btn" id="btn-open-menu" aria-label="Buka Menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
             <span></span>
             <span></span>
@@ -172,6 +179,7 @@
               <li><a href="layanan.html">Seragam &amp; Korporat</a></li>
               <li><a href="layanan.html#perawatan">Panduan Perawatan Kain</a></li>
               <li><a href="kontak.html">Lokasi Butik &amp; FAQ</a></li>
+              <li><a href="profile.html">Profil Saya</a></li>
             </ul>
           </div>
 
@@ -199,12 +207,14 @@
     const el = document.getElementById("site-overlays");
     if (!el) return;
 
-    const mobileNavHTML = (cfg.navItems || [])
-      .map((item) => {
-        const isActive = item.key === activePage;
-        return `<a href="${escapeHTML(item.href)}" class="mobile-nav-item${isActive ? " active" : ""}"${isActive ? ' aria-current="page"' : ""}>${escapeHTML(item.label)}</a>`;
-      })
-      .join("");
+    const mobileNavHTML =
+      (cfg.navItems || [])
+        .map((item) => {
+          const isActive = item.key === activePage;
+          return `<a href="${escapeHTML(item.href)}" class="mobile-nav-item${isActive ? " active" : ""}"${isActive ? ' aria-current="page"' : ""}>${escapeHTML(item.label)}</a>`;
+        })
+        .join("") +
+      `<a href="profile.html" class="mobile-nav-item${activePage === "profil" ? " active" : ""}"${activePage === "profil" ? ' aria-current="page"' : ""}>Profil Saya</a>`;
 
     el.innerHTML = `
       <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>

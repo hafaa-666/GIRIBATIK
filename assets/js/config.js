@@ -63,7 +63,9 @@
     storageKeys: {
       cart: "giribatik_cart_v2",
       wish: "giribatik_wish_v2",
-      lastOrder: "giribatik_last_order"
+      lastOrder: "giribatik_last_order",
+      orders: "giribatik_orders_v1",
+      profile: "giribatik_profile_v1"
     },
 
     /* Aturan Ongkos Kirim, Kurir, Pembayaran & Validasi Formulir */
