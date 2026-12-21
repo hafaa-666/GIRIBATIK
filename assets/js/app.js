@@ -1305,16 +1305,27 @@
       el.classList.add("aos-animate");
     };
 
+    const reset = (el) => {
+      if (!el || !el.classList.contains("aos-animate")) return;
+      el.classList.remove("aos-animate");
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.96) {
+          if (!entry.isIntersecting) {
+            // Sudah keluar dari layar: siapkan agar animasi bisa terulang.
+            reset(entry.target);
+            return;
+          }
+          const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+          const rect = entry.boundingClientRect;
+          if (entry.intersectionRatio >= 0.12 || rect.top < vh * 0.85) {
             reveal(entry.target);
-            observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+      { threshold: [0, 0.12] }
     );
 
     let batchSeq = 0;
@@ -1330,15 +1341,6 @@
         el.setAttribute("data-aos", "fade-up");
       }
 
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-      const alreadyVisibleOrPassed = rect.top < vh * 0.94;
-
-      if (alreadyVisibleOrPassed) {
-        el.classList.add("aos-ready", "aos-animate");
-        return;
-      }
-
       const parentGrid = el.parentElement;
       let staggerIndex = 0;
       if (parentGrid) {
@@ -1346,7 +1348,7 @@
         const idx = siblings.indexOf(el);
         staggerIndex = idx >= 0 ? idx % 4 : batchSeq++ % 4;
       }
-      el.style.setProperty("--aos-delay", `${staggerIndex * 65}ms`);
+      el.style.setProperty("--aos-delay", `${staggerIndex * 55}ms`);
       el.classList.add("aos-ready");
       observer.observe(el);
     }
@@ -1356,6 +1358,12 @@
     }
 
     scanAOS();
+    // Beri satu frame agar state awal (opacity 0) sempat dilukis sebelum observer memicu fade in.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.querySelectorAll("[data-aos].aos-ready").forEach((el) => observer.observe(el));
+      });
+    });
 
     const mainEl = document.querySelector("main");
     if (mainEl && "MutationObserver" in window) {
@@ -1371,21 +1379,6 @@
         attributeFilter: ["hidden"]
       });
     }
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-        document.querySelectorAll("[data-aos].aos-ready:not(.aos-animate)").forEach((el) => {
-          const r = el.getBoundingClientRect();
-          if (r.top < vh * 0.96) {
-            reveal(el);
-            observer.unobserve(el);
-          }
-        });
-      },
-      { passive: true }
-    );
   }
 
   // API Publik
