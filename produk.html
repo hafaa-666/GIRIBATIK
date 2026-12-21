@@ -18,7 +18,6 @@
 </head>
 <body data-page="koleksi">
 
-  <div id="site-announcement" class="announcement-bar"></div>
   <header id="site-header" class="site-header"></header>
 
   <main>
@@ -92,13 +91,48 @@
         ? `<span class="old">${esc(window.formatRupiah(product.originalPrice))}</span>`
         : "";
       const sizeAttrs = getSizeAttrs(product.image);
-
-      root.innerHTML = `
-        <div class="product-detail-grid">
-          <div class="product-gallery-box">
+      const mediaCfg = cfg.media || {};
+      const hasGalleryTryOn = Boolean(
+        mediaCfg.tryOn && mediaCfg.tryOn.enabled === true && product.tryOn && product.tryOn.video
+      );
+      const posterAttr =
+        hasGalleryTryOn && product.tryOn.poster ? ` poster="${esc(product.tryOn.poster)}"` : "";
+      const galleryMarkup = hasGalleryTryOn
+        ? `
+          <div class="product-gallery-box is-slideshow" id="product-gallery-box" tabindex="0" aria-roledescription="carousel" aria-label="Galeri foto dan video pemakaian ${esc(product.name)}">
+            <div class="gallery-slide active" data-gallery-type="image">
+              <img src="${esc(product.image)}" alt="${esc(product.name)}" ${sizeAttrs}>
+            </div>
+            <div class="gallery-slide" id="gallery-slide-video" data-gallery-type="video">
+              <video
+                id="detail-tryon-video"
+                src="${esc(product.tryOn.video)}"
+                ${posterAttr}
+                muted
+                playsinline
+                preload="metadata"
+                aria-label="${esc((product.tryOn && product.tryOn.alt) || product.name)}"
+              ></video>
+            </div>
+            ${product.badge ? `<span class="product-badge">${esc(product.badge)}</span>` : ""}
+            <button type="button" class="gallery-nav-btn gallery-prev" id="gallery-prev" aria-label="Slide galeri sebelumnya">&#10094;</button>
+            <button type="button" class="gallery-nav-btn gallery-next" id="gallery-next" aria-label="Slide galeri berikutnya">&#10095;</button>
+            <div class="gallery-dots" id="gallery-dots">
+              <button type="button" class="gallery-dot active" data-gallery-dot="0" aria-label="Foto produk"></button>
+              <button type="button" class="gallery-dot" data-gallery-dot="1" aria-label="Video pemakaian produk"></button>
+            </div>
+          </div>
+        `
+        : `
+          <div class="product-gallery-box" id="product-gallery-box">
             <img src="${esc(product.image)}" alt="${esc(product.name)}" ${sizeAttrs}>
             ${product.badge ? `<span class="product-badge">${esc(product.badge)}</span>` : ""}
           </div>
+        `;
+
+      root.innerHTML = `
+        <div class="product-detail-grid">
+          ${galleryMarkup}
 
           <div class="product-detail-info">
             <span class="product-sku">${esc(product.sku)} &bull; ${esc(product.categoryLabel)}</span>
@@ -142,12 +176,17 @@
               <button type="button" class="btn btn-outline" id="detail-wish-btn" data-wish-id="${esc(product.id)}" data-wish-toggle="${esc(product.id)}" aria-pressed="false" title="Simpan ke Favorit">
                 &#9825; Favorit
               </button>
+            </div>
+            <p id="detail-qty-hint" class="field-hint" style="margin:0;">Maksimal 20 pcs per varian dalam satu pesanan.</p>
 
+            <div class="detail-cta-stack">
+              <a href="${esc(cfg.whatsappUrl || "#")}" id="detail-wa-btn" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                Pesan Langsung via WhatsApp
+              </a>
               <button type="button" class="btn btn-outline" id="detail-share-btn" aria-expanded="false" aria-controls="detail-share-panel" aria-label="Bagikan ${esc(product.name)}">
                 Bagikan
               </button>
             </div>
-            <p id="detail-qty-hint" class="field-hint" style="margin:0;">Maksimal 20 pcs per varian dalam satu pesanan.</p>
 
             <div class="share-inline-panel" id="detail-share-panel" hidden>
               <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
@@ -160,10 +199,6 @@
               </div>
               <p id="detail-share-status" class="field-hint" role="status" aria-live="polite" style="margin:0; min-height:1.1em;"></p>
             </div>
-
-            <a href="${esc(cfg.whatsappUrl || "#")}" id="detail-wa-btn" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="width: 100%;">
-              Pesan Langsung via WhatsApp
-            </a>
 
             <div class="product-spec-list">
               <div class="spec-row"><span>Material Kain</span><strong>${esc(product.fabric)}</strong></div>
@@ -238,6 +273,157 @@
         window.GiriApp.syncWishlistButtons();
       }
 
+      // Galeri Slideshow Foto <-> Video Try-On (khusus produk dengan tryOn.video)
+      (function initDetailGallerySlideshow() {
+        if (!hasGalleryTryOn) return;
+        const galleryBox = document.getElementById("product-gallery-box");
+        const videoSlide = document.getElementById("gallery-slide-video");
+        const videoEl = document.getElementById("detail-tryon-video");
+        const prevBtn = document.getElementById("gallery-prev");
+        const nextBtn = document.getElementById("gallery-next");
+        const dotsWrap = document.getElementById("gallery-dots");
+        if (!galleryBox || !videoSlide || !videoEl) return;
+
+        let slides = Array.from(galleryBox.querySelectorAll(".gallery-slide"));
+        const prefersReducedMotion =
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        const saveData = Boolean(conn && conn.saveData);
+        const allowAutoSlide = !prefersReducedMotion && !saveData;
+
+        let activeIdx = 0;
+        let photoTimer = null;
+        let videoEnabled = true;
+
+        function stopPhotoTimer() {
+          if (photoTimer) {
+            clearTimeout(photoTimer);
+            photoTimer = null;
+          }
+        }
+
+        function pauseGalleryVideo() {
+          try {
+            if (!videoEl.paused) videoEl.pause();
+          } catch {}
+        }
+
+        function syncSlidesUI(playVideoIfActive) {
+          stopPhotoTimer();
+          slides.forEach((s, i) => s.classList.toggle("active", i === activeIdx));
+          dotsWrap?.querySelectorAll(".gallery-dot").forEach((d, i) => {
+            const isCur = i === activeIdx;
+            d.classList.toggle("active", isCur);
+            d.setAttribute("aria-current", isCur ? "true" : "false");
+          });
+
+          const activeSlide = slides[activeIdx];
+          if (!activeSlide || !videoEnabled) return;
+
+          if (activeSlide.dataset.galleryType === "video") {
+            try {
+              videoEl.currentTime = 0;
+            } catch {}
+            if (playVideoIfActive && !document.hidden) {
+              videoEl.play().catch(() => {});
+            }
+          } else {
+            pauseGalleryVideo();
+            if (allowAutoSlide && !document.hidden && slides.length > 1) {
+              photoTimer = setTimeout(() => {
+                goToSlide(1, true);
+              }, 4500);
+            }
+          }
+        }
+
+        function goToSlide(idx, playVideo = true) {
+          if (!slides.length) return;
+          activeIdx = ((idx % slides.length) + slides.length) % slides.length;
+          syncSlidesUI(playVideo);
+        }
+
+        function fallbackToPhotoOnly() {
+          videoEnabled = false;
+          stopPhotoTimer();
+          pauseGalleryVideo();
+          videoEl.removeAttribute("src");
+          videoEl.removeAttribute("poster");
+          videoSlide.hidden = true;
+          videoSlide.classList.remove("active");
+          slides = Array.from(galleryBox.querySelectorAll(".gallery-slide:not([hidden])"));
+          activeIdx = 0;
+          slides[0]?.classList.add("active");
+          galleryBox.classList.remove("is-slideshow");
+          if (prevBtn) prevBtn.hidden = true;
+          if (nextBtn) nextBtn.hidden = true;
+          if (dotsWrap) dotsWrap.hidden = true;
+        }
+
+        videoEl.addEventListener("error", fallbackToPhotoOnly);
+        videoEl.addEventListener("ended", () => {
+          if (!videoEnabled) return;
+          if (slides[activeIdx] && slides[activeIdx].dataset.galleryType === "video") {
+            goToSlide(0, false);
+          }
+        });
+
+        prevBtn?.addEventListener("click", () => goToSlide(activeIdx - 1, true));
+        nextBtn?.addEventListener("click", () => goToSlide(activeIdx + 1, true));
+        dotsWrap?.querySelectorAll(".gallery-dot").forEach((dot) => {
+          dot.addEventListener("click", () => {
+            goToSlide(Number(dot.dataset.galleryDot), true);
+          });
+        });
+
+        galleryBox.addEventListener("keydown", (e) => {
+          if (!videoEnabled || slides.length < 2) return;
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            goToSlide(activeIdx + 1, true);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            goToSlide(activeIdx - 1, true);
+          }
+        });
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        galleryBox.addEventListener(
+          "touchstart",
+          (e) => {
+            if (!e.changedTouches || !e.changedTouches.length) return;
+            touchStartX = e.changedTouches[0].clientX;
+            touchStartY = e.changedTouches[0].clientY;
+          },
+          { passive: true }
+        );
+        galleryBox.addEventListener(
+          "touchend",
+          (e) => {
+            if (!videoEnabled || slides.length < 2 || !e.changedTouches || !e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) >= 35 && Math.abs(dx) > Math.abs(dy)) {
+              goToSlide(dx < 0 ? activeIdx + 1 : activeIdx - 1, true);
+            }
+          },
+          { passive: true }
+        );
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            stopPhotoTimer();
+            pauseGalleryVideo();
+          } else {
+            syncSlidesUI(allowAutoSlide);
+          }
+        });
+
+        goToSlide(0, false);
+      })();
+
       // Tombol Bagikan (Web Share API -> fallback panel inline)
       const shareBtn = document.getElementById("detail-share-btn");
       const sharePanel = document.getElementById("detail-share-panel");
@@ -261,28 +447,41 @@
         }
       }
 
-      function copyWithFallback(text) {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
-          return navigator.clipboard.writeText(text);
-        }
+      function legacyExecCopy(text) {
         return new Promise((resolve, reject) => {
+          const prevFocus = document.activeElement;
           const ta = document.createElement("textarea");
           ta.value = text;
           ta.setAttribute("readonly", "");
           ta.style.position = "fixed";
           ta.style.top = "-9999px";
+          ta.style.left = "-9999px";
           document.body.appendChild(ta);
+          ta.focus({ preventScroll: true });
           ta.select();
+          ta.setSelectionRange(0, text.length);
+          let ok = false;
+          let copyErr = null;
           try {
-            const ok = document.execCommand("copy");
-            document.body.removeChild(ta);
-            if (ok) resolve();
-            else reject(new Error("Salin gagal"));
+            ok = document.execCommand("copy");
           } catch (err) {
-            document.body.removeChild(ta);
-            reject(err);
+            copyErr = err;
           }
+          document.body.removeChild(ta);
+          if (prevFocus && typeof prevFocus.focus === "function") {
+            prevFocus.focus({ preventScroll: true });
+          }
+          if (copyErr) reject(copyErr);
+          else if (ok) resolve();
+          else reject(new Error("Salin gagal"));
         });
+      }
+
+      function copyWithFallback(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => legacyExecCopy(text));
+        }
+        return legacyExecCopy(text);
       }
 
       shareBtn?.addEventListener("click", async () => {

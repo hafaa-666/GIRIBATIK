@@ -1,6 +1,6 @@
 /* ==========================================================================
    GIRI BATIK — KOMPONEN UI BERSAMA & HELPER KEAMANAN (assets/js/components.js)
-   Merender announcement bar, header, footer, dan seluruh drawer/overlay
+   Merender header, footer, dan seluruh drawer/overlay
    dari GIRIBATIK_CONFIG serta menyediakan escapeHTML untuk penyisipan DOM.
    ========================================================================== */
 
@@ -26,12 +26,6 @@
     const dims = (cfg.imageDimensions && cfg.imageDimensions[src]) || null;
     if (!dims) return "";
     return `width="${dims.width}" height="${dims.height}"`;
-  }
-
-  function renderAnnouncementBar(cfg) {
-    const el = document.getElementById("site-announcement");
-    if (!el) return;
-    el.innerHTML = `${escapeHTML(cfg.announcementText)} &nbsp;&bull;&nbsp; <span>${escapeHTML(cfg.tagline)}</span>`;
   }
 
   function renderHeader(cfg, activePage) {
@@ -273,7 +267,6 @@
   function renderSharedComponents() {
     const cfg = window.GIRIBATIK_CONFIG || {};
     const activePage = document.body.getAttribute("data-page") || "";
-    renderAnnouncementBar(cfg);
     renderHeader(cfg, activePage);
     renderFooter(cfg);
     renderOverlays(cfg, activePage);

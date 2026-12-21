@@ -18,7 +18,6 @@
 </head>
 <body data-page="kontak">
 
-  <div id="site-announcement" class="announcement-bar"></div>
   <header id="site-header" class="site-header"></header>
 
   <main>
@@ -103,7 +102,7 @@
           </p>
 
           <div class="contact-form-banner">
-            <img src="assets/images/hero-banner-1.jpg" alt="Koleksi busana sarimbit Giri Batik di ruang galeri pendopo" width="1376" height="768" loading="lazy">
+            <img src="assets/images/hero-banner-1.jpg" alt="Koleksi busana sarimbit Giri Batik di ruang galeri" width="1344" height="756" loading="lazy">
           </div>
 
           <form id="contact-form" novalidate>
@@ -121,30 +120,73 @@
               </div>
 
               <div class="form-group contact-topic-group is-full" id="c-topic-group">
-                <label for="c-topic">Keperluan</label>
-                <select id="c-topic" name="topic" class="form-control" aria-controls="c-topic-other-wrap c-complaint-wrap" aria-expanded="false">
-                  <optgroup label="Pertanyaan">
-                    <option value="info-produk">Info produk dan ukuran</option>
-                    <option value="pemesanan-pengiriman">Pemesanan dan pengiriman</option>
-                    <option value="korporat">Layanan korporat dan kerja sama</option>
-                    <option value="pembayaran">Metode pembayaran</option>
-                  </optgroup>
-                  <optgroup label="Keluhan">
-                    <option value="keluhan-luntur">Kain luntur</option>
-                    <option value="keluhan-kualitas">Kualitas produk (jahitan, bahan, cacat)</option>
-                    <option value="keluhan-ukuran">Ukuran tidak sesuai</option>
-                    <option value="keluhan-layanan">Keluhan layanan</option>
-                    <option value="keluhan-pengiriman">Keluhan pengiriman</option>
-                  </optgroup>
+                <label for="c-topic">Keperluan<span class="required-mark" aria-hidden="true">*</span></label>
+                <select id="c-topic" name="topic" class="form-control" aria-controls="c-topic-other-wrap c-complaint-flow" aria-expanded="false">
+                  <option value="info-produk">Pertanyaan produk dan ukuran</option>
+                  <option value="pemesanan-pengiriman">Pemesanan dan pengiriman</option>
+                  <option value="korporat">Layanan korporat dan kerja sama</option>
+                  <option value="pembayaran">Metode pembayaran</option>
+                  <option value="komplain-produk">Komplain Produk</option>
                   <option value="lainnya">Lainnya</option>
                 </select>
               </div>
 
-              <div class="form-group" id="c-complaint-wrap" hidden>
-                <label for="c-order-code">Nomor Pesanan (Opsional)</label>
-                <input type="text" id="c-order-code" name="orderCode" class="form-control" maxlength="16" placeholder="Contoh: GB-261210-A7K9" aria-describedby="hint-c-order-code err-c-order-code">
-                <span class="field-hint" id="hint-c-order-code">Format GB-YYMMDD-XXXX jika ada. Foto produk bisa dikirim lewat WhatsApp setelah pesan ini terkirim.</span>
-                <p class="field-error" id="err-c-order-code"></p>
+              <!-- Alur Komplain Produk Inline (muncul hanya saat Keperluan = Komplain Produk) -->
+              <div class="complaint-flow-panel" id="c-complaint-flow" hidden>
+                <div class="complaint-flow-header">
+                  <span class="eyebrow" style="margin-bottom:0;">Alur Komplain Produk</span>
+                  <h3 class="complaint-flow-title">Lengkapi Detail Produk &amp; Jenis Komplain</h3>
+                </div>
+
+                <!-- 1) Pilih Produk yang Dikomplain (kartu pilihan bergambar, boleh lebih dari 1) -->
+                <fieldset class="complaint-fieldset" id="c-complaint-product-fieldset" aria-describedby="hint-c-complaint-product err-c-complaint-product">
+                  <legend class="complaint-legend">1. Pilih Produk yang Dikomplain (boleh lebih dari 1)<span class="required-mark" aria-hidden="true">*</span></legend>
+                  <div class="complaint-search-row">
+                    <label for="c-complaint-product-search">Cari nama produk</label>
+                    <input
+                      type="search"
+                      id="c-complaint-product-search"
+                      class="form-control"
+                      maxlength="80"
+                      placeholder="Ketik nama produk atau kategori untuk menyaring..."
+                      aria-controls="c-complaint-product-grid"
+                    >
+                    <span class="field-hint" id="hint-c-complaint-product">Pilih satu atau beberapa produk dari katalog Giri Batik.</span>
+                  </div>
+                  <div class="complaint-product-grid" id="c-complaint-product-grid"></div>
+                  <p class="complaint-product-empty" id="c-complaint-product-empty" hidden>Tidak ada produk yang cocok dengan kata kunci pencarian Anda.</p>
+                  <p class="field-error" id="err-c-complaint-product"></p>
+                </fieldset>
+
+                <!-- 2) Pilih Jenis Komplain (daftar teks saja, tanpa gambar, boleh lebih dari 1) -->
+                <fieldset class="complaint-fieldset" id="c-complaint-type-fieldset" aria-describedby="err-c-complaint-type">
+                  <legend class="complaint-legend">2. Pilih Jenis Komplain (boleh lebih dari 1)<span class="required-mark" aria-hidden="true">*</span></legend>
+                  <div class="complaint-type-list" id="c-complaint-type-list"></div>
+                  <p class="field-error" id="err-c-complaint-type"></p>
+                </fieldset>
+
+                <!-- c) Keterangan Jenis Komplain Lainnya (muncul saat jenis komplain = lainnya) -->
+                <div class="form-group" id="c-complaint-other-wrap" hidden style="margin-bottom:0;">
+                  <label for="c-complaint-other">Jelaskan Jenis Komplain Lainnya<span class="required-mark" aria-hidden="true">*</span></label>
+                  <input type="text" id="c-complaint-other" name="complaintOther" class="form-control" maxlength="100" placeholder="Tuliskan jenis komplain Anda (maks. 100 karakter)" aria-describedby="hint-c-complaint-other err-c-complaint-other">
+                  <div class="field-hint-row">
+                    <span class="field-hint" id="hint-c-complaint-other">Maksimal 100 karakter.</span>
+                    <span class="char-counter" id="c-complaint-other-count" aria-live="polite">0/100</span>
+                  </div>
+                  <p class="field-error" id="err-c-complaint-other"></p>
+                </div>
+
+                <!-- d) Nomor Pesanan (opsional) & Catatan Foto WhatsApp -->
+                <div class="form-group" id="c-complaint-wrap" style="margin-bottom:0;">
+                  <label for="c-order-code">3. Nomor Pesanan (Opsional)</label>
+                  <input type="text" id="c-order-code" name="orderCode" class="form-control" maxlength="16" placeholder="Contoh: GB-261210-A7K9" aria-describedby="hint-c-order-code err-c-order-code">
+                  <span class="field-hint" id="hint-c-order-code">Format GB-YYMMDD-XXXX jika masih menyimpan kode pesanan.</span>
+                  <p class="field-error" id="err-c-order-code"></p>
+                </div>
+
+                <p class="complaint-photo-note">
+                  <strong>Catatan Foto Bukti:</strong> Foto atau video kondisi produk dapat langsung Anda kirimkan melalui WhatsApp setelah pesan komplain ini terkirim.
+                </p>
               </div>
 
               <div class="form-group form-group-full" id="c-topic-other-wrap" hidden>
@@ -158,13 +200,16 @@
               </div>
 
               <div class="form-group form-group-full">
-                <label for="c-message">Pesan &amp; Detail Kebutuhan<span class="required-mark" aria-hidden="true">*</span></label>
-                <textarea id="c-message" name="message" rows="4" class="form-control" maxlength="500" placeholder="Ceritakan jumlah, ukuran, atau jadwal acara Anda..." aria-describedby="err-c-message" required></textarea>
+                <label for="c-message" id="c-message-label">Pesan &amp; Detail Kebutuhan<span class="required-mark" aria-hidden="true">*</span></label>
+                <textarea id="c-message" name="message" rows="4" class="form-control" maxlength="500" placeholder="Ceritakan jumlah, ukuran, atau jadwal acara Anda..." aria-describedby="hint-c-message err-c-message" required></textarea>
+                <span class="field-hint" id="hint-c-message">Tuliskan detail kebutuhan Anda dengan jelas.</span>
                 <p class="field-error" id="err-c-message"></p>
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan via WhatsApp</button>
+            <div class="checkout-error-summary" id="contact-error-summary" role="alert" aria-live="assertive" hidden style="margin-bottom: 1rem;"></div>
+
+            <button type="submit" class="btn btn-primary" id="contact-submit-btn" style="width: 100%;">Kirim Pesan via WhatsApp</button>
             <p id="contact-form-status" role="status" aria-live="polite" style="font-size:0.84rem; color:var(--success); margin-top:0.75rem; min-height:1.2em;"></p>
           </form>
         </div>
@@ -184,11 +229,11 @@
         <div class="faq-list" id="faq-list">
           <div class="faq-item open">
             <button type="button" class="faq-question" aria-expanded="true" aria-controls="faq-ans-1">
-              <span>Apakah bisa menukar ukuran jika baju kurang pas?</span>
+              <span>Bagaimana cara menukar ukuran atau mengajukan komplain produk?</span>
               <span aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" id="faq-ans-1">
-              Tentu bisa. Giri Batik menyediakan garansi tukar ukuran hingga 7 hari sejak paket diterima, selama label tag masih terpasang dan busana belum dicuci.
+              Giri Batik menyediakan garansi tukar ukuran hingga 7 hari sejak paket diterima (selama label masih terpasang dan busana belum dicuci). Untuk kendala ukuran maupun komplain produk lainnya, pilih keperluan &ldquo;Komplain Produk&rdquo; pada formulir di atas, pilih produk beserta jenis komplainnya, lalu kirim rincian dan foto bukti melalui WhatsApp.
             </div>
           </div>
 
@@ -236,7 +281,9 @@
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const cfg = window.GIRIBATIK_CONFIG || {};
+      const products = window.GIRIBATIK_PRODUCTS || [];
       const esc = (window.GiriUtils && window.GiriUtils.escapeHTML) || ((v) => String(v || ""));
+      const getSizeAttrs = (window.GiriUtils && window.GiriUtils.getImageSizeAttrs) || (() => "");
 
       const locLabelEl = document.getElementById("contact-location-label");
       if (locLabelEl) {
@@ -281,35 +328,46 @@
 
       const limits = (cfg.checkout && cfg.checkout.limits) || {};
       const customTopicMax = Number.isInteger(limits.customTopicMax) ? limits.customTopicMax : 100;
+      const complaintTypes = Array.isArray(cfg.complaintTypes) ? cfg.complaintTypes : [];
 
-      const params = new URLSearchParams(window.location.search);
-      const topik = params.get("topik");
+      const form = document.getElementById("contact-form");
+      const errorSummaryEl = document.getElementById("contact-error-summary");
+      const submitBtn = document.getElementById("contact-submit-btn");
+      const statusEl = document.getElementById("contact-form-status");
+      const nameInput = document.getElementById("c-name");
+      const phoneInput = document.getElementById("c-phone");
       const topicSelect = document.getElementById("c-topic");
       const otherWrap = document.getElementById("c-topic-other-wrap");
       const otherInput = document.getElementById("c-topic-other");
       const otherCounter = document.getElementById("c-topic-other-count");
-      const complaintWrap = document.getElementById("c-complaint-wrap");
+
+      // Elemen Alur Komplain Produk
+      const complaintFlowEl = document.getElementById("c-complaint-flow");
+      const complaintProdFieldset = document.getElementById("c-complaint-product-fieldset");
+      const complaintProdSearch = document.getElementById("c-complaint-product-search");
+      const complaintProdGrid = document.getElementById("c-complaint-product-grid");
+      const complaintProdEmpty = document.getElementById("c-complaint-product-empty");
+      const complaintProdHint = document.getElementById("hint-c-complaint-product");
+      const complaintTypeFieldset = document.getElementById("c-complaint-type-fieldset");
+      const complaintTypeList = document.getElementById("c-complaint-type-list");
+      const complaintOtherWrap = document.getElementById("c-complaint-other-wrap");
+      const complaintOtherInput = document.getElementById("c-complaint-other");
+      const complaintOtherCounter = document.getElementById("c-complaint-other-count");
       const orderCodeInput = document.getElementById("c-order-code");
-
-      if (otherInput) {
-        otherInput.maxLength = customTopicMax;
-      }
-
-      if (topik && topicSelect) {
-        const valid = Array.from(topicSelect.options).some((o) => o.value === topik);
-        if (valid) {
-          topicSelect.value = topik;
-        } else if (topik === "workshop" && otherInput) {
-          topicSelect.value = "lainnya";
-          otherInput.value = "Kunjungan Workshop Sanggar";
-        }
-      }
-
-      const form = document.getElementById("contact-form");
-      const statusEl = document.getElementById("contact-form-status");
-      const nameInput = document.getElementById("c-name");
-      const phoneInput = document.getElementById("c-phone");
+      const messageLabel = document.getElementById("c-message-label");
       const messageInput = document.getElementById("c-message");
+      const messageHint = document.getElementById("hint-c-message");
+
+      if (otherInput) otherInput.maxLength = customTopicMax;
+      if (complaintOtherInput) complaintOtherInput.maxLength = customTopicMax;
+
+      function formatRupiah(amount) {
+        return new Intl.NumberFormat("id-ID", {
+          style: "currency",
+          currency: "IDR",
+          maximumFractionDigits: 0
+        }).format(Number(amount) || 0);
+      }
 
       function setFieldError(inputEl, errId, msg) {
         const errEl = document.getElementById(errId);
@@ -320,27 +378,266 @@
         }
       }
 
+      function renderProductCards() {
+        if (!complaintProdGrid) return;
+        complaintProdGrid.innerHTML = products
+          .map((p) => {
+            const imgAttrs = getSizeAttrs(p.image);
+            return `
+              <label
+                class="complaint-product-card"
+                data-complaint-product="${esc(p.id)}"
+                data-search-text="${esc(`${p.name || ""} ${p.categoryLabel || ""} ${p.sku || ""}`.toLowerCase())}"
+              >
+                <input
+                  type="checkbox"
+                  class="complaint-card-radio"
+                  name="complaintProduct"
+                  value="${esc(p.id)}"
+                >
+                <div class="complaint-product-media">
+                  <img src="${esc(p.image)}" alt="${esc(p.name)}" ${imgAttrs} loading="lazy">
+                  <span class="complaint-product-check" aria-hidden="true">&#10003;</span>
+                </div>
+                <div class="complaint-product-body">
+                  <span class="complaint-product-cat">${esc(p.categoryLabel || "")}</span>
+                  <span class="complaint-product-name">${esc(p.name)}</span>
+                  <span class="complaint-product-price">${esc(formatRupiah(p.price))}</span>
+                </div>
+              </label>
+            `;
+          })
+          .join("");
+      }
+
+      function updateProductHint(visibleCount = null) {
+        if (!complaintProdHint || !complaintProdGrid) return;
+        const term = String(complaintProdSearch ? complaintProdSearch.value : "").trim();
+        const selectedCount = getSelectedProductInputs().length;
+        const vis = visibleCount === null
+          ? complaintProdGrid.querySelectorAll(".complaint-product-card:not([hidden])").length
+          : visibleCount;
+        const selectedNote = selectedCount > 0 ? ` (${selectedCount} dipilih)` : "";
+
+        if (vis === 0) {
+          complaintProdHint.textContent = selectedCount > 0
+            ? `Tidak ada produk yang cocok. Coba kata kunci lain (${selectedCount} sudah dipilih).`
+            : "Tidak ada produk yang cocok. Coba kata kunci lain.";
+        } else if (term) {
+          complaintProdHint.textContent = `Menampilkan ${vis} dari ${products.length} produk${selectedNote}.`;
+        } else {
+          complaintProdHint.textContent = `Menampilkan semua ${products.length} produk dari katalog${selectedNote}.`;
+        }
+      }
+
+      function filterProductCards(filterTerm = "") {
+        if (!complaintProdGrid) return;
+        const term = String(filterTerm || "").trim().toLowerCase();
+        const cards = complaintProdGrid.querySelectorAll(".complaint-product-card");
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const hay = card.getAttribute("data-search-text") || "";
+          const match = !term || hay.includes(term);
+          card.hidden = !match;
+          if (match) visibleCount++;
+        });
+
+        if (complaintProdEmpty) {
+          complaintProdEmpty.hidden = visibleCount > 0;
+        }
+        updateProductHint(visibleCount);
+      }
+
+      function renderComplaintTypeList() {
+        if (!complaintTypeList) return;
+        complaintTypeList.innerHTML = complaintTypes
+          .map((item) => {
+            return `
+              <label class="complaint-type-chip" data-complaint-card="${esc(item.id)}">
+                <input
+                  type="checkbox"
+                  class="complaint-card-radio"
+                  name="complaintType"
+                  value="${esc(item.id)}"
+                >
+                <span class="complaint-type-indicator" aria-hidden="true">&#10003;</span>
+                <span class="complaint-type-text">
+                  <span class="complaint-type-label">${esc(item.label)}</span>
+                  <span class="complaint-type-desc">${esc(item.description)}</span>
+                </span>
+              </label>
+            `;
+          })
+          .join("");
+      }
+
+      function getSelectedProductInputs() {
+        if (!complaintProdGrid) return [];
+        return Array.from(complaintProdGrid.querySelectorAll('input[name="complaintProduct"]:checked'));
+      }
+
+      function getFirstVisibleProductInput() {
+        if (!complaintProdGrid) return null;
+        const visibleCard = complaintProdGrid.querySelector('.complaint-product-card:not([hidden]) input[name="complaintProduct"]');
+        return visibleCard || complaintProdGrid.querySelector('input[name="complaintProduct"]');
+      }
+
+      function getSelectedComplaintInputs() {
+        if (!complaintTypeList) return [];
+        return Array.from(complaintTypeList.querySelectorAll('input[name="complaintType"]:checked'));
+      }
+
+      function getFirstComplaintInput() {
+        if (!complaintTypeList) return null;
+        return complaintTypeList.querySelector('input[name="complaintType"]');
+      }
+
+      function syncProductCardSelection() {
+        if (!complaintProdGrid) return;
+        const selected = getSelectedProductInputs();
+        const selectedSet = new Set(selected.map((input) => input.value));
+
+        complaintProdGrid.querySelectorAll(".complaint-product-card").forEach((card) => {
+          const id = card.getAttribute("data-complaint-product");
+          card.classList.toggle("is-selected", selectedSet.has(id));
+        });
+
+        updateProductHint();
+        if (selected.length > 0) {
+          setFieldError(complaintProdFieldset, "err-c-complaint-product", "");
+        }
+      }
+
+      function syncComplaintCardSelection() {
+        if (!complaintTypeList) return;
+        const selected = getSelectedComplaintInputs();
+        const selectedSet = new Set(selected.map((input) => input.value));
+
+        complaintTypeList.querySelectorAll(".complaint-type-chip").forEach((card) => {
+          const id = card.getAttribute("data-complaint-card");
+          card.classList.toggle("is-selected", selectedSet.has(id));
+        });
+
+        const isTypeOther = isComplaintSelected() && selectedSet.has("lainnya");
+        if (complaintOtherWrap && complaintOtherInput) {
+          complaintOtherWrap.hidden = !isTypeOther;
+          complaintOtherInput.required = isTypeOther;
+          if (!isTypeOther) {
+            complaintOtherInput.value = "";
+            setFieldError(complaintOtherInput, "err-c-complaint-other", "");
+          }
+          updateComplaintOtherCounter();
+        }
+        if (selected.length > 0) {
+          setFieldError(complaintTypeFieldset, "err-c-complaint-type", "");
+        }
+      }
+
+      renderProductCards();
+      filterProductCards("");
+      renderComplaintTypeList();
+
+      const params = new URLSearchParams(window.location.search);
+      const topik = params.get("topik");
+      if (topik && topicSelect) {
+        const valid = Array.from(topicSelect.options).some((o) => o.value === topik);
+        if (valid) {
+          topicSelect.value = topik;
+        } else if (topik === "komplain" || topik.startsWith("keluhan-")) {
+          topicSelect.value = "komplain-produk";
+        } else if (topik === "workshop" && otherInput) {
+          topicSelect.value = "lainnya";
+          otherInput.value = "Kunjungan Workshop Sanggar";
+        }
+      }
+
       function updateOtherCounter() {
         if (!otherInput || !otherCounter) return;
         otherCounter.textContent = `${otherInput.value.length}/${customTopicMax}`;
       }
 
-      function isComplaintSelected() {
-        if (!topicSelect) return false;
-        const selectedOpt = topicSelect.options[topicSelect.selectedIndex];
-        return Boolean(selectedOpt && selectedOpt.parentElement && selectedOpt.parentElement.label === "Keluhan");
+      function updateComplaintOtherCounter() {
+        if (!complaintOtherInput || !complaintOtherCounter) return;
+        complaintOtherCounter.textContent = `${complaintOtherInput.value.length}/${customTopicMax}`;
       }
 
-      const topicGroupEl = document.getElementById("c-topic-group");
+      function isComplaintSelected() {
+        return Boolean(topicSelect && topicSelect.value === "komplain-produk");
+      }
+
+      function clearComplaintFlowFields() {
+        if (complaintProdSearch) complaintProdSearch.value = "";
+        filterProductCards("");
+        if (complaintProdGrid) {
+          complaintProdGrid.querySelectorAll('input[name="complaintProduct"]').forEach((r) => {
+            r.checked = false;
+          });
+          complaintProdGrid.querySelectorAll(".complaint-product-card").forEach((c) => {
+            c.classList.remove("is-selected");
+          });
+        }
+        setFieldError(complaintProdFieldset, "err-c-complaint-product", "");
+        if (complaintTypeList) {
+          complaintTypeList.querySelectorAll('input[name="complaintType"]').forEach((r) => {
+            r.checked = false;
+          });
+          complaintTypeList.querySelectorAll(".complaint-type-chip").forEach((c) => {
+            c.classList.remove("is-selected");
+          });
+        }
+        setFieldError(complaintTypeFieldset, "err-c-complaint-type", "");
+        if (complaintOtherWrap && complaintOtherInput) {
+          complaintOtherWrap.hidden = true;
+          complaintOtherInput.required = false;
+          complaintOtherInput.value = "";
+          setFieldError(complaintOtherInput, "err-c-complaint-other", "");
+        }
+        updateComplaintOtherCounter();
+        if (orderCodeInput) {
+          orderCodeInput.value = "";
+          setFieldError(orderCodeInput, "err-c-order-code", "");
+        }
+      }
+
+      function clearErrorSummary() {
+        if (!errorSummaryEl) return;
+        errorSummaryEl.hidden = true;
+        errorSummaryEl.innerHTML = "";
+      }
+
+      function renderErrorSummary(invalidList) {
+        if (!errorSummaryEl) return;
+        if (!invalidList.length) {
+          clearErrorSummary();
+          return;
+        }
+        errorSummaryEl.hidden = false;
+        errorSummaryEl.innerHTML = `
+          <strong>Mohon perbaiki ${invalidList.length} kolom berikut sebelum mengirim:</strong>
+          <ul>
+            ${invalidList
+              .map(
+                (item, idx) =>
+                  `<li><button type="button" data-err-idx="${idx}">${esc(item.msg)}</button></li>`
+              )
+              .join("")}
+          </ul>
+        `;
+        errorSummaryEl.querySelectorAll("button[data-err-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = invalidList[Number(btn.dataset.errIdx)];
+            if (target && target.el && typeof target.el.focus === "function") {
+              target.el.focus();
+            }
+          });
+        });
+      }
 
       function syncTopicDependentFields() {
         if (!topicSelect) return;
         const isOther = topicSelect.value === "lainnya";
         const isComplaint = isComplaintSelected();
-
-        if (topicGroupEl) {
-          topicGroupEl.classList.toggle("is-full", !isComplaint);
-        }
 
         if (otherWrap && otherInput) {
           otherWrap.hidden = !isOther;
@@ -352,14 +649,26 @@
           updateOtherCounter();
         }
 
-        if (complaintWrap && orderCodeInput) {
-          complaintWrap.hidden = !isComplaint;
-          if (!isComplaint) {
-            orderCodeInput.value = "";
-            setFieldError(orderCodeInput, "err-c-order-code", "");
+        if (complaintFlowEl) {
+          complaintFlowEl.hidden = !isComplaint;
+        }
+        if (!isComplaint) {
+          clearComplaintFlowFields();
+        }
+
+        if (messageLabel && messageInput && messageHint) {
+          if (isComplaint) {
+            messageLabel.innerHTML = '4. Rincian Komplain<span class="required-mark" aria-hidden="true">*</span>';
+            messageInput.placeholder = "Jelaskan kondisi atau kendala produk yang Anda alami (minimal 10 karakter)...";
+            messageHint.textContent = "Minimal 10 karakter. Foto produk dapat dikirim lewat WhatsApp setelah pesan terbuka.";
+          } else {
+            messageLabel.innerHTML = 'Pesan &amp; Detail Kebutuhan<span class="required-mark" aria-hidden="true">*</span>';
+            messageInput.placeholder = "Ceritakan jumlah, ukuran, atau jadwal acara Anda...";
+            messageHint.textContent = "Tuliskan detail kebutuhan Anda dengan jelas.";
           }
         }
 
+        clearErrorSummary();
         topicSelect.setAttribute("aria-expanded", isOther || isComplaint ? "true" : "false");
       }
 
@@ -419,6 +728,57 @@
         return "";
       }
 
+      function validateComplaintProduct() {
+        if (!isComplaintSelected()) {
+          setFieldError(complaintProdFieldset, "err-c-complaint-product", "");
+          return "";
+        }
+        const selected = getSelectedProductInputs();
+        if (selected.length === 0) {
+          const msg = "Pilih minimal satu produk yang dikomplain.";
+          setFieldError(complaintProdFieldset, "err-c-complaint-product", msg);
+          return msg;
+        }
+        setFieldError(complaintProdFieldset, "err-c-complaint-product", "");
+        return "";
+      }
+
+      function validateComplaintType() {
+        if (!isComplaintSelected()) {
+          setFieldError(complaintTypeFieldset, "err-c-complaint-type", "");
+          return "";
+        }
+        const selected = getSelectedComplaintInputs();
+        if (selected.length === 0) {
+          const msg = "Pilih minimal satu jenis komplain.";
+          setFieldError(complaintTypeFieldset, "err-c-complaint-type", msg);
+          return msg;
+        }
+        setFieldError(complaintTypeFieldset, "err-c-complaint-type", "");
+        return "";
+      }
+
+      function validateComplaintOther() {
+        const selectedIds = getSelectedComplaintInputs().map((i) => i.value);
+        if (!isComplaintSelected() || !selectedIds.includes("lainnya") || !complaintOtherInput) {
+          setFieldError(complaintOtherInput, "err-c-complaint-other", "");
+          return "";
+        }
+        const val = complaintOtherInput.value.trim();
+        if (!val) {
+          const msg = "Silakan jelaskan jenis komplain lainnya.";
+          setFieldError(complaintOtherInput, "err-c-complaint-other", msg);
+          return msg;
+        }
+        if (val.length > customTopicMax) {
+          const msg = `Jenis komplain maksimal ${customTopicMax} karakter.`;
+          setFieldError(complaintOtherInput, "err-c-complaint-other", msg);
+          return msg;
+        }
+        setFieldError(complaintOtherInput, "err-c-complaint-other", "");
+        return "";
+      }
+
       function validateOrderCode() {
         if (!isComplaintSelected() || !orderCodeInput) {
           setFieldError(orderCodeInput, "err-c-order-code", "");
@@ -440,13 +800,15 @@
 
       function validateContactMessage() {
         const val = messageInput.value.trim();
+        const isComplaint = isComplaintSelected();
+        const minLen = isComplaint ? 10 : 5;
         if (!val) {
-          const msg = "Pesan dan detail kebutuhan wajib diisi.";
+          const msg = isComplaint ? "Rincian komplain wajib diisi." : "Pesan dan detail kebutuhan wajib diisi.";
           setFieldError(messageInput, "err-c-message", msg);
           return msg;
         }
-        if (val.length < 5) {
-          const msg = "Pesan minimal 5 karakter agar tim kami dapat membantu dengan tepat.";
+        if (val.length < minLen) {
+          const msg = `Tuliskan detail minimal ${minLen} karakter agar tim kami dapat membantu dengan tepat.`;
           setFieldError(messageInput, "err-c-message", msg);
           return msg;
         }
@@ -458,11 +820,34 @@
         syncTopicDependentFields();
         if (topicSelect.value === "lainnya") {
           otherInput?.focus();
+        } else if (topicSelect.value === "komplain-produk") {
+          complaintProdSearch?.focus();
+        }
+      });
+
+      complaintProdSearch?.addEventListener("input", () => {
+        filterProductCards(complaintProdSearch.value);
+      });
+
+      complaintProdGrid?.addEventListener("change", (e) => {
+        if (e.target && e.target.name === "complaintProduct") {
+          syncProductCardSelection();
+        }
+      });
+
+      complaintTypeList?.addEventListener("change", (e) => {
+        if (e.target && e.target.name === "complaintType") {
+          syncComplaintCardSelection();
+          if (e.target.value === "lainnya" && e.target.checked) {
+            complaintOtherInput?.focus();
+          }
         }
       });
 
       otherInput?.addEventListener("input", updateOtherCounter);
       otherInput?.addEventListener("blur", validateTopicOther);
+      complaintOtherInput?.addEventListener("input", updateComplaintOtherCounter);
+      complaintOtherInput?.addEventListener("blur", validateComplaintOther);
       orderCodeInput?.addEventListener("blur", validateOrderCode);
       nameInput?.addEventListener("blur", validateContactName);
       phoneInput?.addEventListener("blur", validateContactPhone);
@@ -472,6 +857,7 @@
 
       form?.addEventListener("submit", (e) => {
         e.preventDefault();
+        clearErrorSummary();
         if (statusEl) {
           statusEl.style.color = "var(--success)";
           statusEl.textContent = "";
@@ -481,17 +867,24 @@
           { msg: validateContactName(), el: nameInput },
           { msg: validateContactPhone(), el: phoneInput },
           { msg: validateTopicOther(), el: otherInput },
+          { msg: validateComplaintProduct(), el: getFirstVisibleProductInput() || complaintProdSearch || complaintProdFieldset },
+          { msg: validateComplaintType(), el: getFirstComplaintInput() || complaintTypeFieldset },
+          { msg: validateComplaintOther(), el: complaintOtherInput },
           { msg: validateOrderCode(), el: orderCodeInput },
           { msg: validateContactMessage(), el: messageInput }
         ];
-        const firstInvalid = checks.find((c) => Boolean(c.msg));
-        if (firstInvalid) {
-          if (statusEl) {
-            statusEl.style.color = "var(--danger)";
-            statusEl.textContent = firstInvalid.msg;
-          }
-          firstInvalid.el?.focus();
+        const invalidList = checks.filter((c) => Boolean(c.msg));
+        if (invalidList.length > 0) {
+          renderErrorSummary(invalidList);
+          invalidList[0].el?.focus();
           return;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          setTimeout(() => {
+            submitBtn.disabled = false;
+          }, 1200);
         }
 
         const name = nameInput.value.trim();
@@ -499,27 +892,56 @@
         const isOther = topicSelect.value === "lainnya";
         const isComplaint = isComplaintSelected();
         const selectedOption = topicSelect.options[topicSelect.selectedIndex];
-        const topic = isOther
-          ? otherInput.value.trim()
-          : isComplaint
-          ? `Keluhan — ${selectedOption.text}`
-          : selectedOption.text;
-        const orderCode = isComplaint && orderCodeInput ? orderCodeInput.value.trim().toUpperCase() : "";
         const msg = messageInput.value.trim();
 
-        const waLines = [
-          `Halo ${cfg.brandName || "Giri Batik"},`,
-          `Nama: ${name}`,
-          `Kontak: ${phone}`,
-          `Keperluan: ${topic}`,
-          orderCode ? `Nomor Pesanan: ${orderCode}` : null,
-          `Pesan: ${msg}`
-        ].filter(Boolean);
+        let topicSummary = selectedOption.text;
+        let waLines;
+
+        if (isComplaint) {
+          const selectedProds = getSelectedProductInputs().map((input) => {
+            const prodObj = products.find((p) => p.id === input.value);
+            return prodObj ? `${prodObj.name} (${prodObj.id})` : input.value;
+          });
+          const prodLinesBlock = selectedProds.length === 1
+            ? `Produk: ${selectedProds[0]}`
+            : `Produk (${selectedProds.length}):\n${selectedProds.map((line) => `- ${line}`).join("\n")}`;
+          const selectedTypeLabels = getSelectedComplaintInputs().map((input) => {
+            if (input.value === "lainnya") {
+              return `Lainnya — ${complaintOtherInput.value.trim()}`;
+            }
+            const typeObj = complaintTypes.find((t) => t.id === input.value);
+            return typeObj ? typeObj.label : input.value;
+          });
+          const typeText = selectedTypeLabels.join(", ");
+          const orderCode = orderCodeInput ? orderCodeInput.value.trim().toUpperCase() : "";
+
+          topicSummary = `Komplain Produk (${typeText})`;
+          waLines = [
+            `Halo ${cfg.brandName || "Giri Batik"}, saya ingin menyampaikan komplain produk:`,
+            prodLinesBlock,
+            `Jenis Komplain: ${typeText}`,
+            orderCode ? `Nomor Pesanan: ${orderCode}` : null,
+            `Rincian Komplain: ${msg}`,
+            `Nama: ${name}`,
+            `Kontak: ${phone}`
+          ].filter(Boolean);
+        } else {
+          const topic = isOther ? otherInput.value.trim() : selectedOption.text;
+          topicSummary = topic;
+          waLines = [
+            `Halo ${cfg.brandName || "Giri Batik"},`,
+            `Nama: ${name}`,
+            `Kontak: ${phone}`,
+            `Keperluan: ${topic}`,
+            `Pesan: ${msg}`
+          ];
+        }
+
         const waText = waLines.join("\n");
 
         if (statusEl) {
           statusEl.style.color = "var(--success)";
-          statusEl.innerHTML = `Mengarahkan pesan keperluan <strong>${esc(topic)}</strong> ke WhatsApp resmi ${esc(cfg.brandName || "Giri Batik")}...`;
+          statusEl.innerHTML = `Mengarahkan pesan <strong>${esc(topicSummary)}</strong> ke WhatsApp resmi ${esc(cfg.brandName || "Giri Batik")}...`;
         }
         window.open(`https://wa.me/${cfg.whatsappNumber || "6285181666986"}?text=${encodeURIComponent(waText)}`, "_blank", "noopener,noreferrer");
         form.reset();

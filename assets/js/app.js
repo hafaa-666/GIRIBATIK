@@ -739,12 +739,21 @@
     const safeFabric = escapeHTML(product.fabric);
     const safePrice = escapeHTML(window.formatRupiah(product.price));
     const sizeAttrs = getImageSizeAttrs(product.image);
+    const mediaCfg = getConfig().media || {};
+    const tryOnEnabled = Boolean(mediaCfg.tryOn && mediaCfg.tryOn.enabled === true);
+    const hasTryOnVideo = Boolean(tryOnEnabled && product.tryOn && product.tryOn.video);
+    const posterAttr =
+      hasTryOnVideo && product.tryOn.poster ? ` poster="${escapeHTML(product.tryOn.poster)}"` : "";
+    const tryOnVideoHTML = hasTryOnVideo
+      ? `<video class="product-card-video" data-tryon-src="${escapeHTML(product.tryOn.video)}"${posterAttr} muted loop playsinline preload="none" aria-hidden="true"></video>`
+      : "";
 
     return `
-      <article class="product-card">
+      <article class="product-card${hasTryOnVideo ? " has-tryon" : ""}">
         <div class="product-media">
           <a href="produk.html?id=${encodedId}">
             <img src="${safeImg}" alt="${safeName}" ${sizeAttrs} loading="lazy">
+            ${tryOnVideoHTML}
           </a>
           ${badgeHTML}
           <button type="button" class="product-wish-btn ${wishActive}" data-wish-id="${safeId}" data-wish-toggle="${safeId}" aria-pressed="${wishPressed}" title="Simpan ke Favorit" aria-label="Simpan ${safeName} ke Favorit">
@@ -1010,6 +1019,306 @@
     }
   }
 
+  // --- Try-On Video pada Kartu Produk (Hover Desktop & Viewport Touch) ---
+  function initCardTryOn() {
+    const mediaCfg = getConfig().media || {};
+    if (!(mediaCfg.tryOn && mediaCfg.tryOn.enabled === true)) return;
+
+    const prefersReducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const saveData = Boolean(conn && conn.saveData);
+    if (prefersReducedMotion || saveData) return;
+
+    const hasHover =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+    let activeCard = null;
+    const touchRatios = new Map();
+
+    function getVideo(card) {
+      return card ? card.querySelector(".product-card-video[data-tryon-src]") : null;
+    }
+
+    function ensureVideoSrc(video) {
+      if (!video || video.dataset.tryonFailed === "1") return false;
+      if (!video.getAttribute("src")) {
+        const src = video.getAttribute("data-tryon-src");
+        if (!src) return false;
+        video.muted = true;
+        video.defaultMuted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.setAttribute("preload", "auto");
+        video.setAttribute("src", src);
+        video.load();
+      }
+      return true;
+    }
+
+    function stopCardVideo(card) {
+      if (!card) return;
+      card._tryonWanted = false;
+      card.classList.remove("is-tryon-playing");
+      const video = getVideo(card);
+      if (video) {
+        try {
+          video.pause();
+          if (video.readyState >= 1) video.currentTime = 0;
+        } catch {}
+      }
+      if (activeCard === card) activeCard = null;
+    }
+
+    function startCardVideo(card) {
+      const video = getVideo(card);
+      if (!video || !ensureVideoSrc(video)) return;
+      if (activeCard && activeCard !== card) {
+        stopCardVideo(activeCard);
+      }
+      card._tryonWanted = true;
+      activeCard = card;
+
+      const revealIfWanted = () => {
+        if (card._tryonWanted && video.dataset.tryonFailed !== "1") {
+          card.classList.add("is-tryon-playing");
+        } else {
+          stopCardVideo(card);
+        }
+      };
+
+      if (video.readyState >= 2) {
+        revealIfWanted();
+      }
+      video.play().then(revealIfWanted).catch(() => {
+        if (!card._tryonWanted) stopCardVideo(card);
+      });
+    }
+
+    let touchPreloadObserver = null;
+    let touchPlayObserver = null;
+
+    function pickBestTouchCard() {
+      if (document.hidden) return;
+      let bestCard = null;
+      let bestScore = -1;
+      touchRatios.forEach((ratio, card) => {
+        if (!card.isConnected || ratio < 0.6) return;
+        const vid = getVideo(card);
+        if (!vid || vid.dataset.tryonFailed === "1") return;
+        if (ratio > bestScore) {
+          bestScore = ratio;
+          bestCard = card;
+        }
+      });
+
+      if (bestCard) {
+        if (activeCard !== bestCard) startCardVideo(bestCard);
+      } else if (activeCard) {
+        stopCardVideo(activeCard);
+      }
+    }
+
+    if (!hasHover && "IntersectionObserver" in window) {
+      touchPreloadObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const vid = getVideo(entry.target);
+            if (vid) ensureVideoSrc(vid);
+            touchPreloadObserver.unobserve(entry.target);
+          });
+        },
+        { rootMargin: "180px 0px", threshold: 0.01 }
+      );
+
+      touchPlayObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.target.isConnected) {
+              touchRatios.delete(entry.target);
+              return;
+            }
+            touchRatios.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
+          });
+          pickBestTouchCard();
+        },
+        { threshold: [0, 0.3, 0.6, 0.85] }
+      );
+    }
+
+    function bindCard(card) {
+      if (!card || card.dataset.tryonBound === "1") return;
+      const video = getVideo(card);
+      if (!video) return;
+      card.dataset.tryonBound = "1";
+
+      video.addEventListener("loadeddata", () => {
+        if (card._tryonWanted) card.classList.add("is-tryon-playing");
+      });
+      video.addEventListener("playing", () => {
+        if (card._tryonWanted) card.classList.add("is-tryon-playing");
+      });
+      video.addEventListener("error", () => {
+        video.dataset.tryonFailed = "1";
+        stopCardVideo(card);
+      });
+
+      if (hasHover) {
+        card.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "touch") return;
+          startCardVideo(card);
+        });
+        card.addEventListener("pointerleave", (e) => {
+          if (e.pointerType === "touch") return;
+          stopCardVideo(card);
+        });
+      } else if (touchPreloadObserver && touchPlayObserver) {
+        touchRatios.set(card, 0);
+        touchPreloadObserver.observe(card);
+        touchPlayObserver.observe(card);
+      }
+    }
+
+    function scanCards() {
+      document.querySelectorAll(".product-card.has-tryon").forEach(bindCard);
+    }
+
+    scanCards();
+
+    const mainEl = document.querySelector("main");
+    if (mainEl && "MutationObserver" in window) {
+      const mo = new MutationObserver(() => scanCards());
+      mo.observe(mainEl, { childList: true, subtree: true });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && activeCard) {
+        stopCardVideo(activeCard);
+      } else if (!document.hidden && !hasHover) {
+        pickBestTouchCard();
+      }
+    });
+  }
+
+  // --- AOS (Animate On Scroll) Gaya Fade ---
+  function initScrollAOS() {
+    const prefersReducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
+
+    const autoTargetsSelector = [
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .section-head-row",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .section-head-center",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .story-two-col > div",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .logo-meaning-grid > div",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .home-cta-panel",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .promo-video-frame",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .category-tile",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .product-card",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .pillar-card",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .value-card",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .logo-element-card",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .stat-card",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .process-step-card",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .service-card",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .contact-channel-card",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .contact-form-block",
+      "main > section:not(.hero-slider):not(.page-banner):not([hidden]) .faq-item",
+      "[data-aos]"
+    ].join(", ");
+
+    const reveal = (el) => {
+      if (!el || el.classList.contains("aos-animate")) return;
+      el.classList.add("aos-animate");
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.96) {
+            reveal(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    let batchSeq = 0;
+
+    function registerElement(el) {
+      if (!el || el.dataset.aosBound === "1") return;
+      if (el.closest(".hero-slider, .page-banner, #site-header, #site-overlays, #c-complaint-flow")) return;
+      const hiddenParent = el.closest("[hidden]");
+      if (hiddenParent) return;
+
+      el.dataset.aosBound = "1";
+      if (!el.hasAttribute("data-aos")) {
+        el.setAttribute("data-aos", "fade-up");
+      }
+
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      const alreadyVisibleOrPassed = rect.top < vh * 0.94;
+
+      if (alreadyVisibleOrPassed) {
+        el.classList.add("aos-ready", "aos-animate");
+        return;
+      }
+
+      const parentGrid = el.parentElement;
+      let staggerIndex = 0;
+      if (parentGrid) {
+        const siblings = Array.from(parentGrid.children).filter((c) => !c.hidden);
+        const idx = siblings.indexOf(el);
+        staggerIndex = idx >= 0 ? idx % 4 : batchSeq++ % 4;
+      }
+      el.style.setProperty("--aos-delay", `${staggerIndex * 65}ms`);
+      el.classList.add("aos-ready");
+      observer.observe(el);
+    }
+
+    function scanAOS() {
+      document.querySelectorAll(autoTargetsSelector).forEach(registerElement);
+    }
+
+    scanAOS();
+
+    const mainEl = document.querySelector("main");
+    if (mainEl && "MutationObserver" in window) {
+      let moTimer = 0;
+      const mo = new MutationObserver(() => {
+        clearTimeout(moTimer);
+        moTimer = setTimeout(scanAOS, 40);
+      });
+      mo.observe(mainEl, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["hidden"]
+      });
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        document.querySelectorAll("[data-aos].aos-ready:not(.aos-animate)").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < vh * 0.96) {
+            reveal(el);
+            observer.unobserve(el);
+          }
+        });
+      },
+      { passive: true }
+    );
+  }
+
   // API Publik
   window.buildOrderWhatsAppMessage = buildOrderWhatsAppMessage;
   window.GiriApp = {
@@ -1042,5 +1351,7 @@
     syncWishlistButtons();
     initSearch();
     initCommonUI();
+    initCardTryOn();
+    initScrollAOS();
   });
 })();

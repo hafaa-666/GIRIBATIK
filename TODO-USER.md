@@ -45,18 +45,14 @@ Berikut adalah hal-hal yang perlu dikonfirmasi atau dilengkapi secara bertahap:
 8. **Lengkapi Entri Sumber Gambar di `CREDITS.md`**
    - Entri sumber untuk `logo-giribatik.png` (Gemini AI) dan 4 foto produk AI-sementara sudah dicatat di `CREDITS.md`. Foto banner dan kategori lainnya (`hero-banner-1.jpg`, `hero-banner-2.jpg`, `cat-*.jpg`, `prod-megamendung.jpg`) masih perlu diisi sumber/lisensinya di `CREDITS.md` pada Fase 5.
 
-9. **Menyiapkan Aset Video Fashion Show & Klip Video AI Try-On**
-   - **Berkas Video Fashion Show Beranda (`media.heroVideo` & `media.showVideo` — default `enabled: false` di `assets/js/config.js`):**
-     - `assets/video/fashion-show.mp4` — Video utama yang dipakai oleh latar Hero dan seksi **Giri Batik Fashion Show** (kedua tempat boleh memakai berkas yang sama).
-     - `assets/video/fashion-show-poster.jpg` — Gambar poster `16:9` sebelum video diputar.
-     - **Spesifikasi wajib:** MP4 (H.264), resolusi `1280×720` (`16:9`), **tanpa audio** (atau senyap), durasi **1–2 menit**, ukuran **maksimal ≤ 25 MB** (**peringatan: jangan melebihi 50 MB** agar tidak memperlambat pemuatan halaman maupun melanggar batas hosting statis/GitHub).
-   - **Berkas Klip Video AI Try-On di `koleksi.html` (`media.tryOn` — default `enabled: false` di `assets/js/config.js`):**
-     - Sediakan klip video pendek dan poster khusus produk `bestSeller` kategori **pria** dan **wanita** (saat ini `gb-pria-01` dan `gb-wanita-02`):
-       - `assets/video/tryon/<id>.mp4` (mis. `assets/video/tryon/gb-pria-01.mp4`, `assets/video/tryon/gb-wanita-02.mp4`)
-       - `assets/video/tryon/<id>.jpg` (poster `1280×720` untuk masing-masing klip)
-     - **Spesifikasi wajib:** MP4 (H.264), resolusi `1280×720` (`16:9`), **tanpa audio**, durasi **≤ 15 detik per klip**, ukuran **≤ 5 MB per klip** (**peringatan bila ada berkas > 50 MB**).
-   - **Cara menyalakan bendera:**
-     1. Simpan seluruh berkas video dan poster di `assets/video/` dan `assets/video/tryon/`.
-     2. Di `assets/js/products.js`, isi field `tryOn` pada produk `bestSeller` pria/wanita: `tryOn: { video: "assets/video/tryon/<id>.mp4", poster: "assets/video/tryon/<id>.jpg", alt: "Simulasi pemakaian <Nama Produk>" }`.
-     3. Di `assets/js/config.js` bagian `media`, ubah `heroVideo.enabled`, `showVideo.enabled`, dan `tryOn.enabled` dari `false` menjadi `true` sesuai aset yang sudah siap.
-   - **Melengkapi `CREDITS.md`:** Setelah berkas ditempatkan, lengkapi nama alat pembuat AI pada bagian `## Aset Video & Simulasi Pemakaian AI` di `CREDITS.md`.
+9. **Status Aset Video Fashion Show & Klip Video AI Try-On**
+   - **Berkas Video Fashion Show Beranda (`media.heroVideo` & `media.showVideo` — SUDAH TERPASANG & AKTIF `enabled: true` di `assets/js/config.js`):**
+     - `assets/video/fashion-show.mp4` (1280×720 px, 64,7 detik / 1 menit 4 detik, 17,79 MB, di bawah batas target 25 MB) dan `assets/video/fashion-show-poster.jpg` (1280×720 px) sudah terpasang. Video ditampilkan tanpa suara (`muted`) dan tanpa kontrol suara di halaman.
+   - **Berkas Klip Video Try-On Produk (`media.tryOn` — SUDAH TERPASANG & AKTIF `enabled: true` di `assets/js/config.js`):**
+     - Keempat klip untuk produk **Karya Paling Diminati** (`gb-pria-02`, `gb-wanita-02`, `gb-sarimbit-01`, `gb-kain-01`) beserta posternya (`720×1280` px, durasi `10–12 detik`, ukuran `13,32–19,72 MB` per klip, di bawah batas peringatan `50 MB`) sudah terpasang dan aktif di `assets/video/tryon/` untuk diputar pada kartu produk (`index.html`, `koleksi.html`) saat hover/layar sentuh serta sebagai slide di galeri `produk.html`.
+     - *Catatan ukuran:* ukuran berkas Try-On berada di kisaran `13,3–19,7 MB` (di atas target awal `5 MB`, namun masih di bawah batas peringatan `50 MB`). Jika ingin memperingan pemuatan di Vercel/GitHub, video dapat dikompresi ulang ke target `≤ 5 MB` per klip tanpa mengubah nama berkas.
+   - **Melengkapi `CREDITS.md`:** Isi nama alat pembuat AI pada bagian `## Aset Video & Simulasi Pemakaian AI` di `CREDITS.md`.
+
+10. **Verifikasi Lisensi & Watermark pada 12 Foto Produk Baru (`CREDITS.md`)**
+   - Ke-12 foto produk di `assets/js/products.js` telah diganti sesuai berkas unggahan Anda (`prod-*.jpg`), sementara `hero-banner-*.jpg`, `cat-*.jpg`, dan foto selain produk tetap dipertahankan.
+   - Mohon periksa kembali empat foto yang masih terlihat memuat logo/watermark/label merek lain (`prod-kemeja-batik-sogan-parang-barong.jpg`, `prod-kebaya-encim-rok-lilit-wahyu-tumurun.jpg`, `prod-sarimbit-padma-giri-keluarga.jpg`, `prod-kain-batik-tulis-truntum-soga-klasik.jpg`) serta lengkapi sumber resmi ke-12 foto di `CREDITS.md` sebelum publikasi final/penilaian UAS.

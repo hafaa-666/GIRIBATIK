@@ -9,7 +9,6 @@
     tagline: "Setiap Motif Menyimpan Cerita",
     foundedYear: 1998,
     cityTagline: "Yogyakarta • Est. 1998",
-    announcementText: "Gratis Pengiriman Pulau Jawa min. Rp 1.000.000",
 
     /* Kontak & Media Sosial Resmi */
     whatsappDisplay: "0851-8166-6986",
@@ -33,23 +32,22 @@
     disclaimer: "Proyek akademik, bisnis fiktif — Universitas Sugeng Hartono",
     showNewsletter: false,
 
-    /* Aset Video & Simulasi AI (default nonaktif hingga berkas video tersedia) */
+    /* Aset Video & Sorotan Koleksi */
     media: {
       heroVideo: {
-        enabled: false,
+        enabled: true,
         src: "assets/video/fashion-show.mp4",
         poster: "assets/video/fashion-show-poster.jpg"
       },
       showVideo: {
-        enabled: false,
+        enabled: true,
         src: "assets/video/fashion-show.mp4",
         poster: "assets/video/fashion-show-poster.jpg",
         title: "Giri Batik Fashion Show"
       },
       tryOn: {
-        enabled: false
-      },
-      aiDisclosure: "Video dan simulasi dibuat dengan AI; model bukan orang sungguhan."
+        enabled: true
+      }
     },
 
     /* Navigasi Utama */
@@ -222,6 +220,45 @@
       }
     },
 
+    /* Jenis Komplain Produk untuk Formulir Halaman Kontak */
+    complaintTypes: [
+      {
+        id: "kain-luntur",
+        label: "Kain Luntur",
+        description: "Warna luntur tidak wajar saat pencucian pertama."
+      },
+      {
+        id: "kualitas-produk",
+        label: "Kualitas Produk",
+        description: "Jahitan lepas, cacat tenun, atau noda pada bahan."
+      },
+      {
+        id: "ukuran-tidak-sesuai",
+        label: "Ukuran Tidak Sesuai",
+        description: "Ukuran diterima berbeda dari pesanan atau kurang pas."
+      },
+      {
+        id: "layanan",
+        label: "Layanan",
+        description: "Kendala respons admin, konsultasi, atau layanan butik."
+      },
+      {
+        id: "metode-pembayaran",
+        label: "Metode Pembayaran",
+        description: "Kendala konfirmasi transfer bank, QRIS, e-wallet, atau COD."
+      },
+      {
+        id: "pengiriman",
+        label: "Pengiriman",
+        description: "Paket terlambat, kemasan rusak, atau barang tertukar."
+      },
+      {
+        id: "lainnya",
+        label: "Lainnya",
+        description: "Kendala lain terkait produk atau pesanan Anda."
+      }
+    ],
+
     /* Identitas Logo & Dimensi Intrinsik Aset Gambar */
     logoPath: "assets/images/logo-giribatik.png",
     logoAlt: "Logo Giri Batik",
@@ -231,14 +268,33 @@
       "assets/images/cat-pria.jpg": { width: 896, height: 1200 },
       "assets/images/cat-sarimbit.jpg": { width: 896, height: 1200 },
       "assets/images/cat-wanita.jpg": { width: 385, height: 1056 },
-      "assets/images/hero-banner-1.jpg": { width: 1376, height: 768 },
-      "assets/images/hero-banner-2.jpg": { width: 1376, height: 768 },
+      "assets/images/hero-banner-1.jpg": { width: 1344, height: 756 },
+      "assets/images/hero-banner-2.jpg": { width: 1600, height: 1068 },
+      "assets/images/tentang-pewarna-alam.jpg": { width: 1024, height: 682 },
+      "assets/images/workshop-canting.jpg": { width: 1600, height: 1068 },
       "assets/images/logo-giribatik.png": { width: 1449, height: 679 },
+      "assets/images/prod-blouse-sekar-jagad-terakota.jpg": { width: 372, height: 537 },
+      "assets/images/prod-giri-royal-hampers.jpg": { width: 1024, height: 1024 },
+      "assets/images/prod-kain-batik-tulis-sutra-kawung-mataram.jpg": { width: 700, height: 700 },
+      "assets/images/prod-kain-batik-tulis-truntum-soga-klasik.jpg": { width: 447, height: 447 },
       "assets/images/prod-kebaya-encim.jpg": { width: 896, height: 1200 },
+      "assets/images/prod-kebaya-encim-rok-lilit-wahyu-tumurun.jpg": { width: 576, height: 1024 },
+      "assets/images/prod-kemeja-batik-sogan-parang-barong.jpg": { width: 800, height: 800 },
+      "assets/images/prod-kemeja-dobby-megamendung-indigo.jpg": { width: 819, height: 1024 },
+      "assets/images/prod-kemeja-lengan-pendek-kawung-arang-soga.jpg": { width: 709, height: 1024 },
       "assets/images/prod-kemeja-pendek.jpg": { width: 896, height: 1200 },
       "assets/images/prod-megamendung.jpg": { width: 896, height: 1200 },
+      "assets/images/prod-sarimbit-padma-giri-keluarga.jpg": { width: 700, height: 700 },
+      "assets/images/prod-sarimbit-sidomukti-kencana.jpg": { width: 700, height: 700 },
       "assets/images/prod-selendang-sutra.jpg": { width: 896, height: 1200 },
-      "assets/images/prod-tunik-wanita.jpg": { width: 896, height: 1200 }
+      "assets/images/prod-selendang-sutra-tulis-truntum-bintang.jpg": { width: 387, height: 516 },
+      "assets/images/prod-tunik-sutra-ceplok-kusuma-sage.jpg": { width: 709, height: 1024 },
+      "assets/images/prod-tunik-wanita.jpg": { width: 896, height: 1200 },
+      "assets/video/fashion-show-poster.jpg": { width: 1280, height: 720 },
+      "assets/video/tryon/gb-kain-01.jpg": { width: 720, height: 1280 },
+      "assets/video/tryon/gb-pria-02.jpg": { width: 720, height: 1280 },
+      "assets/video/tryon/gb-sarimbit-01.jpg": { width: 720, height: 1280 },
+      "assets/video/tryon/gb-wanita-02.jpg": { width: 720, height: 1280 }
     }
   };
 })();
