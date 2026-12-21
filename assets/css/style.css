@@ -293,8 +293,7 @@ ul, ol {
    HEADER
    ========================================================================== */
 .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 900;
   height: var(--header-height);
   background-color: rgba(250, 248, 244, 0.96);

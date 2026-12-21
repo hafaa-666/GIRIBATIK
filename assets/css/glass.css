@@ -42,7 +42,7 @@
     radial-gradient(circle at 8% 88%, rgba(243, 238, 230, 0.85), transparent 50%);
 }
 
-/* --- 1. Header Sticky (Halaman Selain Home) --- */
+/* --- 1. Header Kaca (Halaman Selain Home) --- */
 body:not([data-page="home"]) .site-header {
   background: linear-gradient(180deg, rgba(250, 248, 244, 0.86) 0%, var(--glass-bg) 100%);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
